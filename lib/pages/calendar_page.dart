@@ -9,6 +9,7 @@ import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
 import '../monetization/ad_slots.dart';
 import '../ui/clock.dart';
+import '../ui/motion.dart';
 import '../ui/fmt.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -67,6 +68,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                 !day.isBefore(progress.windowStart!) &&
                 day.isBefore(progress.windowEnd!);
             cells.add(_DayCell(
+              key: ValueKey('${_month.year}-${_month.month}-$d'),
+              index: d,
               day: day,
               count: entries.length,
               severity: entries.isEmpty
@@ -237,6 +240,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
 
 class _DayCell extends StatelessWidget {
   const _DayCell({
+    super.key,
+    required this.index,
     required this.day,
     required this.count,
     required this.severity,
@@ -244,6 +249,8 @@ class _DayCell extends StatelessWidget {
     required this.onTap,
   });
 
+  /// The day number, used to stagger the grid in as the month opens.
+  final int index;
   final DateTime day;
   final int count;
   final int severity;
@@ -254,6 +261,28 @@ class _DayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final isToday = sameDay(day, AppClock.now());
+    // The month arrives as a sweep rather than all at once: each cell fades and
+    // lifts by two percent, 9ms after the one before it. Both are transform and
+    // opacity, so the grid still scrolls at 60fps, and under reduce-motion the
+    // whole sweep is a cut.
+    final duration = Motion.of(
+      context,
+      const Duration(milliseconds: 260) + Duration(milliseconds: 9 * index),
+    );
+    if (duration == Duration.zero) return _cell(context, scheme, isToday);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Opacity(
+        opacity: 0.4 + 0.6 * t,
+        child: Transform.scale(scale: 0.98 + 0.02 * t, child: child),
+      ),
+      child: _cell(context, scheme, isToday),
+    );
+  }
+
+  Widget _cell(BuildContext context, ColorScheme scheme, bool isToday) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
