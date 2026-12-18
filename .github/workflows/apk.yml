@@ -1,0 +1,56 @@
+# Builds a testable APK on GitHub's runners.
+#
+# No secrets here, by design: the APK is signed with the throwaway debug key the
+# Android toolchain generates on the runner, so nothing of Muhammad's keystore is
+# involved. A store build is signed with his own key on his machine, never here.
+name: apk
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Gates
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build the APK
+        run: flutter build apk --release --target-platform android-arm64
+
+      - name: Check the APK is real
+        run: |
+          set -e
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          test -f "$APK"
+          SIZE=$(stat -c%s "$APK")
+          echo "apk bytes: $SIZE"
+          test "$SIZE" -gt 5000000
+          unzip -l "$APK" | grep -q 'lib/arm64-v8a/libapp.so'
+          unzip -l "$APK" | grep -q 'AndroidManifest.xml'
+          echo "$(sha256sum "$APK")" > apk.sha256
+          cat apk.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migraine-diary-apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            apk.sha256
+          if-no-files-found: error
+          retention-days: 7

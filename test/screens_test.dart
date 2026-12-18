@@ -16,10 +16,24 @@ import 'package:migraine_diary/ui/clock.dart';
 
 /// Store frames of the real screens, rendered with real data, the real Arabic
 /// font and the real icon font, so nothing in a listing is a mock-up.
+/// The Material icon font ships inside the SDK, not in the app. Without it a
+/// frame shows empty boxes, so the frame suite runs only where the SDK is
+/// present and is skipped on a machine that has no Flutter checkout.
+String? _iconFontPath() {
+  final root = Platform.environment['FLUTTER_ROOT'] ??
+      Platform.environment['FLUTTER_SDK'] ??
+      '/tmp/flutter';
+  final path =
+      '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+  return File(path).existsSync() ? path : null;
+}
+
 final boundaryKey = GlobalKey();
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  final iconFont = _iconFontPath();
+  if (iconFont == null) return;
 
   // A frozen clock, so the same frame comes out on every run.
   final now = DateTime(2026, 12, 18, 10, 30);
@@ -76,8 +90,7 @@ void main() {
     await almarai.load();
     final icons = FontLoader('MaterialIcons')
       ..addFont(Future.value(ByteData.sublistView(
-          File('/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf')
-              .readAsBytesSync())));
+          File(_iconFontPath()!).readAsBytesSync())));
     await icons.load();
 
     tester.view.physicalSize = physical;
@@ -146,8 +159,7 @@ void main() {
     await almarai.load();
     final icons = FontLoader('MaterialIcons')
       ..addFont(Future.value(ByteData.sublistView(
-          File('/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf')
-              .readAsBytesSync())));
+          File(_iconFontPath()!).readAsBytesSync())));
     await icons.load();
     tester.view.physicalSize = const Size(1080, 2160);
     tester.view.devicePixelRatio = 3.0;
