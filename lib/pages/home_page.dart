@@ -293,10 +293,10 @@ class _EmptyCard extends StatelessWidget {
         children: [
           AspectRatio(
             aspectRatio: 16 / 9,
-            child: Image.asset(
-              'assets/illustrations/empty_diary.jpg',
-              fit: BoxFit.cover,
-              semanticLabel: l10n.noEntries,
+            child: ClipRect(
+              child: _DriftingImage(
+                semanticLabel: l10n.noEntries,
+              ),
             ),
           ),
           Padding(
@@ -498,4 +498,64 @@ Color _severityColor(BuildContext context, int severity) {
   if (severity <= 3) return scheme.tertiary;
   if (severity <= 6) return scheme.primary;
   return accentCoral;
+}
+
+/// The empty-state illustration drifts: a slow zoom from 1.0 to 1.04 and back
+/// over twenty seconds. It is one transform on one image layer, so it costs a
+/// composited frame rather than a repaint, and it stops when the app is
+/// backgrounded. Under reduce-motion the image is still.
+class _DriftingImage extends StatefulWidget {
+  const _DriftingImage({required this.semanticLabel});
+
+  final String semanticLabel;
+
+  @override
+  State<_DriftingImage> createState() => _DriftingImageState();
+}
+
+class _DriftingImageState extends State<_DriftingImage>
+    with SingleTickerProviderStateMixin, ForegroundTicker {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 20),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    bindForeground(_c);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Motion.reduced(context)) {
+      _c.stop();
+      _c.value = 0;
+    } else if (!_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) => Transform.scale(
+        scale: 1 + 0.04 * Curves.easeInOutSine.transform(_c.value),
+        child: child,
+      ),
+      child: Image.asset(
+        'assets/illustrations/empty_diary.jpg',
+        fit: BoxFit.cover,
+        semanticLabel: widget.semanticLabel,
+      ),
+    );
+  }
 }
