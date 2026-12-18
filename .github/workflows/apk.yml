@@ -28,7 +28,10 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          # 21, not 17: the Android lint that runs inside release builds calls
+          # List.removeLast(), which only exists from 21 on, so on 17 the
+          # lintVital step of a plugin module dies with NoSuchMethodError.
+          java-version: '21'
 
       - uses: subosito/flutter-action@v2
         with:
