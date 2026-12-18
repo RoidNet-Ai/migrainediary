@@ -60,6 +60,15 @@ void main() {
           'localeChosen': true,
           'onboarded': true,
         },
+        'midas': [
+          {
+            'id': 'm1',
+            'date': at(5, 9).toIso8601String(),
+            'days': [3, 4, 5, 4, 2],
+            'headacheDays': 14,
+            'intensity': 7,
+          }
+        ],
         'attacks': [
           attack(1, 9, 5, 8, ['nausea', 'photophobia', 'aura_visual'], ['poor_sleep', 'stress'],
               [{'termId': 'sumatriptan', 'customName': '', 'dose': '50 mg', 'prescribed': true}], 'before'),
@@ -261,6 +270,17 @@ void main() {
         arabic: arabic,
         name: '7_settings',
         go: (t, l) async => t.tap(find.byIcon(Icons.settings_outlined))));
+
+    // Internal frame, not a store screenshot: the MIDAS screen as a person
+    // meets it, with the questions answered.
+    testWidgets('$tag 10 midas', (tester) => shot(tester,
+        arabic: arabic,
+        name: '10_midas',
+        go: (t, l) async {
+          await t.tap(find.text(l['report']!).first);
+          await t.pumpAndSettle();
+          await t.tap(find.byIcon(Icons.assignment_outlined));
+        }));
 
     testWidgets('$tag 9 empty', (tester) => shot(tester,
         arabic: arabic,

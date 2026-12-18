@@ -566,4 +566,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onbSkip => 'تخطي';
+
+  @override
+  String get midasTitle => 'درجة MIDAS';
+
+  @override
+  String get midasIntro =>
+      'خمسة أسئلة عن آخر 3 أشهر، ثم سؤالان يقرأهما الطبيب ولا يدخلان في الحساب. الدرجة يقيسها الطبيب؛ التطبيق يجمع الأيام فقط.';
+
+  @override
+  String get midasQ1 =>
+      'في كم يوماً خلال آخر 3 أشهر تغيّبت عن العمل أو الدراسة بسبب الصداع؟';
+
+  @override
+  String get midasQ2 =>
+      'في كم يوماً خلال آخر 3 أشهر انخفضت إنتاجيتك في العمل أو الدراسة إلى النصف أو أكثر بسبب الصداع؟ (لا تحسب الأيام التي حسبتها في السؤال 1)';
+
+  @override
+  String get midasQ3 =>
+      'في كم يوماً خلال آخر 3 أشهر لم تقم بأعمال المنزل بسبب الصداع؟';
+
+  @override
+  String get midasQ4 =>
+      'في كم يوماً خلال آخر 3 أشهر انخفضت إنتاجيتك في أعمال المنزل إلى النصف أو أكثر بسبب الصداع؟ (لا تحسب الأيام التي حسبتها في السؤال 3)';
+
+  @override
+  String get midasQ5 =>
+      'في كم يوماً خلال آخر 3 أشهر فاتتك أنشطة عائلية أو اجتماعية أو ترفيهية بسبب الصداع؟';
+
+  @override
+  String get midasQA =>
+      'في كم يوماً خلال آخر 3 أشهر كان لديك صداع؟ (إذا استمر الصداع أكثر من يوم، احسب كل يوم)';
+
+  @override
+  String get midasQB => 'على مقياس من 0 إلى 10، ما متوسط شدة هذا الصداع؟';
+
+  @override
+  String get midasNotScored => 'لا يدخل في الحساب';
+
+  @override
+  String get midasScore => 'المجموع';
+
+  @override
+  String get midasGrade => 'الدرجة';
+
+  @override
+  String get midasGradeI => 'إعاقة قليلة أو نادرة';
+
+  @override
+  String get midasGradeII => 'خفيفة أو غير متكررة';
+
+  @override
+  String get midasGradeIII => 'متوسطة';
+
+  @override
+  String get midasGradeIV => 'شديدة';
+
+  @override
+  String get midasSave => 'حفظ الدرجة';
+
+  @override
+  String get midasSaved => 'حُفظت الدرجة';
+
+  @override
+  String get midasNone => 'لم تُسجّل درجة MIDAS بعد';
+
+  @override
+  String get midasAdd => 'أضف درجة MIDAS';
+
+  @override
+  String get midasLast => 'آخر درجة';
+
+  @override
+  String get midasSourceNote =>
+      'الأسئلة من استبيان MIDAS المنشور (Stewart وآخرون، Neurology 2001)، والصياغة العربية ترجمة له.';
+
+  @override
+  String get midasDay => 'يوم';
 }

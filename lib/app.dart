@@ -9,6 +9,7 @@ import 'l10n/app_localizations.dart';
 import 'pages/calendar_page.dart';
 import 'pages/entry_page.dart';
 import 'pages/home_page.dart';
+import 'pages/midas_page.dart';
 import 'pages/onboarding_page.dart';
 import 'pages/paywall_page.dart';
 import 'pages/red_flags_page.dart';
@@ -61,6 +62,7 @@ GoRouter _buildRouter() => GoRouter(
     GoRoute(path: '/sources', pageBuilder: (context, state) => _page(const SourcesPage(), state)),
     GoRoute(path: '/settings', pageBuilder: (context, state) => _page(const SettingsPage(), state)),
     GoRoute(path: '/support', pageBuilder: (context, state) => _page(const PaywallPage(), state)),
+    GoRoute(path: '/midas', pageBuilder: (context, state) => _page(const MidasPage(), state)),
   ],
 );
 

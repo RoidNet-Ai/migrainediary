@@ -58,6 +58,18 @@ class DiaryNotifier extends AsyncNotifier<DiaryData> {
     ));
   }
 
+  Future<void> saveMidas(MidasEntry entry) async {
+    final data = await _current();
+    final list = [...data.midas];
+    final i = list.indexWhere((m) => m.id == entry.id);
+    if (i >= 0) {
+      list[i] = entry;
+    } else {
+      list.add(entry);
+    }
+    await _commit(data.copyWith(midas: list));
+  }
+
   Future<void> clearAll() async {
     final data = await _current();
     await _commit(data.copyWith(attacks: const []));

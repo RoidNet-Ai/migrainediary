@@ -168,21 +168,95 @@ class DiarySettings {
       );
 }
 
+/// One MIDAS questionnaire, answered for the last three months.
+///
+/// Five scored questions count days of lost or half-lost activity; two more
+/// carry the headache-day count and the average pain, which the doctor reads
+/// but the score ignores. The wording is the published instrument (Stewart et
+/// al., Neurology 2001); the app only adds up the days.
+class MidasEntry {
+  const MidasEntry({
+    required this.id,
+    required this.date,
+    required this.days,
+    required this.headacheDays,
+    required this.intensity,
+  });
+
+  final String id;
+  final DateTime date;
+
+  /// Answers to questions 1 to 5, in order.
+  final List<int> days;
+
+  /// Question A: days with headache. Not scored.
+  final int headacheDays;
+
+  /// Question B: average pain, 0 to 10. Not scored.
+  final int intensity;
+
+  int get score => days.fold(0, (sum, d) => sum + d);
+
+  MidasEntry copyWith({
+    List<int>? days,
+    int? headacheDays,
+    int? intensity,
+    DateTime? date,
+  }) =>
+      MidasEntry(
+        id: id,
+        date: date ?? this.date,
+        days: days ?? this.days,
+        headacheDays: headacheDays ?? this.headacheDays,
+        intensity: intensity ?? this.intensity,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'date': date.toIso8601String(),
+        'days': days,
+        'headacheDays': headacheDays,
+        'intensity': intensity,
+      };
+
+  static MidasEntry fromJson(Map<String, dynamic> j) => MidasEntry(
+        id: j['id'] as String,
+        date: DateTime.parse(j['date'] as String),
+        days: ((j['days'] as List?) ?? const [])
+            .map((e) => (e as num).toInt())
+            .toList(),
+        headacheDays: (j['headacheDays'] as num?)?.toInt() ?? 0,
+        intensity: (j['intensity'] as num?)?.toInt() ?? 0,
+      );
+}
+
 class DiaryData {
-  const DiaryData({this.attacks = const [], this.settings = const DiarySettings()});
+  const DiaryData({
+    this.attacks = const [],
+    this.settings = const DiarySettings(),
+    this.midas = const [],
+  });
 
   final List<Attack> attacks;
   final DiarySettings settings;
+  final List<MidasEntry> midas;
 
-  DiaryData copyWith({List<Attack>? attacks, DiarySettings? settings}) => DiaryData(
+  DiaryData copyWith({
+    List<Attack>? attacks,
+    DiarySettings? settings,
+    List<MidasEntry>? midas,
+  }) =>
+      DiaryData(
         attacks: attacks ?? this.attacks,
         settings: settings ?? this.settings,
+        midas: midas ?? this.midas,
       );
 
   String encode() => jsonEncode({
         'version': 1,
         'settings': settings.toJson(),
         'attacks': attacks.map((a) => a.toJson()).toList(),
+        'midas': midas.map((m) => m.toJson()).toList(),
       });
 
   static DiaryData decode(String raw) {
@@ -196,6 +270,10 @@ class DiaryData {
       settings: j['settings'] == null
           ? const DiarySettings()
           : DiarySettings.fromJson(j['settings'] as Map<String, dynamic>),
+      midas: (j['midas'] as List?)
+              ?.map((e) => MidasEntry.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
   }
 }

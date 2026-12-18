@@ -3,7 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../data/midas.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/vocab.dart';
@@ -16,6 +18,7 @@ import '../report/report_data.dart';
 import '../report/report_pdf.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
+import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
 enum ReportPeriod { eightWeeks, threeMonths, all }
@@ -71,6 +74,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             now: now,
           );
           final stats = bundle.stats;
+          final midas = latestMidas(data.midas);
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
@@ -98,6 +102,8 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                 child: Text(l10n.reportSub,
                     style: Theme.of(context).textTheme.bodySmall),
               ),
+              const SizedBox(height: 12),
+              _MidasCard(entry: midas),
               const SizedBox(height: 12),
               if (stats.count == 0)
                 SectionCard(child: Text(l10n.notEnoughData))
@@ -241,6 +247,19 @@ class _ReportPageState extends ConsumerState<ReportPage> {
     return counts;
   }
 
+  /// The MIDAS line as the PDF prints it: score, band and the day it was
+  /// filled in. Null when no questionnaire exists, so the report never carries
+  /// an empty score a doctor would have to interpret.
+  String? _midasLine(WidgetRef ref) {
+    final entry = latestMidas(ref.read(diaryProvider).value?.midas ?? const []);
+    if (entry == null) return null;
+    final grade = romanForGrade(gradeForScore(entry.score));
+    final d = entry.date;
+    final date = '${d.year}-${d.month.toString().padLeft(2, '0')}-'
+        '${d.day.toString().padLeft(2, '0')}';
+    return '${entry.score}  ·  $grade  ·  $date';
+  }
+
   Future<void> _exportPdf(ReportBundle bundle, AppLocalizations l10n) async {
     setState(() => _busy = true);
     try {
@@ -263,6 +282,8 @@ class _ReportPageState extends ConsumerState<ReportPage> {
           footer: l10n.reportFooter,
           notDiagnosis: l10n.notDiagnosis,
           overuse: l10n.medicineOveruse(bundle.medicineDaysLastMonth),
+          midasLabel: l10n.midasTitle,
+          midasValue: _midasLine(ref),
         ),
       );
       await shareBytes(
@@ -344,6 +365,67 @@ class _ListCard extends StatelessWidget {
                   ),
               ],
             ),
+    );
+  }
+}
+
+/// The MIDAS grade on the report, with the way to add or update it.
+class _MidasCard extends ConsumerWidget {
+  const _MidasCard({required this.entry});
+
+  final MidasEntry? entry;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final e = entry;
+    final grade = e == null ? null : gradeForScore(e.score);
+    return SectionCard(
+      title: l10n.midasTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (e == null)
+            Text(l10n.midasNone, style: theme.textTheme.bodyMedium)
+          else ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: StatTile(
+                      value: '${e.score}', label: l10n.midasScore),
+                ),
+                Expanded(
+                  child: StatTile(
+                    value: romanForGrade(grade!),
+                    label: l10n.midasGrade,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: Gap.xs),
+            Text(
+              switch (grade) {
+                MidasGrade.i => l10n.midasGradeI,
+                MidasGrade.ii => l10n.midasGradeII,
+                MidasGrade.iii => l10n.midasGradeIII,
+                MidasGrade.iv => l10n.midasGradeIV,
+              },
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+          const SizedBox(height: Gap.s),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => context.push('/midas'),
+              icon: const Icon(Icons.assignment_outlined, size: 18),
+              label: Text(e == null ? l10n.midasAdd : l10n.midasTitle),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

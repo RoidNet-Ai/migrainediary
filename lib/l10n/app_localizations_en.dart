@@ -574,4 +574,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbSkip => 'Skip';
+
+  @override
+  String get midasTitle => 'MIDAS grade';
+
+  @override
+  String get midasIntro =>
+      'Five questions about the last 3 months, then two more your doctor reads and the score ignores. The grade is the doctor\'s to read; the app only adds up the days.';
+
+  @override
+  String get midasQ1 =>
+      'On how many days in the last 3 months did you miss work or school because of your headaches?';
+
+  @override
+  String get midasQ2 =>
+      'How many days in the last 3 months was your productivity at work or school reduced by half or more because of your headaches? (Do not count days you counted in question 1)';
+
+  @override
+  String get midasQ3 =>
+      'On how many days in the last 3 months did you not do household work because of your headaches?';
+
+  @override
+  String get midasQ4 =>
+      'How many days in the last 3 months was your productivity in household work reduced by half or more because of your headaches? (Do not count days you counted in question 3)';
+
+  @override
+  String get midasQ5 =>
+      'On how many days in the last 3 months did you miss family, social or leisure activities because of your headaches?';
+
+  @override
+  String get midasQA =>
+      'On how many days in the last 3 months did you have a headache? (If a headache lasted more than a day, count each day)';
+
+  @override
+  String get midasQB =>
+      'On a scale of 0 to 10, on average how painful were these headaches?';
+
+  @override
+  String get midasNotScored => 'Not scored';
+
+  @override
+  String get midasScore => 'Total';
+
+  @override
+  String get midasGrade => 'Grade';
+
+  @override
+  String get midasGradeI => 'Minimal or infrequent disability';
+
+  @override
+  String get midasGradeII => 'Mild or infrequent disability';
+
+  @override
+  String get midasGradeIII => 'Moderate disability';
+
+  @override
+  String get midasGradeIV => 'Severe disability';
+
+  @override
+  String get midasSave => 'Save the grade';
+
+  @override
+  String get midasSaved => 'Grade saved';
+
+  @override
+  String get midasNone => 'No MIDAS grade yet';
+
+  @override
+  String get midasAdd => 'Add a MIDAS grade';
+
+  @override
+  String get midasLast => 'Last grade';
+
+  @override
+  String get midasSourceNote =>
+      'The questions are the published MIDAS questionnaire (Stewart et al., Neurology 2001).';
+
+  @override
+  String get midasDay => 'days';
 }

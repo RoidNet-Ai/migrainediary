@@ -25,6 +25,8 @@ class PdfLabels {
     required this.footer,
     required this.notDiagnosis,
     required this.overuse,
+    required this.midasLabel,
+    this.midasValue,
   });
 
   final String title;
@@ -41,6 +43,11 @@ class PdfLabels {
   final String footer;
   final String notDiagnosis;
   final String overuse;
+
+  /// The MIDAS line. Null when no questionnaire has been filled in, so the
+  /// report never shows an empty score a doctor would have to interpret.
+  final String midasLabel;
+  final String? midasValue;
 }
 
 String _duration(Duration d) {
@@ -121,6 +128,8 @@ Future<Uint8List> buildReportPdf({
         row(labels.averageSeverity, '${stats.averageSeverity.toStringAsFixed(1)} / 10'),
         row(labels.averageDuration, _duration(stats.averageDuration)),
         row(labels.medicineDays, '${stats.medicineDays}'),
+        if (labels.midasValue != null)
+          row(labels.midasLabel, labels.midasValue!),
         if (bundle.medicineOveruse)
           pw.Container(
             margin: const pw.EdgeInsets.only(top: 6),

@@ -1114,6 +1114,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get onbSkip;
+
+  /// No description provided for @midasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MIDAS grade'**
+  String get midasTitle;
+
+  /// No description provided for @midasIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Five questions about the last 3 months, then two more your doctor reads and the score ignores. The grade is the doctor\'s to read; the app only adds up the days.'**
+  String get midasIntro;
+
+  /// No description provided for @midasQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'On how many days in the last 3 months did you miss work or school because of your headaches?'**
+  String get midasQ1;
+
+  /// No description provided for @midasQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days in the last 3 months was your productivity at work or school reduced by half or more because of your headaches? (Do not count days you counted in question 1)'**
+  String get midasQ2;
+
+  /// No description provided for @midasQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'On how many days in the last 3 months did you not do household work because of your headaches?'**
+  String get midasQ3;
+
+  /// No description provided for @midasQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days in the last 3 months was your productivity in household work reduced by half or more because of your headaches? (Do not count days you counted in question 3)'**
+  String get midasQ4;
+
+  /// No description provided for @midasQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'On how many days in the last 3 months did you miss family, social or leisure activities because of your headaches?'**
+  String get midasQ5;
+
+  /// No description provided for @midasQA.
+  ///
+  /// In en, this message translates to:
+  /// **'On how many days in the last 3 months did you have a headache? (If a headache lasted more than a day, count each day)'**
+  String get midasQA;
+
+  /// No description provided for @midasQB.
+  ///
+  /// In en, this message translates to:
+  /// **'On a scale of 0 to 10, on average how painful were these headaches?'**
+  String get midasQB;
+
+  /// No description provided for @midasNotScored.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scored'**
+  String get midasNotScored;
+
+  /// No description provided for @midasScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get midasScore;
+
+  /// No description provided for @midasGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get midasGrade;
+
+  /// No description provided for @midasGradeI.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal or infrequent disability'**
+  String get midasGradeI;
+
+  /// No description provided for @midasGradeII.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild or infrequent disability'**
+  String get midasGradeII;
+
+  /// No description provided for @midasGradeIII.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate disability'**
+  String get midasGradeIII;
+
+  /// No description provided for @midasGradeIV.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe disability'**
+  String get midasGradeIV;
+
+  /// No description provided for @midasSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the grade'**
+  String get midasSave;
+
+  /// No description provided for @midasSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade saved'**
+  String get midasSaved;
+
+  /// No description provided for @midasNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No MIDAS grade yet'**
+  String get midasNone;
+
+  /// No description provided for @midasAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a MIDAS grade'**
+  String get midasAdd;
+
+  /// No description provided for @midasLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last grade'**
+  String get midasLast;
+
+  /// No description provided for @midasSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The questions are the published MIDAS questionnaire (Stewart et al., Neurology 2001).'**
+  String get midasSourceNote;
+
+  /// No description provided for @midasDay.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get midasDay;
 }
 
 class _AppLocalizationsDelegate

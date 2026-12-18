@@ -20,6 +20,8 @@ const labels = PdfLabels(
   footer: 'سُجّل بمذكرة الصداع النصفي.',
   notDiagnosis: 'هذا التطبيق لا يشخّص أي حالة.',
   overuse: 'تناول الدواء مرتفع: 12 يوماً في الشهر الأخير.',
+  midasLabel: 'درجة MIDAS',
+  midasValue: '24 · IV · 2026-12-12',
 );
 
 void main() {
