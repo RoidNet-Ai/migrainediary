@@ -15,6 +15,7 @@ class AuraPainter extends CustomPainter {
     this.rings = 5,
     this.intensity = 1.0,
     this.showPoint = true,
+    this.center = const Offset(0.78, 0.42),
   });
 
   /// 0 to 1: how far the record has come, which the rings quietly echo.
@@ -28,9 +29,13 @@ class AuraPainter extends CustomPainter {
   /// controls, where a dot on a progress bar reads as a knob.
   final bool showPoint;
 
+  /// Where the rings sit, as a fraction of the box. The hero puts them in the
+  /// corner the text does not use.
+  final Offset center;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width * 0.78, size.height * 0.42);
+    final c = Offset(size.width * center.dx, size.height * center.dy);
     final maxR = size.shortestSide * 0.95;
     for (var i = rings; i >= 1; i--) {
       final t = i / rings;
@@ -40,7 +45,7 @@ class AuraPainter extends CustomPainter {
         ..strokeWidth = 1.2 + (1 - t) * 1.4
         ..color = Color.lerp(onSurface, accent, 1 - t)!
             .withValues(alpha: (0.05 + 0.10 * (1 - t)) * intensity);
-      canvas.drawCircle(center, radius, paint);
+      canvas.drawCircle(c, radius, paint);
     }
 
     // The attack curve: a baseline that breaks into a jagged peak and settles.
@@ -80,12 +85,12 @@ class AuraPainter extends CustomPainter {
 
     if (showPoint) {
       canvas.drawCircle(
-        center,
+        c,
         size.shortestSide * 0.055,
         Paint()..color = accent.withValues(alpha: 0.85),
       );
       canvas.drawCircle(
-        center,
+        c,
         size.shortestSide * 0.11,
         Paint()..color = accent.withValues(alpha: 0.16),
       );
@@ -98,7 +103,8 @@ class AuraPainter extends CustomPainter {
       old.accent != accent ||
       old.onSurface != onSurface ||
       old.intensity != intensity ||
-      old.showPoint != showPoint;
+      old.showPoint != showPoint ||
+      old.center != center;
 }
 
 /// The severity dial: a filled arc that answers "how bad is it" without a
