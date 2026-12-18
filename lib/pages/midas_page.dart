@@ -5,6 +5,7 @@ import '../data/midas.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/art.dart';
 import '../ui/clock.dart';
 import '../ui/fmt.dart';
 import '../ui/motion.dart';
@@ -126,6 +127,14 @@ class _MidasPageState extends ConsumerState<MidasPage> {
             gradeLabel: gradeLabel,
             scoreLabel: l10n.midasScore,
             gradeTitle: l10n.midasGrade,
+          ),
+          const SizedBox(height: Gap.m),
+          SectionCard(
+            title: l10n.midasGrade,
+            child: BandScale(
+              score: _score,
+              labelFor: (i) => const ['I', 'II', 'III', 'IV'][i],
+            ),
           ),
           const SizedBox(height: Gap.l),
           SizedBox(

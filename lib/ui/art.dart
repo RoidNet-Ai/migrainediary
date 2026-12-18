@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'motion.dart';
+
 import 'theme.dart';
 
 /// Artwork drawn by code, in this app's own language: an aura of rings around a
@@ -302,6 +304,162 @@ class WeekBars extends StatelessWidget {
         ),
         const SizedBox(height: Gap.s),
         Text(caption, style: text.bodySmall),
+      ],
+    );
+  }
+}
+
+/// The app's own mark, drawn rather than shipped as a bitmap: a navy disc with
+/// a coral arc over it. It is the same shape as the launcher icon, so a screen
+/// that carries it looks like the same app as the one on the home screen.
+class AppMark extends StatelessWidget {
+  const AppMark({super.key, this.size = 64, this.animate = true});
+
+  final double size;
+  final bool animate;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final mark = CustomPaint(
+      size: Size.square(size),
+      painter: _MarkPainter(disc: scheme.primary, arc: accentCoral),
+    );
+    if (!animate) return mark;
+    return BreathingRings(period: const Duration(seconds: 7), child: mark);
+  }
+}
+
+class _MarkPainter extends CustomPainter {
+  _MarkPainter({required this.disc, required this.arc});
+
+  final Color disc;
+  final Color arc;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = Offset(size.width / 2, size.height / 2);
+    final r = size.width / 2;
+    canvas.drawCircle(c, r, Paint()..color = disc);
+    // An aura: one open arc over the point, the same shape the home hero and
+    // the launcher icon use. Two arcs, the inner one shorter, so it reads as a
+    // wave leaving a point rather than a smile.
+    final paint = Paint()
+      ..color = arc
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.1
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: r * 0.66),
+      -2.85,
+      1.75,
+      false,
+      paint,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: r * 0.4),
+      -2.7,
+      1.3,
+      false,
+      paint..strokeWidth = size.width * 0.085,
+    );
+    canvas.drawCircle(
+      Offset(c.dx, c.dy + r * 0.1),
+      size.width * 0.085,
+      Paint()..color = arc,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_MarkPainter old) => old.disc != disc || old.arc != arc;
+}
+
+/// The MIDAS bands as one bar, with the score marked on it. The bands are the
+/// published ones, so a person can see where their number falls without the app
+/// telling them what it means.
+class BandScale extends StatelessWidget {
+  const BandScale({super.key, required this.score, required this.labelFor});
+
+  final int score;
+
+  /// Returns the short label for a band index 0 to 3.
+  final String Function(int) labelFor;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    // Bands are 0-5, 6-10, 11-20 and 21+. The bar is drawn on a 0 to 30 scale
+    // with the last band open-ended, so the marker never sits at the far edge.
+    const bounds = [5.0, 10.0, 20.0, 30.0];
+    final fraction = (score / 30).clamp(0.0, 1.0);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final w = constraints.maxWidth;
+            return SizedBox(
+              height: 44,
+              child: Stack(
+                children: [
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 16,
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < 4; i++)
+                          Expanded(
+                            flex: (bounds[i] - (i == 0 ? 0 : bounds[i - 1]))
+                                .round(),
+                            child: Container(
+                              height: 10,
+                              margin: const EdgeInsets.symmetric(horizontal: 1),
+                              decoration: BoxDecoration(
+                                color: (i == 3 ? accentCoral : scheme.primary)
+                                    .withValues(alpha: 0.18 + 0.14 * i),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    left: (w * fraction - 2).clamp(0.0, w - 4),
+                    bottom: 10,
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 4,
+                          height: 22,
+                          decoration: BoxDecoration(
+                            color: scheme.onSurface,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        Row(
+          children: [
+            for (var i = 0; i < 4; i++)
+              Expanded(
+                child: Text(
+                  labelFor(i),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelSmall
+                      ?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ),
+          ],
+        ),
       ],
     );
   }

@@ -160,7 +160,7 @@
   "sourceNice": "NICE CG150, Headaches in over 12s: diagnosis and management. Recommendations 1.1.1 and 1.1.4. Last updated 3 June 2025.",
   "sourcePlay": "Google Play Health Content and Services policy: health apps declare their function and publish a privacy policy.",
   "privacyTitle": "Your data",
-  "privacyBody": "Every entry stays on this phone. No account, no cloud, no analytics, no advertising. Nothing leaves the device unless you export it yourself.",
+  "privacyBody": "Everything you enter stays on this phone. No account, no cloud, no analytics. Nothing leaves the device unless you export it yourself. Ads are only requested after you consent, and supporting the app removes them for good.",
   "privacyPolicyPending": "A privacy policy link for the store listing is still to be provided.",
   "notMedicalDevice": "This app is not a medical device and does not diagnose, treat, cure or prevent any condition.",
   "consultDoctor": "Talk to a healthcare professional about your headaches.",

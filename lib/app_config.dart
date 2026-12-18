@@ -6,6 +6,11 @@ class AppConfig {
       'https://www.nice.org.uk/guidance/cg150/chapter/Recommendations';
   static const int eightWeekDays = 56;
 
+  /// The published MIDAS questionnaire: Stewart, Lipton, Dowson and Sawyer,
+  /// Neurology 2001;56(suppl 1):S20-S28.
+  static const String midasUrl =
+      'https://doi.org/10.1212/WNL.56.suppl_1.S20';
+
   /// Medication-overuse flag: NICE CG150 1.1.5 asks about using acute
   /// treatment on more than 10 days a month for triptans, or 15 for simple
   /// analgesics. The app warns above the lower bound rather than diagnosing.

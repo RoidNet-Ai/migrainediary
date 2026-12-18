@@ -788,7 +788,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Every entry stays on this phone. No account, no cloud, no analytics, no advertising. Nothing leaves the device unless you export it yourself.'**
+  /// **'Everything you enter stays on this phone. No account, no cloud, no analytics. Nothing leaves the device unless you export it yourself. Ads are only requested after you consent, and supporting the app removes them for good.'**
   String get privacyBody;
 
   /// No description provided for @privacyPolicyPending.

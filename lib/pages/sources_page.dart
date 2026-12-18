@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app_config.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/art.dart';
 import '../ui/widgets.dart';
 
 class SourcesPage extends StatelessWidget {
@@ -16,6 +17,26 @@ class SourcesPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
+          Row(
+            children: [
+              const AppMark(size: 44),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.appName,
+                        style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      l10n.appTagline,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           SectionCard(
             title: 'NICE CG150',
             child: Column(
@@ -30,6 +51,25 @@ class SourcesPage extends StatelessWidget {
                   ),
                   icon: const Icon(Icons.open_in_new, size: 18),
                   label: const Text('nice.org.uk/guidance/cg150'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SectionCard(
+            title: 'MIDAS',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.midasSourceNote),
+                const SizedBox(height: 8),
+                TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.parse(AppConfig.midasUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.open_in_new, size: 18),
+                  label: const Text('doi.org/10.1212/WNL.56.suppl_1.S20'),
                 ),
               ],
             ),

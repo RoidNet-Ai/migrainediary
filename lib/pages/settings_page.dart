@@ -7,6 +7,7 @@ import '../monetization/ads_init.dart';
 import '../monetization/purchases.dart';
 import '../data/repository.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/art.dart';
 import '../ui/widgets.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -23,6 +24,28 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
+          // The app's own mark, so the settings page is recognisably this app
+          // and not a generic list of switches.
+          Row(
+            children: [
+              const AppMark(size: 48),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.appName,
+                        style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      AppConfig.version,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           SectionCard(
             title: l10n.settingsLanguage,
             child: Column(
