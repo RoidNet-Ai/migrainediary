@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
+import '../monetization/ad_slots.dart';
 import '../ui/clock.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
@@ -42,6 +43,7 @@ class HomePage extends ConsumerWidget {
           const SizedBox(width: Gap.s),
         ],
       ),
+      bottomNavigationBar: const AdFooter(),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),

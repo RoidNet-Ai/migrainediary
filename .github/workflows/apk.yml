@@ -11,6 +11,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Store and ad ids come from repo secrets. Unset is empty, and empty is
+      # off: no consent prompt, no ad request, nothing for sale. The same
+      # variable names the rest of the fleet uses.
+      RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+      ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+      ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
+      ADMOB_INTERSTITIAL_ANDROID: ${{ secrets.ADMOB_INTERSTITIAL_ANDROID }}
+      ADMOB_NATIVE_ANDROID: ${{ secrets.ADMOB_NATIVE_ANDROID }}
+      ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
+      ADMOB_APP_OPEN_ANDROID: ${{ secrets.ADMOB_APP_OPEN_ANDROID }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,7 +45,21 @@ jobs:
           flutter test
 
       - name: Build the APK
-        run: flutter build apk --release --target-platform android-arm64
+        run: |
+          set -e
+          ARGS=(--release --target-platform android-arm64)
+          for k in RC_ANDROID_KEY ADMOB_APP_ID_ANDROID ADMOB_BANNER_ANDROID \
+                   ADMOB_INTERSTITIAL_ANDROID ADMOB_NATIVE_ANDROID \
+                   ADMOB_REWARDED_ANDROID ADMOB_APP_OPEN_ANDROID; do
+            v="${!k}"
+            if [ -n "$v" ]; then
+              ARGS+=("--dart-define=$k=$v")
+              echo "define $k: set"
+            else
+              echo "define $k: empty, that format stays off"
+            fi
+          done
+          flutter build apk "${ARGS[@]}"
 
       - name: Check the APK is real
         run: |

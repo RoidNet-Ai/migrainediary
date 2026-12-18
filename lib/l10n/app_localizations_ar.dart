@@ -481,4 +481,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextMonth => 'الشهر التالي';
+
+  @override
+  String get supportTitle => 'دعم التطبيق';
+
+  @override
+  String get supportLead =>
+      'التطبيق مجاني، وسيبقى مجانياً. الدعم يزيل الإعلانات ويفتح التحليل.';
+
+  @override
+  String get supportOneTime => 'دفعة واحدة، بلا اشتراك.';
+
+  @override
+  String get supportPerksTitle => 'ما يفتحه الدعم';
+
+  @override
+  String get supportPerk1 => 'إزالة الإعلانات نهائياً';
+
+  @override
+  String get supportPerk2 => 'درجة MIDAS على التقرير';
+
+  @override
+  String get supportPerk3 => 'عرض النمط الشهري';
+
+  @override
+  String get supportFreeTitle => 'ويبقى مجاناً دائماً';
+
+  @override
+  String get supportFreeBody =>
+      'المذكرة، تسجيل النوبة، شاشة العلامات الحمراء، وملف PDF الذي يقرأه الطبيب.';
+
+  @override
+  String supportBuy(Object price) {
+    return 'الدعم بمبلغ $price';
+  }
+
+  @override
+  String get supportRestore => 'استعادة الشراء';
+
+  @override
+  String get supportThanks => 'شكراً لك. أُزيلت الإعلانات.';
+
+  @override
+  String get supportFailed => 'لم تكتمل العملية.';
+
+  @override
+  String get supportUnavailable => 'المتجر غير متاح الآن. يمكنك الدعم لاحقاً.';
+
+  @override
+  String get settingsSupport => 'الدعم والإعلانات';
+
+  @override
+  String get settingsRemoveAds => 'إزالة الإعلانات ودعم التطبيق';
+
+  @override
+  String get settingsPrivacyOptions => 'خيارات الخصوصية';
 }

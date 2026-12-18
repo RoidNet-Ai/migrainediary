@@ -488,4 +488,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextMonth => 'Next month';
+
+  @override
+  String get supportTitle => 'Support the app';
+
+  @override
+  String get supportLead =>
+      'The app is free and stays free. Supporting it removes the ads and opens the analysis.';
+
+  @override
+  String get supportOneTime => 'One payment, no subscription.';
+
+  @override
+  String get supportPerksTitle => 'What supporting opens';
+
+  @override
+  String get supportPerk1 => 'Ads gone for good';
+
+  @override
+  String get supportPerk2 => 'A MIDAS grade on the report';
+
+  @override
+  String get supportPerk3 => 'The monthly pattern view';
+
+  @override
+  String get supportFreeTitle => 'Free forever';
+
+  @override
+  String get supportFreeBody =>
+      'The diary, the attack entry, the red-flag screen and the PDF your doctor reads.';
+
+  @override
+  String supportBuy(Object price) {
+    return 'Support for $price';
+  }
+
+  @override
+  String get supportRestore => 'Restore purchase';
+
+  @override
+  String get supportThanks => 'Thank you. The ads are gone.';
+
+  @override
+  String get supportFailed => 'That did not go through.';
+
+  @override
+  String get supportUnavailable =>
+      'The store is not available right now. You can support later.';
+
+  @override
+  String get settingsSupport => 'Support and ads';
+
+  @override
+  String get settingsRemoveAds => 'Remove ads and support the app';
+
+  @override
+  String get settingsPrivacyOptions => 'Privacy options';
 }

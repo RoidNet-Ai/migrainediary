@@ -958,6 +958,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next month'**
   String get nextMonth;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the app'**
+  String get supportTitle;
+
+  /// No description provided for @supportLead.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is free and stays free. Supporting it removes the ads and opens the analysis.'**
+  String get supportLead;
+
+  /// No description provided for @supportOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'One payment, no subscription.'**
+  String get supportOneTime;
+
+  /// No description provided for @supportPerksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What supporting opens'**
+  String get supportPerksTitle;
+
+  /// No description provided for @supportPerk1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads gone for good'**
+  String get supportPerk1;
+
+  /// No description provided for @supportPerk2.
+  ///
+  /// In en, this message translates to:
+  /// **'A MIDAS grade on the report'**
+  String get supportPerk2;
+
+  /// No description provided for @supportPerk3.
+  ///
+  /// In en, this message translates to:
+  /// **'The monthly pattern view'**
+  String get supportPerk3;
+
+  /// No description provided for @supportFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever'**
+  String get supportFreeTitle;
+
+  /// No description provided for @supportFreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The diary, the attack entry, the red-flag screen and the PDF your doctor reads.'**
+  String get supportFreeBody;
+
+  /// No description provided for @supportBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Support for {price}'**
+  String supportBuy(Object price);
+
+  /// No description provided for @supportRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get supportRestore;
+
+  /// No description provided for @supportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. The ads are gone.'**
+  String get supportThanks;
+
+  /// No description provided for @supportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not go through.'**
+  String get supportFailed;
+
+  /// No description provided for @supportUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is not available right now. You can support later.'**
+  String get supportUnavailable;
+
+  /// No description provided for @settingsSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support and ads'**
+  String get settingsSupport;
+
+  /// No description provided for @settingsRemoveAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ads and support the app'**
+  String get settingsRemoveAds;
+
+  /// No description provided for @settingsPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy options'**
+  String get settingsPrivacyOptions;
 }
 
 class _AppLocalizationsDelegate

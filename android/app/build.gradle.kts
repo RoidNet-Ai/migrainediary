@@ -4,6 +4,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// AdMob application id for the manifest placeholder. The real id arrives from
+// CI (ADMOB_APP_ID_ANDROID); it is empty until the AdMob record exists, and the
+// Dart side then keeps ads off rather than shipping a wired-looking build.
+val admobAppId: String =
+    System.getenv("ADMOB_APP_ID_ANDROID")
+        ?.takeIf { it.startsWith("ca-app-pub-") }
+        ?: ""
+
 android {
     namespace = "com.roidnet.migraine_diary"
     compileSdk = flutter.compileSdkVersion
@@ -27,6 +35,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] = admobAppId
     }
 
     buildTypes {

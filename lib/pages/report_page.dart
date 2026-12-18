@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/vocab.dart';
 import '../l10n/app_localizations.dart';
+import '../monetization/ad_slots.dart';
 import '../ui/clock.dart';
 import '../report/csv.dart';
 import '../report/export.dart';
@@ -29,6 +30,14 @@ class ReportPage extends ConsumerStatefulWidget {
 class _ReportPageState extends ConsumerState<ReportPage> {
   ReportPeriod _period = ReportPeriod.eightWeeks;
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Warm one full-screen ad while the report is being read. The only moment
+    // this app shows one is after the file is already in the person's hands.
+    FullscreenAds.preload();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -246,6 +255,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
         mime: 'application/pdf',
         subject: l10n.reportTitle,
       );
+      // The PDF is free and already saved. Only now, and only once a session,
+      // is a full-screen ad allowed anywhere near it.
+      await FullscreenAds.maybeShow();
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context)

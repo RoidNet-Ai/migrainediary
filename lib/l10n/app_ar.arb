@@ -143,5 +143,22 @@
   "perWeekShort": "في الأسبوع",
   "weeklyCaption": "كل عمود أسبوع، الأقدم أولاً",
   "previousMonth": "الشهر السابق",
-  "nextMonth": "الشهر التالي"
+  "nextMonth": "الشهر التالي",
+  "supportTitle": "دعم التطبيق",
+  "supportLead": "التطبيق مجاني، وسيبقى مجانياً. الدعم يزيل الإعلانات ويفتح التحليل.",
+  "supportOneTime": "دفعة واحدة، بلا اشتراك.",
+  "supportPerksTitle": "ما يفتحه الدعم",
+  "supportPerk1": "إزالة الإعلانات نهائياً",
+  "supportPerk2": "درجة MIDAS على التقرير",
+  "supportPerk3": "عرض النمط الشهري",
+  "supportFreeTitle": "ويبقى مجاناً دائماً",
+  "supportFreeBody": "المذكرة، تسجيل النوبة، شاشة العلامات الحمراء، وملف PDF الذي يقرأه الطبيب.",
+  "supportBuy": "الدعم بمبلغ {price}",
+  "supportRestore": "استعادة الشراء",
+  "supportThanks": "شكراً لك. أُزيلت الإعلانات.",
+  "supportFailed": "لم تكتمل العملية.",
+  "supportUnavailable": "المتجر غير متاح الآن. يمكنك الدعم لاحقاً.",
+  "settingsSupport": "الدعم والإعلانات",
+  "settingsRemoveAds": "إزالة الإعلانات ودعم التطبيق",
+  "settingsPrivacyOptions": "خيارات الخصوصية"
 }

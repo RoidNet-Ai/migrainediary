@@ -7,6 +7,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
+import '../monetization/ad_slots.dart';
 import '../ui/clock.dart';
 import '../ui/fmt.dart';
 import '../ui/theme.dart';
@@ -40,6 +41,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
     final async = ref.watch(diaryProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.viewCalendar)),
+      bottomNavigationBar: const AdFooter(),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),

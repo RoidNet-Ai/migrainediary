@@ -240,5 +240,22 @@
   "perWeekShort": "per week",
   "weeklyCaption": "One column per week, oldest first",
   "previousMonth": "Previous month",
-  "nextMonth": "Next month"
+  "nextMonth": "Next month",
+  "supportTitle": "Support the app",
+  "supportLead": "The app is free and stays free. Supporting it removes the ads and opens the analysis.",
+  "supportOneTime": "One payment, no subscription.",
+  "supportPerksTitle": "What supporting opens",
+  "supportPerk1": "Ads gone for good",
+  "supportPerk2": "A MIDAS grade on the report",
+  "supportPerk3": "The monthly pattern view",
+  "supportFreeTitle": "Free forever",
+  "supportFreeBody": "The diary, the attack entry, the red-flag screen and the PDF your doctor reads.",
+  "supportBuy": "Support for {price}",
+  "supportRestore": "Restore purchase",
+  "supportThanks": "Thank you. The ads are gone.",
+  "supportFailed": "That did not go through.",
+  "supportUnavailable": "The store is not available right now. You can support later.",
+  "settingsSupport": "Support and ads",
+  "settingsRemoveAds": "Remove ads and support the app",
+  "settingsPrivacyOptions": "Privacy options"
 }

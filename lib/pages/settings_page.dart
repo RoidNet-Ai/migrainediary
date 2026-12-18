@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../app_config.dart';
+import '../monetization/ads_init.dart';
+import '../monetization/purchases.dart';
 import '../data/repository.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/widgets.dart';
@@ -54,6 +56,8 @@ class SettingsPage extends ConsumerWidget {
                   .updateSettings(settings.copyWith(trackMenstrual: v)),
             ),
           ),
+          const SizedBox(height: 12),
+          const _SupportSection(),
           const SizedBox(height: 12),
           SectionCard(
             title: l10n.settingsData,
@@ -113,5 +117,71 @@ class SettingsPage extends ConsumerWidget {
     );
     if (ok != true) return;
     await ref.read(diaryProvider.notifier).clearAll();
+  }
+}
+
+/// Support, restore, and the consent row that only appears where the law
+/// requires a way to change the answer.
+class _SupportSection extends StatelessWidget {
+  const _SupportSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final supporter = PurchasesService.supporter.value;
+    return SectionCard(
+      title: l10n.settingsSupport,
+      child: Column(
+        children: [
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              supporter ? Icons.favorite : Icons.favorite_outline,
+              color: theme.colorScheme.primary,
+            ),
+            title: Text(
+              supporter ? l10n.supportThanks : l10n.settingsRemoveAds,
+            ),
+            subtitle: supporter ? null : Text(l10n.supportOneTime),
+            trailing: supporter ? null : const Icon(Icons.chevron_right),
+            onTap: supporter ? null : () => context.push('/support'),
+          ),
+          const _PrivacyOptionsRow(),
+        ],
+      ),
+    );
+  }
+}
+
+class _PrivacyOptionsRow extends StatefulWidget {
+  const _PrivacyOptionsRow();
+
+  @override
+  State<_PrivacyOptionsRow> createState() => _PrivacyOptionsRowState();
+}
+
+class _PrivacyOptionsRowState extends State<_PrivacyOptionsRow> {
+  bool _required = false;
+
+  @override
+  void initState() {
+    super.initState();
+    AdsInit.privacyOptionsRequired().then((required) {
+      if (mounted && required) setState(() => _required = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_required) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.privacy_tip_outlined),
+      title: Text(l10n.settingsPrivacyOptions),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: AdsInit.showPrivacyOptions,
+    );
   }
 }
