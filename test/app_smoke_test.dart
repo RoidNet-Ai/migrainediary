@@ -19,7 +19,9 @@ void main() {
   });
 
   testWidgets('home screen renders in Arabic and starts an attack', (tester) async {
-    final store = MemoryDiaryStore();
+    final store = MemoryDiaryStore(
+      '{"version":1,"settings":{"arabic":true,"trackMenstrual":true,"localeChosen":true,"onboarded":true},"attacks":[]}',
+    );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [diaryStoreProvider.overrideWithValue(store)],
@@ -43,9 +45,59 @@ void main() {
     expect(find.text('حفظ'), findsWidgets);
   });
 
+  testWidgets('a fresh install on an Arabic phone opens the intro in Arabic',
+      (tester) async {
+    // No language has been chosen yet, so the phone decides. This is the case
+    // that was broken elsewhere: the language a country expects never showed.
+    TestWidgetsFlutterBinding.instance.platformDispatcher.localeTestValue =
+        const Locale('ar');
+    addTearDown(() => TestWidgetsFlutterBinding
+        .instance.platformDispatcher.clearLocaleTestValue());
+    final store = MemoryDiaryStore();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [diaryStoreProvider.overrideWithValue(store)],
+        child: const MigraineApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Page one: the gesture, then the duration, then privacy.
+    expect(find.text('نوبة واحدة، بلمسة'), findsOneWidget);
+    await tester.tap(find.text('التالي'));
+    await tester.pumpAndSettle();
+    expect(find.text('ثمانية أسابيع، ثم تقرير'), findsOneWidget);
+    await tester.tap(find.text('التالي'));
+    await tester.pumpAndSettle();
+    expect(find.text('لا حساب، ولا شيء يخرج من هاتفك'), findsOneWidget);
+
+    // The last button ends the intro and the diary is there.
+    await tester.tap(find.text('ابدأ'));
+    await tester.pumpAndSettle();
+    expect(find.text('مذكرة الصداع النصفي'), findsOneWidget);
+  });
+
+  testWidgets('a fresh install on a non-Arabic phone opens in English',
+      (tester) async {
+    TestWidgetsFlutterBinding.instance.platformDispatcher.localeTestValue =
+        const Locale('tr', 'TR');
+    addTearDown(() => TestWidgetsFlutterBinding
+        .instance.platformDispatcher.clearLocaleTestValue());
+    final store = MemoryDiaryStore();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [diaryStoreProvider.overrideWithValue(store)],
+        child: const MigraineApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('One tap starts an attack'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+  });
+
   testWidgets('english UI renders after the setting changes', (tester) async {
     final store = MemoryDiaryStore(
-      '{"version":1,"settings":{"arabic":false,"trackMenstrual":true},"attacks":[]}',
+      '{"version":1,"settings":{"arabic":false,"trackMenstrual":true,"localeChosen":true,"onboarded":true},"attacks":[]}',
     );
     await tester.pumpWidget(
       ProviderScope(

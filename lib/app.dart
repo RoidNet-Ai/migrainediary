@@ -9,6 +9,7 @@ import 'l10n/app_localizations.dart';
 import 'pages/calendar_page.dart';
 import 'pages/entry_page.dart';
 import 'pages/home_page.dart';
+import 'pages/onboarding_page.dart';
 import 'pages/paywall_page.dart';
 import 'pages/red_flags_page.dart';
 import 'pages/report_page.dart';
@@ -48,7 +49,7 @@ CustomTransitionPage<void> _page(Widget child, GoRouterState state) {
 
 GoRouter _buildRouter() => GoRouter(
   routes: [
-    GoRoute(path: '/', pageBuilder: (context, state) => _page(const HomePage(), state)),
+    GoRoute(path: '/', pageBuilder: (context, state) => _page(const RootGate(), state)),
     GoRoute(
       path: '/entry',
       builder: (context, state) =>
@@ -78,7 +79,13 @@ class _MigraineAppState extends ConsumerState<MigraineApp> {
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
-    final locale = Locale(settings.arabic ? 'ar' : 'en');
+    // Until the person picks a language, follow the phone. An Arabic phone
+    // opens in Arabic; a Turkish or English phone opens in English rather than
+    // in a language its owner did not choose.
+    final arabic = settings.localeChosen
+        ? settings.arabic
+        : WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'ar';
+    final locale = Locale(arabic ? 'ar' : 'en');
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,
       debugShowCheckedModeBanner: false,
@@ -93,6 +100,24 @@ class _MigraineAppState extends ConsumerState<MigraineApp> {
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       routerConfig: _router,
+    );
+  }
+}
+
+/// The first screen: the three intro pages once, then the diary. A returning
+/// person never sees the intro flash, because the gate waits for the stored
+/// settings instead of deciding on the defaults.
+class RootGate extends ConsumerWidget {
+  const RootGate({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(diaryProvider);
+    return async.when(
+      loading: () => const Scaffold(body: SizedBox.shrink()),
+      error: (e, _) => const HomePage(),
+      data: (data) =>
+          data.settings.onboarded ? const HomePage() : const OnboardingPage(),
     );
   }
 }

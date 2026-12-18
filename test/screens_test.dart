@@ -54,7 +54,12 @@ void main() {
 
   String seed(bool arabic) => jsonEncode({
         'version': 1,
-        'settings': {'arabic': arabic, 'trackMenstrual': true},
+        'settings': {
+          'arabic': arabic,
+          'trackMenstrual': true,
+          'localeChosen': true,
+          'onboarded': true,
+        },
         'attacks': [
           attack(1, 9, 5, 8, ['nausea', 'photophobia', 'aura_visual'], ['poor_sleep', 'stress'],
               [{'termId': 'sumatriptan', 'customName': '', 'dose': '50 mg', 'prescribed': true}], 'before'),
@@ -104,7 +109,12 @@ void main() {
             overrides: [
               diaryStoreProvider.overrideWithValue(MemoryDiaryStore(jsonEncode({
                 'version': 1,
-                'settings': {'arabic': arabic, 'trackMenstrual': true},
+                'settings': {
+          'arabic': arabic,
+          'trackMenstrual': true,
+          'localeChosen': true,
+          'onboarded': true,
+        },
                 'attacks': [],
               })))
             ],
@@ -128,7 +138,12 @@ void main() {
           diaryStoreProvider.overrideWithValue(MemoryDiaryStore(empty
               ? jsonEncode({
                   'version': 1,
-                  'settings': {'arabic': arabic, 'trackMenstrual': true},
+                  'settings': {
+          'arabic': arabic,
+          'trackMenstrual': true,
+          'localeChosen': true,
+          'onboarded': true,
+        },
                   'attacks': [],
                 })
               : seed(arabic)))

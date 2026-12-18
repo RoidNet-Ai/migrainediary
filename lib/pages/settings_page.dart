@@ -32,16 +32,16 @@ class SettingsPage extends ConsumerWidget {
                   value: true,
                   groupValue: settings.arabic,
                   title: Text(l10n.settingsArabic),
-                  onChanged: (v) => notifier
-                      .updateSettings(settings.copyWith(arabic: v ?? true)),
+                  onChanged: (v) => notifier.updateSettings(
+                      settings.copyWith(arabic: v ?? true, localeChosen: true)),
                 ),
                 RadioListTile<bool>(
                   contentPadding: EdgeInsets.zero,
                   value: false,
                   groupValue: settings.arabic,
                   title: Text(l10n.settingsEnglish),
-                  onChanged: (v) => notifier
-                      .updateSettings(settings.copyWith(arabic: v ?? false)),
+                  onChanged: (v) => notifier.updateSettings(
+                      settings.copyWith(arabic: v ?? false, localeChosen: true)),
                 ),
               ],
             ),

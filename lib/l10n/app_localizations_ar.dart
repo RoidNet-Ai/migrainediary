@@ -536,4 +536,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsPrivacyOptions => 'خيارات الخصوصية';
+
+  @override
+  String get onb1Title => 'نوبة واحدة، بلمسة';
+
+  @override
+  String get onb1Body =>
+      'اضغط عند البداية، وأضف التفاصيل عندما تستطيع. الإدخال الكامل في أقل من عشرين ثانية.';
+
+  @override
+  String get onb2Title => 'ثمانية أسابيع، ثم تقرير';
+
+  @override
+  String get onb2Body =>
+      'تطلب NICE CG150 ثمانية أسابيع من التسجيل. بعدها ملف PDF مجاني جاهز للطبيب.';
+
+  @override
+  String get onb3Title => 'لا حساب، ولا شيء يخرج من هاتفك';
+
+  @override
+  String get onb3Body =>
+      'كل ما تسجله يبقى على هاتفك. وشاشة العلامات الحمراء تنقل كلام الدليل، ولا تشخّص.';
+
+  @override
+  String get onbNext => 'التالي';
+
+  @override
+  String get onbStart => 'ابدأ';
+
+  @override
+  String get onbSkip => 'تخطي';
 }

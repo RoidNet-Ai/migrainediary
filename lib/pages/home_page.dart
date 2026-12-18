@@ -75,16 +75,25 @@ class HomePage extends ConsumerWidget {
               if (attacks.isNotEmpty)
               SectionCard(
                 title: l10n.last7Days,
+                // Each tile takes an equal third and wraps its label, so a
+                // narrow phone never pushes the third one off the card.
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    StatTile(value: num_(week.count), label: l10n.attacksCount),
-                    StatTile(
-                        value: num_(week.headacheDays),
-                        label: l10n.daysWithHeadache),
-                    StatTile(
-                      value: attacks.isEmpty ? '0' : num_(week.averageSeverity),
-                      label: l10n.averageSeverity,
+                    Expanded(
+                        child: StatTile(
+                            value: num_(week.count),
+                            label: l10n.attacksCount)),
+                    Expanded(
+                        child: StatTile(
+                            value: num_(week.headacheDays),
+                            label: l10n.daysWithHeadache)),
+                    Expanded(
+                      child: StatTile(
+                        value:
+                            attacks.isEmpty ? '0' : num_(week.averageSeverity),
+                        label: l10n.averageSeverity,
+                      ),
                     ),
                   ],
                 ),
@@ -100,7 +109,10 @@ class HomePage extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(l10n.recentEntries, style: theme.textTheme.titleMedium),
+                  Expanded(
+                    child: Text(l10n.recentEntries,
+                        style: theme.textTheme.titleMedium),
+                  ),
                   TextButton(
                     onPressed: () => context.push('/calendar'),
                     child: Text(l10n.viewCalendar),

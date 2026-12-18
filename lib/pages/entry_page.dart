@@ -7,6 +7,7 @@ import '../data/repository.dart';
 import '../data/vocab.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/clock.dart';
+import '../ui/theme.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
 import '../ui/motion.dart';
@@ -250,9 +251,12 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             ),
           ),
           const SizedBox(height: 20),
-          FilledButton(
-            onPressed: _saving ? null : () => _save(context, l10n),
-            child: Text(l10n.save),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: _saving ? null : () => _save(context, l10n),
+              child: Text(l10n.save),
+            ),
           ),
         ],
           ),
@@ -472,9 +476,25 @@ class _TimeRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            Text(label),
-            const Spacer(),
-            Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+            // A narrow phone with a long Arabic label must not push the value
+            // off the row: the label gives way, the value never disappears.
+            Expanded(
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+            ),
+            const SizedBox(width: Gap.s),
+            Flexible(
+              child: Text(
+                value,
+                textAlign: TextAlign.end,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
             const SizedBox(width: 6),
             const Icon(Icons.edit_calendar_outlined, size: 18),
           ],

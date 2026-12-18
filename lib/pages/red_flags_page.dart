@@ -99,14 +99,17 @@ class RedFlagsPage extends StatelessWidget {
           const SizedBox(height: Gap.m),
           Text(l10n.redFlagQuote, style: theme.textTheme.bodySmall),
           const SizedBox(height: Gap.l),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: scheme.error,
-              foregroundColor: scheme.onError,
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: scheme.error,
+                foregroundColor: scheme.onError,
+              ),
+              onPressed: () => launchUrl(Uri(scheme: 'tel', path: '112')),
+              icon: const Icon(Icons.call),
+              label: Text(l10n.redFlagsAction),
             ),
-            onPressed: () => launchUrl(Uri(scheme: 'tel', path: '112')),
-            icon: const Icon(Icons.call),
-            label: Text(l10n.redFlagsAction),
           ),
           const SizedBox(height: Gap.l),
           Text(l10n.notDiagnosis, style: theme.textTheme.bodySmall),

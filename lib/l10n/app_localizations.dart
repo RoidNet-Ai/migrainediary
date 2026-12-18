@@ -1060,6 +1060,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy options'**
   String get settingsPrivacyOptions;
+
+  /// No description provided for @onb1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap starts an attack'**
+  String get onb1Title;
+
+  /// No description provided for @onb1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap when it starts, add the details when you can. The full entry takes under twenty seconds.'**
+  String get onb1Body;
+
+  /// No description provided for @onb2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Eight weeks, then a report'**
+  String get onb2Title;
+
+  /// No description provided for @onb2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'NICE CG150 asks for eight weeks of recording. After that, a free PDF your doctor can read.'**
+  String get onb2Body;
+
+  /// No description provided for @onb3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, nothing leaves your phone'**
+  String get onb3Title;
+
+  /// No description provided for @onb3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you record stays on your phone. The red-flag screen quotes the guideline; it does not diagnose.'**
+  String get onb3Body;
+
+  /// No description provided for @onbNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onbNext;
+
+  /// No description provided for @onbStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get onbStart;
+
+  /// No description provided for @onbSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onbSkip;
 }
 
 class _AppLocalizationsDelegate

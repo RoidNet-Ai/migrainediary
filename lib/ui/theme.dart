@@ -79,14 +79,17 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(60),
+        // A real minimum, not Size.fromHeight: an infinite minimum width
+        // asserts inside a Row, an Align or a dialog action row. Screens that
+        // want a full-width button wrap it in SizedBox(width: double.infinity).
+        minimumSize: const Size(64, 60),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         textStyle: text.labelLarge?.copyWith(fontSize: 17),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(52),
+        minimumSize: const Size(64, 52),
         side: BorderSide(color: scheme.outlineVariant),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         textStyle: text.labelLarge,

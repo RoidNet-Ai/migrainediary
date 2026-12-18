@@ -123,22 +123,48 @@ class DiarySettings {
   const DiarySettings({
     this.arabic = true,
     this.trackMenstrual = true,
+    this.localeChosen = false,
+    this.onboarded = false,
   });
 
   final bool arabic;
   final bool trackMenstrual;
 
-  DiarySettings copyWith({bool? arabic, bool? trackMenstrual}) => DiarySettings(
+  /// Whether the person has actually picked a language. Until they do, the app
+  /// follows the phone's own language instead of forcing Arabic on a phone set
+  /// to something else.
+  final bool localeChosen;
+
+  /// Whether the three intro pages have been seen.
+  final bool onboarded;
+
+  DiarySettings copyWith({
+    bool? arabic,
+    bool? trackMenstrual,
+    bool? localeChosen,
+    bool? onboarded,
+  }) =>
+      DiarySettings(
         arabic: arabic ?? this.arabic,
         trackMenstrual: trackMenstrual ?? this.trackMenstrual,
+        localeChosen: localeChosen ?? this.localeChosen,
+        onboarded: onboarded ?? this.onboarded,
       );
 
-  Map<String, dynamic> toJson() =>
-      {'arabic': arabic, 'trackMenstrual': trackMenstrual};
+  Map<String, dynamic> toJson() => {
+        'arabic': arabic,
+        'trackMenstrual': trackMenstrual,
+        'localeChosen': localeChosen,
+        'onboarded': onboarded,
+      };
 
+  /// A stored file with no flags belongs to someone who has already used the
+  /// app: keep their language and do not show them the intro again.
   static DiarySettings fromJson(Map<String, dynamic> j) => DiarySettings(
         arabic: j['arabic'] as bool? ?? true,
         trackMenstrual: j['trackMenstrual'] as bool? ?? true,
+        localeChosen: j['localeChosen'] as bool? ?? true,
+        onboarded: j['onboarded'] as bool? ?? true,
       );
 }
 

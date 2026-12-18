@@ -257,5 +257,14 @@
   "supportUnavailable": "The store is not available right now. You can support later.",
   "settingsSupport": "Support and ads",
   "settingsRemoveAds": "Remove ads and support the app",
-  "settingsPrivacyOptions": "Privacy options"
+  "settingsPrivacyOptions": "Privacy options",
+  "onb1Title": "One tap starts an attack",
+  "onb1Body": "Tap when it starts, add the details when you can. The full entry takes under twenty seconds.",
+  "onb2Title": "Eight weeks, then a report",
+  "onb2Body": "NICE CG150 asks for eight weeks of recording. After that, a free PDF your doctor can read.",
+  "onb3Title": "No account, nothing leaves your phone",
+  "onb3Body": "Everything you record stays on your phone. The red-flag screen quotes the guideline; it does not diagnose.",
+  "onbNext": "Next",
+  "onbStart": "Start",
+  "onbSkip": "Skip"
 }

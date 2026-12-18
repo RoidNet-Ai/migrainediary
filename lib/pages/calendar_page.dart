@@ -213,17 +213,20 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                   },
                 ),
             const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: () {
-                Navigator.pop(ctx);
-                context.push('/entry', extra: Attack(
-                  id: 'a${AppClock.now().microsecondsSinceEpoch}',
-                  start: DateTime(day.year, day.month, day.day, 12),
-                  severity: 5,
-                ));
-              },
-              icon: const Icon(Icons.add),
-              label: Text(l10n.addOnDay),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  context.push('/entry', extra: Attack(
+                    id: 'a${AppClock.now().microsecondsSinceEpoch}',
+                    start: DateTime(day.year, day.month, day.day, 12),
+                    severity: 5,
+                  ));
+                },
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addOnDay),
+              ),
             ),
           ],
         ),

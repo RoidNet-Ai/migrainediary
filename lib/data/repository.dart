@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'models.dart';
@@ -16,11 +17,19 @@ class DiaryNotifier extends AsyncNotifier<DiaryData> {
     return data.copyWith(attacks: sorted);
   }
 
+  /// Writes are chained so they land in order, but the state moves first.
+  /// A language switch or a saved attack must never wait on the filesystem:
+  /// the screen changes on the next frame and the file catches up.
+  Future<void> _writes = Future<void>.value();
+
   Future<void> _commit(DiaryData next) async {
     final sorted = [...next.attacks]..sort((a, b) => b.start.compareTo(a.start));
     final value = next.copyWith(attacks: sorted);
-    await _store.write(value.encode());
     state = AsyncData(value);
+    _writes = _writes
+        .then((_) => _store.write(value.encode()))
+        .catchError((Object e) => debugPrint('store write failed: $e'));
+    await _writes;
   }
 
   Future<DiaryData> _current() async {

@@ -544,4 +544,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyOptions => 'Privacy options';
+
+  @override
+  String get onb1Title => 'One tap starts an attack';
+
+  @override
+  String get onb1Body =>
+      'Tap when it starts, add the details when you can. The full entry takes under twenty seconds.';
+
+  @override
+  String get onb2Title => 'Eight weeks, then a report';
+
+  @override
+  String get onb2Body =>
+      'NICE CG150 asks for eight weeks of recording. After that, a free PDF your doctor can read.';
+
+  @override
+  String get onb3Title => 'No account, nothing leaves your phone';
+
+  @override
+  String get onb3Body =>
+      'Everything you record stays on your phone. The red-flag screen quotes the guideline; it does not diagnose.';
+
+  @override
+  String get onbNext => 'Next';
+
+  @override
+  String get onbStart => 'Start';
+
+  @override
+  String get onbSkip => 'Skip';
 }

@@ -91,9 +91,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             )
           else
-            FilledButton(
-              onPressed: _busy ? null : _buy,
-              child: Text(l10n.supportBuy(price)),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _busy ? null : _buy,
+                child: Text(l10n.supportBuy(price)),
+              ),
             ),
           const SizedBox(height: Gap.s),
           TextButton(

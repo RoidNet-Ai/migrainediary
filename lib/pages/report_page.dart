@@ -107,36 +107,46 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   child: Column(
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          StatTile(
-                              value: num_(stats.count),
-                              label: l10n.totalAttacks),
-                          StatTile(
-                              value: num_(stats.perWeek),
-                              label: l10n.perWeekShort),
-                          StatTile(
-                              value: num_(stats.averageSeverity),
-                              label: l10n.averageSeverity),
+                          Expanded(
+                            child: StatTile(
+                                value: num_(stats.count),
+                                label: l10n.totalAttacks),
+                          ),
+                          Expanded(
+                            child: StatTile(
+                                value: num_(stats.perWeek),
+                                label: l10n.perWeekShort),
+                          ),
+                          Expanded(
+                            child: StatTile(
+                                value: num_(stats.averageSeverity),
+                                label: l10n.averageSeverity),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 12),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          StatTile(
-                            compact: true,
-                            value: durationLabel(
-                              stats.averageDuration,
-                              minutes: l10n.durationMinutes,
-                              hours: l10n.durationHours,
-                              hoursMinutes: l10n.durationHoursMinutes,
+                          Expanded(
+                            child: StatTile(
+                              compact: true,
+                              value: durationLabel(
+                                stats.averageDuration,
+                                minutes: l10n.durationMinutes,
+                                hours: l10n.durationHours,
+                                hoursMinutes: l10n.durationHoursMinutes,
+                              ),
+                              label: l10n.averageDuration,
                             ),
-                            label: l10n.averageDuration,
                           ),
-                          StatTile(
-                              value: num_(stats.medicineDays),
-                              label: l10n.medicineDays),
+                          Expanded(
+                            child: StatTile(
+                                value: num_(stats.medicineDays),
+                                label: l10n.medicineDays),
+                          ),
                         ],
                       ),
                       if (bundle.medicineOveruse) ...[
@@ -192,16 +202,22 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                 ],
               ],
               const SizedBox(height: 20),
-              FilledButton.icon(
-                onPressed: _busy ? null : () => _exportPdf(bundle, l10n),
-                icon: const Icon(Icons.picture_as_pdf_outlined),
-                label: Text(l10n.exportPdf),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _busy ? null : () => _exportPdf(bundle, l10n),
+                  icon: const Icon(Icons.picture_as_pdf_outlined),
+                  label: Text(l10n.exportPdf),
+                ),
               ),
               const SizedBox(height: 10),
-              OutlinedButton.icon(
-                onPressed: _busy ? null : () => _exportCsv(bundle),
-                icon: const Icon(Icons.table_chart_outlined),
-                label: Text(l10n.exportCsv),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _busy ? null : () => _exportCsv(bundle),
+                  icon: const Icon(Icons.table_chart_outlined),
+                  label: Text(l10n.exportCsv),
+                ),
               ),
               const SizedBox(height: 16),
               Text(l10n.notDiagnosis,
