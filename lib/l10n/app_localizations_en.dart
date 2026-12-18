@@ -652,4 +652,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get midasDay => 'days';
+
+  @override
+  String get insightsTitle => 'Analysis';
+
+  @override
+  String get insightsLead =>
+      'Your record from another angle: the monthly pattern, and the MIDAS grade over months. No diagnosis, no prediction.';
+
+  @override
+  String get insightsPattern => 'Headache days per month';
+
+  @override
+  String get insightsPatternNote =>
+      'Each column is the number of days you recorded a headache. A coral column is a month with 10 or more medicine days, a level worth a doctor reading.';
+
+  @override
+  String get insightsMidasTrend => 'MIDAS grade over months';
+
+  @override
+  String get insightsMidasNote =>
+      'The app adds up the grade from your answers; your doctor reads it. How it changes over months is the point.';
+
+  @override
+  String get insightsLockedTitle =>
+      'The analysis is part of supporting the app';
+
+  @override
+  String get insightsLockedBody =>
+      'The diary, the report and the PDF are always free. The analysis over months opens with the ads removed.';
 }

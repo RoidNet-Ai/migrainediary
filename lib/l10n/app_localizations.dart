@@ -1252,6 +1252,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'days'**
   String get midasDay;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Your record from another angle: the monthly pattern, and the MIDAS grade over months. No diagnosis, no prediction.'**
+  String get insightsLead;
+
+  /// No description provided for @insightsPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache days per month'**
+  String get insightsPattern;
+
+  /// No description provided for @insightsPatternNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each column is the number of days you recorded a headache. A coral column is a month with 10 or more medicine days, a level worth a doctor reading.'**
+  String get insightsPatternNote;
+
+  /// No description provided for @insightsMidasTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'MIDAS grade over months'**
+  String get insightsMidasTrend;
+
+  /// No description provided for @insightsMidasNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app adds up the grade from your answers; your doctor reads it. How it changes over months is the point.'**
+  String get insightsMidasNote;
+
+  /// No description provided for @insightsLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The analysis is part of supporting the app'**
+  String get insightsLockedTitle;
+
+  /// No description provided for @insightsLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The diary, the report and the PDF are always free. The analysis over months opens with the ads removed.'**
+  String get insightsLockedBody;
 }
 
 class _AppLocalizationsDelegate

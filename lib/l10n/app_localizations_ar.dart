@@ -643,4 +643,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get midasDay => 'يوم';
+
+  @override
+  String get insightsTitle => 'التحليل';
+
+  @override
+  String get insightsLead =>
+      'سجلك من زاوية أخرى: النمط الشهري، ودرجة MIDAS عبر الأشهر. لا تشخيص ولا توقع.';
+
+  @override
+  String get insightsPattern => 'أيام الصداع في الشهر';
+
+  @override
+  String get insightsPatternNote =>
+      'العمود هو عدد الأيام التي سجّلت فيها صداعاً. العمود الكورالي شهر بلغت فيه أيام الدواء 10 أو أكثر، وهو حد يستحق أن يقرأه الطبيب.';
+
+  @override
+  String get insightsMidasTrend => 'درجة MIDAS عبر الأشهر';
+
+  @override
+  String get insightsMidasNote =>
+      'الدرجة يجمعها التطبيق من أسئلتك، ويقرأها الطبيب. تغيّرها عبر الأشهر هو ما يهم.';
+
+  @override
+  String get insightsLockedTitle => 'التحليل جزء من الدعم';
+
+  @override
+  String get insightsLockedBody =>
+      'المذكرة والتقرير وملف PDF مجانية دائماً. التحليل عبر الأشهر يُفتح مع إزالة الإعلانات.';
 }

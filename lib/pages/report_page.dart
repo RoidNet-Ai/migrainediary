@@ -416,13 +416,20 @@ class _MidasCard extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: Gap.s),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: () => context.push('/midas'),
-              icon: const Icon(Icons.assignment_outlined, size: 18),
-              label: Text(e == null ? l10n.midasAdd : l10n.midasTitle),
-            ),
+          Wrap(
+            spacing: Gap.s,
+            children: [
+              TextButton.icon(
+                onPressed: () => context.push('/midas'),
+                icon: const Icon(Icons.assignment_outlined, size: 18),
+                label: Text(e == null ? l10n.midasAdd : l10n.midasTitle),
+              ),
+              TextButton.icon(
+                onPressed: () => context.push('/insights'),
+                icon: const Icon(Icons.insights_outlined, size: 18),
+                label: Text(l10n.insightsTitle),
+              ),
+            ],
           ),
         ],
       ),

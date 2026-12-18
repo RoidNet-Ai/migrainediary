@@ -282,6 +282,15 @@ void main() {
           await t.tap(find.byIcon(Icons.assignment_outlined));
         }));
 
+    testWidgets('$tag 11 insights', (tester) => shot(tester,
+        arabic: arabic,
+        name: '11_insights',
+        go: (t, l) async {
+          await t.tap(find.text(l['report']!).first);
+          await t.pumpAndSettle();
+          await t.tap(find.text(arabic ? 'التحليل' : 'Analysis').first);
+        }));
+
     testWidgets('$tag 9 empty', (tester) => shot(tester,
         arabic: arabic,
         name: '9_empty',
