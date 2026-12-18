@@ -63,7 +63,9 @@ Future<Uint8List> buildReportPdf({
   final bold = pw.Font.ttf(await rootBundle.load('assets/fonts/Almarai-Bold.ttf'));
   final arabic = bundle.arabic;
 
-  String t(String logical) => arabic ? toVisual(logical) : logical;
+  // The PDF widget applies bidirectional reordering itself when the direction
+  // is right-to-left, so the text handed to it is shaped but still logical.
+  String t(String logical) => arabic ? shapeLogical(logical) : logical;
   final dir = arabic ? pw.TextDirection.rtl : pw.TextDirection.ltr;
 
   pw.Widget heading(String text) => pw.Padding(
@@ -110,11 +112,9 @@ Future<Uint8List> buildReportPdf({
         ),
       ),
       build: (context) => [
-        pw.Text(
-          t('${labels.period}: ${_date(bundle.from)} - ${_date(bundle.to)}'),
-          textDirection: dir,
-          style: pw.TextStyle(font: regular, fontSize: 10, color: PdfColors.grey700),
-        ),
+        // Dates go through row(), which lays the value out left to right, so
+        // bidirectional reordering cannot flip the range.
+        row(labels.period, '${_date(bundle.from)} - ${_date(bundle.to)}'),
         heading(labels.frequency),
         row(labels.totalAttacks, '${stats.count}'),
         row(labels.frequency, '${stats.perWeek.toStringAsFixed(1)} / wk'),
@@ -196,7 +196,7 @@ List<pw.Widget> _medicineLines(
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
             pw.Text(
-              bundle.arabic ? toVisual(e.key) : e.key,
+              bundle.arabic ? shapeLogical(e.key) : e.key,
               textDirection: dir,
               style: pw.TextStyle(font: regular, fontSize: 10),
             ),
