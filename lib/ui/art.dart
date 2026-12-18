@@ -1,0 +1,302 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import 'theme.dart';
+
+/// Artwork drawn by code, in this app's own language: an aura of rings around a
+/// point of pain, and the jagged line of an attack. No images, no stock, and
+/// nothing that has to be downloaded.
+class AuraPainter extends CustomPainter {
+  AuraPainter({
+    required this.progress,
+    required this.accent,
+    required this.onSurface,
+    this.rings = 5,
+    this.intensity = 1.0,
+    this.showPoint = true,
+  });
+
+  /// 0 to 1: how far the record has come, which the rings quietly echo.
+  final double progress;
+  final Color accent;
+  final Color onSurface;
+  final int rings;
+  final double intensity;
+
+  /// The dot marks the point of pain. It is off when the artwork sits behind
+  /// controls, where a dot on a progress bar reads as a knob.
+  final bool showPoint;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width * 0.78, size.height * 0.42);
+    final maxR = size.shortestSide * 0.95;
+    for (var i = rings; i >= 1; i--) {
+      final t = i / rings;
+      final radius = maxR * t;
+      final paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2 + (1 - t) * 1.4
+        ..color = Color.lerp(onSurface, accent, 1 - t)!
+            .withValues(alpha: (0.05 + 0.10 * (1 - t)) * intensity);
+      canvas.drawCircle(center, radius, paint);
+    }
+
+    // The attack curve: a baseline that breaks into a jagged peak and settles.
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = accent.withValues(alpha: 0.38 * intensity);
+    final w = size.width;
+    final h = size.height;
+    final path = Path()..moveTo(0, h * 0.80);
+    const steps = 40;
+    for (var i = 0; i <= steps; i++) {
+      final x = w * i / steps;
+      final u = i / steps;
+      final spike = math.exp(-math.pow((u - 0.62) * 9, 2).toDouble());
+      final y = h * 0.80 - spike * h * 0.34 - math.sin(u * math.pi * 3) * h * 0.02;
+      path.lineTo(x, y);
+    }
+    canvas.drawPath(path, line);
+
+    final fill = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          accent.withValues(alpha: 0.10 * intensity),
+          accent.withValues(alpha: 0.0),
+        ],
+      ).createShader(Rect.fromLTWH(0, 0, w, h));
+    final area = Path.from(path)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(area, fill);
+
+    if (showPoint) {
+      canvas.drawCircle(
+        center,
+        size.shortestSide * 0.055,
+        Paint()..color = accent.withValues(alpha: 0.85),
+      );
+      canvas.drawCircle(
+        center,
+        size.shortestSide * 0.11,
+        Paint()..color = accent.withValues(alpha: 0.16),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(AuraPainter old) =>
+      old.progress != progress ||
+      old.accent != accent ||
+      old.onSurface != onSurface ||
+      old.intensity != intensity ||
+      old.showPoint != showPoint;
+}
+
+/// The severity dial: a filled arc that answers "how bad is it" without a
+/// number being read first.
+class SeverityDial extends StatelessWidget {
+  const SeverityDial({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    required this.label,
+    required this.caption,
+  });
+
+  final int value;
+  final ValueChanged<int> onChanged;
+  final String label;
+  final String caption;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = math.min(box.maxWidth, 220.0);
+        return Column(
+          children: [
+            SizedBox(
+              width: size,
+              height: size,
+              child: GestureDetector(
+                onPanUpdate: (d) => _update(d.localPosition, size),
+                onTapDown: (d) => _update(d.localPosition, size),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    CustomPaint(
+                      size: Size(size, size),
+                      painter: _DialPainter(
+                        value: value,
+                        track: scheme.surfaceContainerHighest,
+                        fill: scheme.primary,
+                        accent: accentCoral,
+                      ),
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text('$value', style: text.displayLarge),
+                        Text('/ 10',
+                            textDirection: TextDirection.ltr,
+                            style: text.bodySmall),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: Gap.s),
+            Text(label, style: text.titleMedium),
+            const SizedBox(height: Gap.xs),
+            Text(caption, style: text.bodySmall, textAlign: TextAlign.center),
+          ],
+        );
+      },
+    );
+  }
+
+  void _update(Offset local, double size) {
+    final center = Offset(size / 2, size / 2);
+    final v = local - center;
+    // Angle from the top, clockwise.
+    var angle = math.atan2(v.dy, v.dx) + math.pi / 2;
+    if (angle < 0) angle += 2 * math.pi;
+    final fraction = angle / (2 * math.pi);
+    onChanged((1 + fraction * 9).round().clamp(1, 10));
+  }
+}
+
+class _DialPainter extends CustomPainter {
+  _DialPainter({
+    required this.value,
+    required this.track,
+    required this.fill,
+    required this.accent,
+  });
+
+  final int value;
+  final Color track;
+  final Color fill;
+  final Color accent;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - 10;
+    final rect = Rect.fromCircle(center: center, radius: radius);
+    final stroke = size.width * 0.075;
+
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..color = track,
+    );
+
+    final sweep = 2 * math.pi * (value / 10);
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      sweep,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..strokeCap = StrokeCap.round
+        ..color = accent,
+    );
+
+    // Ticks at every step, so the scale is legible without the number.
+    for (var i = 0; i <= 10; i++) {
+      final a = -math.pi / 2 + 2 * math.pi * i / 10;
+      final inner = radius - stroke * 0.95;
+      final outer = radius - stroke * 0.35;
+      canvas.drawLine(
+        center + Offset(math.cos(a) * inner, math.sin(a) * inner),
+        center + Offset(math.cos(a) * outer, math.sin(a) * outer),
+        Paint()
+          ..strokeWidth = 1.5
+          ..color = i <= value ? fill.withValues(alpha: 0.55) : track,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DialPainter old) =>
+      old.value != value || old.fill != fill || old.accent != accent;
+}
+
+/// Attacks per week, drawn as bars, so the shape of the month is visible at a
+/// glance in the report.
+class WeekBars extends StatelessWidget {
+  const WeekBars({
+    super.key,
+    required this.counts,
+    required this.maxValue,
+    required this.caption,
+  });
+
+  final List<int> counts;
+  final int maxValue;
+  final String caption;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 84,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (var i = 0; i < counts.length; i++) ...[
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text('${counts[i]}', style: text.labelMedium),
+                      const SizedBox(height: Gap.xs),
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        height: 6 +
+                            (maxValue == 0 ? 0 : 48 * counts[i] / maxValue),
+                        decoration: BoxDecoration(
+                          color: counts[i] == 0
+                              ? scheme.surfaceContainerHighest
+                              : counts[i] == maxValue
+                                  ? accentCoral
+                                  : scheme.primary,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (i != counts.length - 1) const SizedBox(width: Gap.s),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: Gap.s),
+        Text(caption, style: text.bodySmall),
+      ],
+    );
+  }
+}

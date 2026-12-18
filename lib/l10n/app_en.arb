@@ -237,5 +237,6 @@
     }
   },
   "noMedicine": "No medicine",
-  "perWeekShort": "per week"
+  "perWeekShort": "per week",
+  "weeklyCaption": "One column per week, oldest first"
 }

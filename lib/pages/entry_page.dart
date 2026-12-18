@@ -6,7 +6,9 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/vocab.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/art.dart';
 import '../ui/fmt.dart';
+import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
 class EntryPage extends ConsumerStatefulWidget {
@@ -77,35 +79,13 @@ class _EntryPageState extends ConsumerState<EntryPage> {
         children: [
           SectionCard(
             title: l10n.severity,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      num_(_severity),
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text('/ 10', style: theme.textTheme.titleMedium),
-                    const Spacer(),
-                    Text(_severityLabel(l10n, _severity)),
-                  ],
-                ),
-                Slider(
-                  value: _severity.toDouble(),
-                  min: 1,
-                  max: 10,
-                  divisions: 9,
-                  label: num_(_severity),
-                  onChanged: (v) => setState(() => _severity = v.round()),
-                ),
-                Text(l10n.severityHint,
-                    style: theme.textTheme.bodySmall),
-              ],
+            child: Center(
+              child: SeverityDial(
+                value: _severity,
+                onChanged: (v) => setState(() => _severity = v),
+                label: _severityLabel(l10n, _severity),
+                caption: l10n.severityHint,
+              ),
             ),
           ),
           const SizedBox(height: 12),

@@ -479,4 +479,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get perWeekShort => 'per week';
+
+  @override
+  String get weeklyCaption => 'One column per week, oldest first';
 }

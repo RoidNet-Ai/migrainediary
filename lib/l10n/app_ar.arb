@@ -140,5 +140,6 @@
   "symptomsCount": "{n} أعراض",
   "medicineSummary": "{n} أدوية",
   "noMedicine": "لا دواء",
-  "perWeekShort": "في الأسبوع"
+  "perWeekShort": "في الأسبوع",
+  "weeklyCaption": "كل عمود أسبوع، الأقدم أولاً"
 }

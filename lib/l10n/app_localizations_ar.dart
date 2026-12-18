@@ -472,4 +472,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get perWeekShort => 'في الأسبوع';
+
+  @override
+  String get weeklyCaption => 'كل عمود أسبوع، الأقدم أولاً';
 }

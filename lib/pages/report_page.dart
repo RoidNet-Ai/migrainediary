@@ -12,6 +12,7 @@ import '../report/csv.dart';
 import '../report/export.dart';
 import '../report/report_data.dart';
 import '../report/report_pdf.dart';
+import '../ui/art.dart';
 import '../ui/fmt.dart';
 import '../ui/widgets.dart';
 
@@ -64,6 +65,11 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
               SegmentedButton<ReportPeriod>(
+                showSelectedIcon: false,
+                style: ButtonStyle(
+                  textStyle: WidgetStatePropertyAll(
+                      Theme.of(context).textTheme.labelMedium),
+                ),
                 segments: [
                   ButtonSegment(
                       value: ReportPeriod.eightWeeks,
@@ -135,6 +141,16 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                SectionCard(
+                  title: l10n.perWeekShort,
+                  child: WeekBars(
+                    counts: _weeklyCounts(bundle, now),
+                    maxValue: _weeklyCounts(bundle, now)
+                        .fold<int>(1, (m, v) => v > m ? v : m),
+                    caption: l10n.weeklyCaption,
+                  ),
+                ),
+                const SizedBox(height: 12),
                 _ListCard(
                   title: l10n.topSymptoms,
                   entries: bundle.symptoms
@@ -185,6 +201,18 @@ class _ReportPageState extends ConsumerState<ReportPage> {
         },
       ),
     );
+  }
+
+  List<int> _weeklyCounts(ReportBundle bundle, DateTime now) {
+    final start = bundle.from;
+    final days = now.difference(start).inDays + 1;
+    final weeks = (days / 7).ceil().clamp(1, 13);
+    final counts = List<int>.filled(weeks, 0);
+    for (final a in bundle.stats.attacks) {
+      final index = a.start.difference(start).inDays ~/ 7;
+      if (index >= 0 && index < weeks) counts[index]++;
+    }
+    return counts;
   }
 
   Future<void> _exportPdf(ReportBundle bundle, AppLocalizations l10n) async {

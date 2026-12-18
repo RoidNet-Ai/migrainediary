@@ -6,7 +6,9 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/art.dart';
 import '../ui/fmt.dart';
+import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
 class HomePage extends ConsumerWidget {
@@ -18,6 +20,7 @@ class HomePage extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final arabic = settings.arabic;
     final async = ref.watch(diaryProvider);
+    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -26,7 +29,7 @@ class HomePage extends ConsumerWidget {
           IconButton(
             tooltip: l10n.redFlags,
             icon: Icon(Icons.health_and_safety_outlined,
-                color: Theme.of(context).colorScheme.error),
+                color: theme.colorScheme.error),
             onPressed: () => context.push('/redflags'),
           ),
           IconButton(
@@ -34,6 +37,7 @@ class HomePage extends ConsumerWidget {
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => context.push('/settings'),
           ),
+          const SizedBox(width: Gap.s),
         ],
       ),
       body: async.when(
@@ -51,79 +55,61 @@ class HomePage extends ConsumerWidget {
           );
           final progress = EightWeekProgress.of(attacks, now);
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xxl),
             children: [
               if (ongoing.isNotEmpty) ...[
                 _OngoingCard(attack: ongoing.first),
-                const SizedBox(height: 12),
+                const SizedBox(height: Gap.m),
               ],
-              FilledButton.icon(
-                onPressed: () => _startAttack(context, ref),
-                icon: const Icon(Icons.add_alert_outlined),
-                label: Text(l10n.startAttack),
+              _Hero(
+                progress: progress,
+                onStart: () => _startAttack(context, ref),
+                label: l10n.startAttack,
+                hint: l10n.startAttackHint,
               ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.startAttackHint,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 16),
-              _EightWeekCard(progress: progress),
-              const SizedBox(height: 12),
+              const SizedBox(height: Gap.m),
               SectionCard(
                 title: l10n.last7Days,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    StatTile(value: num_(week.count), label: l10n.attacksCount),
                     StatTile(
-                      value: num_(week.count),
-                      label: l10n.attacksCount,
-                    ),
+                        value: num_(week.headacheDays),
+                        label: l10n.daysWithHeadache),
                     StatTile(
-                      value: num_(week.headacheDays),
-                      label: l10n.daysWithHeadache,
-                    ),
-                    StatTile(
-                      value: attacks.isEmpty
-                          ? '0'
-                          : num_(week.averageSeverity),
+                      value: attacks.isEmpty ? '0' : num_(week.averageSeverity),
                       label: l10n.averageSeverity,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: Gap.m),
               _Shortcuts(
                 onCalendar: () => context.push('/calendar'),
                 onReport: () => context.push('/report'),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: Gap.xl),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    l10n.recentEntries,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700),
-                  ),
+                  Text(l10n.recentEntries, style: theme.textTheme.titleMedium),
                   TextButton(
                     onPressed: () => context.push('/calendar'),
                     child: Text(l10n.viewCalendar),
                   ),
                 ],
               ),
+              const SizedBox(height: Gap.s),
               if (attacks.isEmpty)
                 SectionCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.noEntries,
-                          style: Theme.of(context).textTheme.titleSmall),
-                      const SizedBox(height: 6),
-                      Text(l10n.noEntriesBody),
-                      const SizedBox(height: 12),
+                      Text(l10n.noEntries, style: theme.textTheme.titleSmall),
+                      const SizedBox(height: Gap.xs),
+                      Text(l10n.noEntriesBody, style: theme.textTheme.bodyMedium),
+                      const SizedBox(height: Gap.m),
                       OutlinedButton.icon(
                         onPressed: () => context.push('/entry'),
                         icon: const Icon(Icons.history),
@@ -135,14 +121,11 @@ class HomePage extends ConsumerWidget {
               else
                 for (final a in attacks.take(4))
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.only(bottom: Gap.s),
                     child: _AttackTile(attack: a, arabic: arabic),
                   ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.notMedicalDevice,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              const SizedBox(height: Gap.l),
+              Text(l10n.notMedicalDevice, style: theme.textTheme.bodySmall),
             ],
           );
         },
@@ -163,6 +146,120 @@ class HomePage extends ConsumerWidget {
   }
 }
 
+/// The first screen a stranger sees: the record, artwork that belongs to this
+/// app, and one action. Deep navy so the coral artwork and the white type carry
+/// the card, rather than a pale card with decoration fighting the text.
+class _Hero extends StatelessWidget {
+  const _Hero({
+    required this.progress,
+    required this.onStart,
+    required this.label,
+    required this.hint,
+  });
+
+  final EightWeekProgress progress;
+  final VoidCallback onStart;
+  final String label;
+  final String hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final ink = Colors.white;
+    return Card(
+      color: scheme.primary,
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: AuraPainter(
+                progress: progress.percent,
+                accent: accentCoral,
+                onSurface: ink,
+                intensity: 1.4,
+                showPoint: false,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(Gap.xl),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.eightWeekTitle,
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(color: ink.withValues(alpha: 0.75)),
+                ),
+                const SizedBox(height: Gap.m),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      num_(progress.percent * 100),
+                      style: theme.textTheme.displayLarge?.copyWith(color: ink),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6, left: 2, right: 2),
+                      child: Text(
+                        '%',
+                        style: theme.textTheme.titleLarge
+                            ?.copyWith(color: ink.withValues(alpha: 0.8)),
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      l10n.daysLogged(progress.daysLogged, kEightWeeksDays),
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: ink.withValues(alpha: 0.8)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: Gap.m),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: progress.percent,
+                    minHeight: 10,
+                    backgroundColor: ink.withValues(alpha: 0.18),
+                    valueColor: const AlwaysStoppedAnimation(accentCoral),
+                  ),
+                ),
+                const SizedBox(height: Gap.l),
+                Text(
+                  progress.complete
+                      ? l10n.readyForDoctor
+                      : l10n.daysToGo(progress.daysToGo),
+                  style: theme.textTheme.titleMedium?.copyWith(color: ink),
+                ),
+                const SizedBox(height: Gap.l),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: ink,
+                    foregroundColor: scheme.primary,
+                  ),
+                  onPressed: onStart,
+                  icon: const Icon(Icons.add_alert_outlined),
+                  label: Text(label),
+                ),
+                const SizedBox(height: Gap.s),
+                Text(
+                  hint,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: ink.withValues(alpha: 0.72)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _OngoingCard extends ConsumerWidget {
   const _OngoingCard({required this.attack});
 
@@ -172,30 +269,34 @@ class _OngoingCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
     return Card(
       color: scheme.errorContainer,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(Gap.l),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               l10n.ongoingAttack,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: scheme.onErrorContainer,
-                  ),
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(color: scheme.onErrorContainer),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: Gap.xs),
             Text(
               l10n.ongoingSince(clockTime(attack.start)),
-              style: TextStyle(color: scheme.onErrorContainer),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: scheme.onErrorContainer),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: Gap.m),
             Row(
               children: [
                 Expanded(
                   child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: scheme.error,
+                      foregroundColor: scheme.onError,
+                    ),
                     onPressed: () async {
                       await ref
                           .read(diaryProvider.notifier)
@@ -204,7 +305,7 @@ class _OngoingCard extends ConsumerWidget {
                     child: Text(l10n.endAttack),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: Gap.s),
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => context.push('/entry', extra: attack),
@@ -215,79 +316,6 @@ class _OngoingCard extends ConsumerWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _EightWeekCard extends StatelessWidget {
-  const _EightWeekCard({required this.progress});
-
-  final EightWeekProgress progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
-    return SectionCard(
-      title: l10n.eightWeekTitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (progress.complete)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.readyForDoctor,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: scheme.onPrimaryContainer,
-                        ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.readyBody,
-                    style: TextStyle(color: scheme.onPrimaryContainer),
-                  ),
-                ],
-              ),
-            )
-          else
-            Text(l10n.daysToGo(progress.daysToGo)),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: progress.percent,
-              minHeight: 10,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(l10n.completion),
-              Text(
-                '${num_(progress.percent * 100)}%  ·  '
-                '${l10n.daysLogged(progress.daysLogged, kEightWeeksDays)}',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l10n.eightWeekSub,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ],
       ),
     );
   }
@@ -311,7 +339,7 @@ class _Shortcuts extends StatelessWidget {
             onTap: onCalendar,
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: Gap.m),
         Expanded(
           child: _Shortcut(
             icon: Icons.picture_as_pdf_outlined,
@@ -337,17 +365,18 @@ class _Shortcut extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+          padding: const EdgeInsets.symmetric(vertical: Gap.xl, horizontal: Gap.m),
           child: Column(
             children: [
-              Icon(icon, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(height: 8),
-              Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+              Icon(icon, color: theme.colorScheme.primary, size: 26),
+              const SizedBox(height: Gap.s),
+              Text(label, style: theme.textTheme.titleSmall),
             ],
           ),
         ),
@@ -365,6 +394,7 @@ class _AttackTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final duration = attack.end == null
         ? l10n.stillOngoing
         : durationLabel(
@@ -375,19 +405,25 @@ class _AttackTile extends StatelessWidget {
           );
     return Card(
       child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         onTap: () => context.push('/entry', extra: attack),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.xs),
         title: Text(
           '${dayMonth(context, attack.start)}  ·  ${clockTime(attack.start)}',
-          style: const TextStyle(fontWeight: FontWeight.w700),
+          style: theme.textTheme.titleSmall,
         ),
-        subtitle: Text('${l10n.severity} ${num_(attack.severity)}/10  ·  $duration'),
+        subtitle: Text(
+          '${l10n.severity} ${num_(attack.severity)}/10  ·  $duration',
+          style: theme.textTheme.bodySmall,
+        ),
         trailing: CircleAvatar(
-          radius: 18,
+          radius: 20,
           backgroundColor: _severityColor(context, attack.severity),
           child: Text(
             num_(attack.severity),
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
           ),
         ),
       ),
@@ -399,5 +435,5 @@ Color _severityColor(BuildContext context, int severity) {
   final scheme = Theme.of(context).colorScheme;
   if (severity <= 3) return scheme.tertiary;
   if (severity <= 6) return scheme.primary;
-  return scheme.error;
+  return accentCoral;
 }

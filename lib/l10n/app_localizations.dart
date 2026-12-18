@@ -940,6 +940,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'per week'**
   String get perWeekShort;
+
+  /// No description provided for @weeklyCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'One column per week, oldest first'**
+  String get weeklyCaption;
 }
 
 class _AppLocalizationsDelegate
