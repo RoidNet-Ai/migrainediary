@@ -143,19 +143,36 @@ class SeverityDial extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    CustomPaint(
-                      size: Size(size, size),
-                      painter: _DialPainter(
-                        value: value,
-                        track: scheme.surfaceContainerHighest,
-                        fill: scheme.primary,
-                        accent: accentCoral,
+                    // The arc springs to the new step instead of jumping, so a
+                    // drag feels connected to the dial. The number lands at
+                    // once: a number that lags its own dial reads as a bug.
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: value.toDouble()),
+                      duration: Motion.of(context, Motion.medium),
+                      curve: Curves.easeOutBack,
+                      builder: (context, v, _) => CustomPaint(
+                        size: Size(size, size),
+                        painter: _DialPainter(
+                          value: v.clamp(0, 10),
+                          track: scheme.surfaceContainerHighest,
+                          fill: scheme.primary,
+                          accent: accentCoral,
+                        ),
                       ),
                     ),
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text('$value', style: text.displayLarge),
+                        TweenAnimationBuilder<double>(
+                          key: ValueKey(value),
+                          tween: Tween(begin: 1.08, end: 1),
+                          duration: Motion.of(
+                              context, const Duration(milliseconds: 160)),
+                          curve: Curves.easeOutCubic,
+                          builder: (context, scale, child) =>
+                              Transform.scale(scale: scale, child: child),
+                          child: Text('$value', style: text.displayLarge),
+                        ),
                         Text('/ 10',
                             textDirection: TextDirection.ltr,
                             style: text.bodySmall),
@@ -194,7 +211,7 @@ class _DialPainter extends CustomPainter {
     required this.accent,
   });
 
-  final int value;
+  final double value;
   final Color track;
   final Color fill;
   final Color accent;
@@ -238,7 +255,7 @@ class _DialPainter extends CustomPainter {
         center + Offset(math.cos(a) * outer, math.sin(a) * outer),
         Paint()
           ..strokeWidth = 1.5
-          ..color = i <= value ? fill.withValues(alpha: 0.55) : track,
+          ..color = i <= value.round() ? fill.withValues(alpha: 0.55) : track,
       );
     }
   }

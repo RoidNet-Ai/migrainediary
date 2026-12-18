@@ -35,6 +35,30 @@ jobs:
           channel: stable
           cache: true
 
+      # Gradle and the Android SDK are the expensive part of a cold runner:
+      # without these caches every run re-downloads the toolchain, which is
+      # what turned a five-minute build into a forty-five-minute one.
+      - name: Cache Gradle and the Android SDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            /usr/local/lib/android/sdk/ndk
+            /usr/local/lib/android/sdk/cmake
+            /usr/local/lib/android/sdk/build-tools
+          key: android-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'android/**') }}
+          restore-keys: android-${{ runner.os }}-
+
+      - name: Where the toolchain stands
+        run: |
+          flutter --version
+          flutter doctor -v || true
+          echo "--- sdk root: ${ANDROID_SDK_ROOT:-${ANDROID_HOME:-unset}}"
+          ls "${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/nonexistent}}" 2>/dev/null || true
+          df -h / | tail -1
+          nproc
+
       - name: Gates
         run: |
           flutter pub get
@@ -45,6 +69,7 @@ jobs:
           flutter test
 
       - name: Build the APK
+        timeout-minutes: 25
         run: |
           set -e
           ARGS=(--release --target-platform android-arm64)

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'motion.dart';
+
 import '../data/vocab.dart';
 
 class SectionCard extends StatelessWidget {
@@ -17,7 +19,7 @@ class SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
+    final card = Card(
       child: Padding(
         padding: padding,
         child: Column(
@@ -35,6 +37,21 @@ class SectionCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+    // A card settles into place the first time it is built: an 8px rise and a
+    // fade, both on the compositor, so a long report or settings page reads as
+    // arriving rather than appearing. Under reduce-motion it is simply there.
+    final duration = Motion.of(context, const Duration(milliseconds: 240));
+    if (duration == Duration.zero) return card;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(offset: Offset(0, 8 * (1 - t)), child: child),
+      ),
+      child: card,
     );
   }
 }
