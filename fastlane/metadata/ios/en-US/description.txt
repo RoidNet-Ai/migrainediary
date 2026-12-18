@@ -1,0 +1,19 @@
+A headache log built the way a doctor asks for one, with a free report you can hand over in the clinic.
+
+WHY THIS ONE
+• A full attack in under 20 seconds. One tap starts the attack and saves the time, then severity, duration, symptoms, medicines, triggers and the menstrual link are chips you tap, not forms you fill.
+• The eight weeks made visible. A completion bar over the 56-day window, the days you have logged, and a clear prompt when the record is ready to take to a doctor.
+• A free doctor-ready PDF in the NICE CG150 order: frequency, duration and severity, associated symptoms, every medicine including what you bought without a prescription, possible triggers, and the relation to your period. No subscription for the report.
+• Works with no connection. No account, no cloud, no analytics. Your entries stay on this phone and leave it only when you export them yourself.
+• Arabic first with a full English interface, Latin digits throughout.
+• A red-flag screen that quotes NICE CG150 recommendation 1.1.1 and sends you for urgent assessment. It never diagnoses.
+• CSV export if you want to work with your own record elsewhere.
+
+WHAT IT DOES NOT DO
+It does not diagnose, treat, or recommend a medicine. It is a log, and the report is your log written down in the order a clinician reads it.
+
+WHERE THE CONTENT COMES FROM
+NICE CG150, Headaches in over 12s: diagnosis and management, recommendations 1.1.1 and 1.1.4, last updated 3 June 2025.
+ICHD-3, the International Classification of Headache Disorders, for the medicine-day counts behind the overuse warning.
+
+This app is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a healthcare professional about your headaches.

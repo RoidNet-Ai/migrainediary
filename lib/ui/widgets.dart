@@ -40,10 +40,19 @@ class SectionCard extends StatelessWidget {
 }
 
 class StatTile extends StatelessWidget {
-  const StatTile({super.key, required this.value, required this.label});
+  const StatTile({
+    super.key,
+    required this.value,
+    required this.label,
+    this.compact = false,
+  });
 
   final String value;
   final String label;
+
+  /// Long values, such as a duration, take the smaller style so one tile does
+  /// not tower over the rest of the row.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +62,7 @@ class StatTile extends StatelessWidget {
       children: [
         Text(
           value,
-          style: theme.textTheme.headlineSmall?.copyWith(
+          style: (compact ? theme.textTheme.titleMedium : theme.textTheme.headlineSmall)?.copyWith(
             fontWeight: FontWeight.w700,
             color: theme.colorScheme.primary,
           ),

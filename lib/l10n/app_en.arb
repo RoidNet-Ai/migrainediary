@@ -98,9 +98,9 @@
   "reportTitle": "Doctor report",
   "reportSub": "Built in the order NICE CG150 asks for: frequency, duration and severity, associated symptoms, every medicine, precipitants, and the menstrual link.",
   "period": "Period",
-  "last8Weeks": "Last 8 weeks",
-  "last3Months": "Last 3 months",
-  "allTime": "All entries",
+  "last8Weeks": "8 weeks",
+  "last3Months": "3 months",
+  "allTime": "All",
   "frequency": "Frequency",
   "perWeek": "{n} per week",
   "@perWeek": {

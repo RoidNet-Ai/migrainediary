@@ -109,6 +109,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           StatTile(
+                            compact: true,
                             value: durationLabel(
                               stats.averageDuration,
                               minutes: l10n.durationMinutes,

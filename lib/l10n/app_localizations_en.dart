@@ -244,13 +244,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get period => 'Period';
 
   @override
-  String get last8Weeks => 'Last 8 weeks';
+  String get last8Weeks => '8 weeks';
 
   @override
-  String get last3Months => 'Last 3 months';
+  String get last3Months => '3 months';
 
   @override
-  String get allTime => 'All entries';
+  String get allTime => 'All';
 
   @override
   String get frequency => 'Frequency';

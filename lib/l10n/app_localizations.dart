@@ -542,19 +542,19 @@ abstract class AppLocalizations {
   /// No description provided for @last8Weeks.
   ///
   /// In en, this message translates to:
-  /// **'Last 8 weeks'**
+  /// **'8 weeks'**
   String get last8Weeks;
 
   /// No description provided for @last3Months.
   ///
   /// In en, this message translates to:
-  /// **'Last 3 months'**
+  /// **'3 months'**
   String get last3Months;
 
   /// No description provided for @allTime.
   ///
   /// In en, this message translates to:
-  /// **'All entries'**
+  /// **'All'**
   String get allTime;
 
   /// No description provided for @frequency.

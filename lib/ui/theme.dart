@@ -49,8 +49,26 @@ ThemeData buildTheme(Brightness brightness) {
         ),
       ),
     ),
-    chipTheme: base.chipTheme.copyWith(
-      labelStyle: const TextStyle(fontFamily: 'Almarai', fontSize: 14),
+    // Chips are read at a glance and tapped with a thumb while a headache is
+    // happening, so the contrast is set here rather than left to the seed
+    // colour's defaults, which render a nearly invisible label.
+    chipTheme: ChipThemeData(
+      labelStyle: TextStyle(
+        fontFamily: 'Almarai',
+        fontSize: 14,
+        color: scheme.onSurface,
+        fontWeight: FontWeight.w600,
+      ),
+      secondaryLabelStyle: TextStyle(
+        fontFamily: 'Almarai',
+        fontSize: 14,
+        color: scheme.onPrimaryContainer,
+        fontWeight: FontWeight.w700,
+      ),
+      backgroundColor: scheme.surfaceContainerHighest,
+      selectedColor: scheme.primaryContainer,
+      side: BorderSide(color: scheme.outlineVariant),
+      showCheckmark: false,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
     inputDecorationTheme: InputDecorationTheme(

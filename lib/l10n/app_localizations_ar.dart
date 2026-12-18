@@ -241,13 +241,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get period => 'الفترة';
 
   @override
-  String get last8Weeks => 'آخر 8 أسابيع';
+  String get last8Weeks => '8 أسابيع';
 
   @override
-  String get last3Months => 'آخر 3 أشهر';
+  String get last3Months => '3 أشهر';
 
   @override
-  String get allTime => 'كل الإدخالات';
+  String get allTime => 'الكل';
 
   @override
   String get frequency => 'التكرار';
