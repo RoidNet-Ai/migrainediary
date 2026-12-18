@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+
+import '../data/vocab.dart';
+
+class SectionCard extends StatelessWidget {
+  const SectionCard({
+    super.key,
+    required this.child,
+    this.title,
+    this.padding = const EdgeInsets.all(16),
+  });
+
+  final Widget child;
+  final String? title;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: padding,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (title != null) ...[
+              Text(
+                title!,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 12),
+            ],
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class StatTile extends StatelessWidget {
+  const StatTile({super.key, required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: theme.colorScheme.primary,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(label, style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
+}
+
+/// Multi-select over a fixed vocabulary. Chips are big enough to hit with one
+/// thumb while a headache is happening.
+class TermChips extends StatelessWidget {
+  const TermChips({
+    super.key,
+    required this.terms,
+    required this.selected,
+    required this.arabic,
+    required this.onToggle,
+    this.maxHeight,
+  });
+
+  final List<Term> terms;
+  final List<String> selected;
+  final bool arabic;
+  final void Function(String id) onToggle;
+  final double? maxHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    final chips = Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final t in terms)
+          FilterChip(
+            label: Text(t.label(arabic)),
+            selected: selected.contains(t.id),
+            onSelected: (_) => onToggle(t.id),
+          ),
+      ],
+    );
+    if (maxHeight == null) return chips;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: maxHeight!),
+      child: SingleChildScrollView(child: chips),
+    );
+  }
+}

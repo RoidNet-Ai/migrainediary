@@ -1,0 +1,482 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Migraine Diary';
+
+  @override
+  String get appTagline => 'A headache log with a report your doctor can read';
+
+  @override
+  String get navHome => 'Diary';
+
+  @override
+  String get navCalendar => 'Calendar';
+
+  @override
+  String get navReport => 'Report';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get startAttack => 'Start an attack';
+
+  @override
+  String get startAttackHint =>
+      'One tap saves the start time. Add the details when you can.';
+
+  @override
+  String get ongoingAttack => 'Attack in progress';
+
+  @override
+  String ongoingSince(String time) {
+    return 'Since $time';
+  }
+
+  @override
+  String get endAttack => 'End attack';
+
+  @override
+  String get openEntry => 'Add details';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get last7Days => 'Last 7 days';
+
+  @override
+  String get attacksCount => 'Attacks';
+
+  @override
+  String get daysWithHeadache => 'Days with headache';
+
+  @override
+  String get eightWeekTitle => 'Eight-week record';
+
+  @override
+  String get eightWeekSub =>
+      'NICE CG150 asks for at least eight weeks of entries before a diary is used to aid diagnosis.';
+
+  @override
+  String get completion => 'Completion';
+
+  @override
+  String daysLogged(int done, int total) {
+    return '$done of $total days';
+  }
+
+  @override
+  String get readyForDoctor => 'Your record is ready to take to a doctor';
+
+  @override
+  String get readyBody =>
+      'You have eight weeks of entries. Open the report and save the PDF.';
+
+  @override
+  String daysToGo(int n) {
+    return '$n days to the eight-week mark';
+  }
+
+  @override
+  String get recentEntries => 'Recent entries';
+
+  @override
+  String get noEntries => 'No entries yet';
+
+  @override
+  String get noEntriesBody =>
+      'Start an attack, or log one you remember, and it appears here.';
+
+  @override
+  String get logPastAttack => 'Log a past attack';
+
+  @override
+  String get viewCalendar => 'Calendar';
+
+  @override
+  String get viewReport => 'Report';
+
+  @override
+  String get redFlags => 'Urgent signs';
+
+  @override
+  String get sources => 'Sources';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get newEntry => 'New entry';
+
+  @override
+  String get editEntry => 'Edit entry';
+
+  @override
+  String get severity => 'Severity';
+
+  @override
+  String get severityHint => '1 is mild, 10 is the worst you have had';
+
+  @override
+  String get severityMild => 'Mild';
+
+  @override
+  String get severityModerate => 'Moderate';
+
+  @override
+  String get severitySevere => 'Severe';
+
+  @override
+  String get startTime => 'Started';
+
+  @override
+  String get endTime => 'Ended';
+
+  @override
+  String get duration => 'Duration';
+
+  @override
+  String get stillOngoing => 'Still ongoing';
+
+  @override
+  String get notEnded => 'Not ended';
+
+  @override
+  String get symptoms => 'Associated symptoms';
+
+  @override
+  String get symptomsHint => 'Pick every one that applied';
+
+  @override
+  String get medicines => 'Medicines taken';
+
+  @override
+  String get medicinesHint =>
+      'Include anything you bought without a prescription';
+
+  @override
+  String get addMedicine => 'Add a medicine';
+
+  @override
+  String get medicineName => 'Name';
+
+  @override
+  String get dose => 'Dose';
+
+  @override
+  String get prescribed => 'Prescribed';
+
+  @override
+  String get overTheCounter => 'Over the counter';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get triggers => 'Possible triggers';
+
+  @override
+  String get triggersHint => 'What was different in the hours before';
+
+  @override
+  String get menstrual => 'Relation to your period';
+
+  @override
+  String get menstrualNone => 'Not related';
+
+  @override
+  String get menstrualBefore => 'Before';
+
+  @override
+  String get menstrualDuring => 'During';
+
+  @override
+  String get menstrualAfter => 'After';
+
+  @override
+  String get menstrualUnsure => 'Not sure';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get notesHint => 'Anything else worth remembering';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteEntryTitle => 'Delete this entry?';
+
+  @override
+  String get deleteEntryBody =>
+      'It is removed from this phone and cannot be restored.';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get requiredSeverity => 'Choose a severity to save';
+
+  @override
+  String get reportTitle => 'Doctor report';
+
+  @override
+  String get reportSub =>
+      'Built in the order NICE CG150 asks for: frequency, duration and severity, associated symptoms, every medicine, precipitants, and the menstrual link.';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get last8Weeks => 'Last 8 weeks';
+
+  @override
+  String get last3Months => 'Last 3 months';
+
+  @override
+  String get allTime => 'All entries';
+
+  @override
+  String get frequency => 'Frequency';
+
+  @override
+  String perWeek(String n) {
+    return '$n per week';
+  }
+
+  @override
+  String perMonth(String n) {
+    return '$n per month';
+  }
+
+  @override
+  String get averageSeverity => 'Average severity';
+
+  @override
+  String get averageDuration => 'Average duration';
+
+  @override
+  String get totalAttacks => 'Attacks in period';
+
+  @override
+  String get medicineDays => 'Days with medicine';
+
+  @override
+  String medicineOveruse(int n) {
+    return 'Medicine use is high: $n days in the last month. Ask a doctor about medication overuse.';
+  }
+
+  @override
+  String get topSymptoms => 'Most reported symptoms';
+
+  @override
+  String get topTriggers => 'Most reported triggers';
+
+  @override
+  String get menstrualPattern => 'Menstrual pattern';
+
+  @override
+  String get notEnoughData => 'Not enough entries in this period';
+
+  @override
+  String get exportPdf => 'Save PDF';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get exportFailed => 'Could not create the file';
+
+  @override
+  String get reportFooter =>
+      'Recorded with Migraine Diary. This is a patient-kept log, not a diagnosis.';
+
+  @override
+  String get redFlagsTitle => 'When a headache needs urgent assessment';
+
+  @override
+  String get redFlagsIntro =>
+      'NICE CG150 recommendation 1.1.1 lists features that need assessment rather than a diary entry. If any of these apply to you now, get medical help urgently.';
+
+  @override
+  String get redFlag1 => 'Worsening headache with fever';
+
+  @override
+  String get redFlag2 =>
+      'Sudden headache that reaches maximum intensity within 5 minutes';
+
+  @override
+  String get redFlag3 => 'New-onset neurological deficit';
+
+  @override
+  String get redFlag4 => 'New-onset cognitive dysfunction';
+
+  @override
+  String get redFlag5 => 'Change in personality';
+
+  @override
+  String get redFlag6 => 'Impaired level of consciousness';
+
+  @override
+  String get redFlag7 =>
+      'Recent head trauma, typically within the past 3 months';
+
+  @override
+  String get redFlag8 => 'Headache triggered by cough, straining or sneeze';
+
+  @override
+  String get redFlag9 => 'Headache triggered by exercise';
+
+  @override
+  String get redFlag10 => 'Headache that changes with posture';
+
+  @override
+  String get redFlag11 => 'Symptoms suggesting giant cell arteritis';
+
+  @override
+  String get redFlag12 => 'Symptoms and signs of acute narrow angle glaucoma';
+
+  @override
+  String get redFlag13 =>
+      'A substantial change in the characteristics of your headache';
+
+  @override
+  String get redFlagQuote =>
+      'Quote: NICE CG150, recommendation 1.1.1, last updated 3 June 2025.';
+
+  @override
+  String get redFlagsAction =>
+      'Contact your doctor or emergency services now. Do not wait for the diary to fill.';
+
+  @override
+  String get notDiagnosis =>
+      'This app does not diagnose anything. It only keeps your record.';
+
+  @override
+  String get sourcesTitle => 'Sources';
+
+  @override
+  String get sourceNice =>
+      'NICE CG150, Headaches in over 12s: diagnosis and management. Recommendations 1.1.1 and 1.1.4. Last updated 3 June 2025.';
+
+  @override
+  String get sourcePlay =>
+      'Google Play Health Content and Services policy: health apps declare their function and publish a privacy policy.';
+
+  @override
+  String get privacyTitle => 'Your data';
+
+  @override
+  String get privacyBody =>
+      'Every entry stays on this phone. No account, no cloud, no analytics, no advertising. Nothing leaves the device unless you export it yourself.';
+
+  @override
+  String get privacyPolicyPending =>
+      'A privacy policy link for the store listing is still to be provided.';
+
+  @override
+  String get notMedicalDevice =>
+      'This app is not a medical device and does not diagnose, treat, cure or prevent any condition.';
+
+  @override
+  String get consultDoctor =>
+      'Talk to a healthcare professional about your headaches.';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsArabic => 'العربية';
+
+  @override
+  String get settingsEnglish => 'English';
+
+  @override
+  String get settingsMenstrual => 'Track the link to my period';
+
+  @override
+  String get settingsData => 'Data';
+
+  @override
+  String get deleteAll => 'Delete all entries';
+
+  @override
+  String get deleteAllTitle => 'Delete every entry?';
+
+  @override
+  String get deleteAllBody =>
+      'All entries are removed from this phone and cannot be restored.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String version(String v) {
+    return 'Version $v';
+  }
+
+  @override
+  String get calendarLegend =>
+      'Dot: an entry. The shaded band is the current eight-week window.';
+
+  @override
+  String get weekdaysShort => 'Mon Tue Wed Thu Fri Sat Sun';
+
+  @override
+  String durationMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String durationHours(int n) {
+    return '$n h';
+  }
+
+  @override
+  String durationHoursMinutes(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String entriesOnDay(String date) {
+    return 'Entries on $date';
+  }
+
+  @override
+  String get noEntriesOnDay => 'No entries on this day';
+
+  @override
+  String get addOnDay => 'Add an entry for this day';
+
+  @override
+  String symptomsCount(int n) {
+    return '$n symptoms';
+  }
+
+  @override
+  String medicineSummary(int n) {
+    return '$n medicines';
+  }
+
+  @override
+  String get noMedicine => 'No medicine';
+
+  @override
+  String get perWeekShort => 'per week';
+}

@@ -1,0 +1,291 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/models.dart';
+import '../data/repository.dart';
+import '../data/vocab.dart';
+import '../l10n/app_localizations.dart';
+import '../report/csv.dart';
+import '../report/export.dart';
+import '../report/report_data.dart';
+import '../report/report_pdf.dart';
+import '../ui/fmt.dart';
+import '../ui/widgets.dart';
+
+enum ReportPeriod { eightWeeks, threeMonths, all }
+
+class ReportPage extends ConsumerStatefulWidget {
+  const ReportPage({super.key});
+
+  @override
+  ConsumerState<ReportPage> createState() => _ReportPageState();
+}
+
+class _ReportPageState extends ConsumerState<ReportPage> {
+  ReportPeriod _period = ReportPeriod.eightWeeks;
+  bool _busy = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = ref.watch(settingsProvider);
+    final async = ref.watch(diaryProvider);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.reportTitle)),
+      body: async.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('$e')),
+        data: (data) {
+          final now = DateTime.now();
+          final (from, days) = switch (_period) {
+            ReportPeriod.eightWeeks => (
+                dayStart(now).subtract(const Duration(days: 55)),
+                56
+              ),
+            ReportPeriod.threeMonths => (
+                dayStart(now).subtract(const Duration(days: 89)),
+                90
+              ),
+            ReportPeriod.all => (DateTime(2000), 3650),
+          };
+          final bundle = buildBundle(
+            attacks: data.attacks,
+            from: from,
+            to: now.add(const Duration(days: 1)),
+            days: days,
+            arabic: settings.arabic,
+            now: now,
+          );
+          final stats = bundle.stats;
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              SegmentedButton<ReportPeriod>(
+                segments: [
+                  ButtonSegment(
+                      value: ReportPeriod.eightWeeks,
+                      label: Text(l10n.last8Weeks)),
+                  ButtonSegment(
+                      value: ReportPeriod.threeMonths,
+                      label: Text(l10n.last3Months)),
+                  ButtonSegment(
+                      value: ReportPeriod.all, label: Text(l10n.allTime)),
+                ],
+                selected: {_period},
+                onSelectionChanged: (s) => setState(() => _period = s.first),
+              ),
+              const SizedBox(height: 12),
+              SectionCard(
+                child: Text(l10n.reportSub,
+                    style: Theme.of(context).textTheme.bodySmall),
+              ),
+              const SizedBox(height: 12),
+              if (stats.count == 0)
+                SectionCard(child: Text(l10n.notEnoughData))
+              else ...[
+                SectionCard(
+                  title: l10n.frequency,
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          StatTile(
+                              value: num_(stats.count),
+                              label: l10n.totalAttacks),
+                          StatTile(
+                              value: num_(stats.perWeek),
+                              label: l10n.perWeekShort),
+                          StatTile(
+                              value: num_(stats.averageSeverity),
+                              label: l10n.averageSeverity),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          StatTile(
+                            value: durationLabel(
+                              stats.averageDuration,
+                              minutes: l10n.durationMinutes,
+                              hours: l10n.durationHours,
+                              hoursMinutes: l10n.durationHoursMinutes,
+                            ),
+                            label: l10n.averageDuration,
+                          ),
+                          StatTile(
+                              value: num_(stats.medicineDays),
+                              label: l10n.medicineDays),
+                        ],
+                      ),
+                      if (bundle.medicineOveruse) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          l10n.medicineOveruse(bundle.medicineDaysLastMonth),
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.error),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _ListCard(
+                  title: l10n.topSymptoms,
+                  entries: bundle.symptoms
+                      .map((e) => MapEntry(
+                          termById(kSymptoms, e.$1)?.label(settings.arabic) ??
+                              e.$1,
+                          e.$2))
+                      .toList(),
+                ),
+                const SizedBox(height: 12),
+                _ListCard(
+                  title: l10n.topTriggers,
+                  entries: bundle.triggers
+                      .map((e) => MapEntry(
+                          termById(kTriggers, e.$1)?.label(settings.arabic) ??
+                              e.$1,
+                          e.$2))
+                      .toList(),
+                ),
+                if (bundle.menstrual.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  _ListCard(
+                    title: l10n.menstrualPattern,
+                    entries: [
+                      for (final e in bundle.menstrual.entries)
+                        MapEntry(_menstrualLabel(l10n, e.key), e.value),
+                    ],
+                  ),
+                ],
+              ],
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: _busy ? null : () => _exportPdf(bundle, l10n),
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: Text(l10n.exportPdf),
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: _busy ? null : () => _exportCsv(bundle),
+                icon: const Icon(Icons.table_chart_outlined),
+                label: Text(l10n.exportCsv),
+              ),
+              const SizedBox(height: 16),
+              Text(l10n.notDiagnosis,
+                  style: Theme.of(context).textTheme.bodySmall),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _exportPdf(ReportBundle bundle, AppLocalizations l10n) async {
+    setState(() => _busy = true);
+    try {
+      final now = DateTime.now();
+      final bytes = await buildReportPdf(
+        bundle: bundle,
+        generatedAt: now,
+        labels: PdfLabels(
+          title: l10n.reportTitle,
+          period: l10n.period,
+          frequency: l10n.frequency,
+          averageSeverity: l10n.averageSeverity,
+          averageDuration: l10n.averageDuration,
+          totalAttacks: l10n.totalAttacks,
+          medicineDays: l10n.medicineDays,
+          symptoms: l10n.topSymptoms,
+          triggers: l10n.topTriggers,
+          medicines: l10n.medicines,
+          menstrual: l10n.menstrualPattern,
+          footer: l10n.reportFooter,
+          notDiagnosis: l10n.notDiagnosis,
+          overuse: l10n.medicineOveruse(bundle.medicineDaysLastMonth),
+        ),
+      );
+      await shareBytes(
+        bytes: bytes,
+        fileName: pdfFileName(now),
+        mime: 'application/pdf',
+        subject: l10n.reportTitle,
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.exportFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _exportCsv(ReportBundle bundle) async {
+    setState(() => _busy = true);
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      final now = DateTime.now();
+      await shareBytes(
+        bytes: Uint8List.fromList(utf8.encode(buildCsv(bundle))),
+        fileName: csvFileName(now),
+        mime: 'text/csv',
+        subject: 'migraine-diary',
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.exportFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  static String _menstrualLabel(AppLocalizations l10n, MenstrualLink link) =>
+      switch (link) {
+        MenstrualLink.none => l10n.menstrualNone,
+        MenstrualLink.before => l10n.menstrualBefore,
+        MenstrualLink.during => l10n.menstrualDuring,
+        MenstrualLink.after => l10n.menstrualAfter,
+        MenstrualLink.unsure => l10n.menstrualUnsure,
+      };
+}
+
+class _ListCard extends StatelessWidget {
+  const _ListCard({required this.title, required this.entries});
+
+  final String title;
+  final List<MapEntry<String, int>> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    return SectionCard(
+      title: title,
+      child: entries.isEmpty
+          ? const Text('—')
+          : Column(
+              children: [
+                for (final e in entries)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(child: Text(e.key)),
+                        Text('${num_(e.value)}',
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+    );
+  }
+}

@@ -1,0 +1,115 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter gen-l10n
+
+## exception
+
+ProcessException: ProcessException: `dart format` failed with exit code 65
+
+stdout:
+Formatted no files in 0.01 seconds.
+
+
+stderr:
+Could not format because the source could not be parsed:
+
+line 458, column 14 of lib/l10n/app_localizations_ar.dart: 'continue' can't be used as an identifier because it's a keyword.
+    ╷
+458 │   String get continue => 'متابعة';
+    │              ^^^^^^^^
+    ╵
+Could not format because the source could not be parsed:
+
+line 458, column 14 of lib/l10n/app_localizations_en.dart: 'continue' can't be used as an identifier because it's a keyword.
+    ╷
+458 │   String get continue => 'Continue';
+    │              ^^^^^^^^
+    ╵
+Could not format because the source could not be parsed:
+
+line 939, column 14 of lib/l10n/app_localizations.dart: 'continue' can't be used as an identifier because it's a keyword.
+    ╷
+939 │   String get continue;
+    │              ^^^^^^^^
+    ╵
+
+  Command: /tmp/flutter/bin/cache/dart-sdk/bin/dart /tmp/flutter/bin/cache/dart-sdk/bin/dart format /home/sandbox/dev/migraine_diary/lib/l10n/app_localizations_ar.dart /home/sandbox/dev/migraine_diary/lib/l10n/app_localizations_en.dart /home/sandbox/dev/migraine_diary/lib/l10n/app_localizations.dart
+
+```
+#0      generateLocalizations (package:flutter_tools/src/localizations/gen_l10n.dart:99:7)
+<asynchronous suspension>
+#1      GenerateLocalizationsCommand.runCommand (package:flutter_tools/src/commands/generate_localizations.dart:266:5)
+<asynchronous suspension>
+#2      FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1268:27)
+<asynchronous suspension>
+#3      AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#4      CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+<asynchronous suspension>
+#5      FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:651:9)
+<asynchronous suspension>
+#6      AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#7      FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:585:5)
+<asynchronous suspension>
+#8      FlutterCommandRunner.run (package:flutter_tools/src/runner/flutter_command_runner.dart:355:5)
+<asynchronous suspension>
+#9      run.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:167:15)
+<asynchronous suspension>
+#10     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#11     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+<asynchronous suspension>
+#12     main (package:flutter_tools/executable.dart:115:3)
+<asynchronous suspension>
+```
+
+## flutter doctor
+
+```
+[✓] Flutter (Channel stable, 3.50.3, on Ubuntu 22.04.5 LTS 7.3.4, locale en_US) [46ms]
+    • Flutter version 3.50.3 on channel stable at /tmp/flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 493b58a7f9 (8 days ago), 2026-12-10 11:52:49 -0800
+    • Engine revision 9512202666
+    • Dart version 3.14.3
+    • DevTools version 2.61.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[✓] Android toolchain - develop for Android devices (Android SDK version 36.0.0) [3.8s]
+    • Android SDK at /tmp/android-sdk
+    • Emulator version unknown
+    • Platform android-36, build-tools 36.0.0
+    • Java binary at: /tmp/jdk17/bin/java
+      This JDK is specified by the JAVA_HOME environment variable.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+    • All Android licenses accepted.
+
+[✓] Chrome - develop for the web [73ms]
+    • Chrome at google-chrome
+
+[✗] Linux toolchain - develop for Linux desktop [235ms]
+    ✗ clang++ is required for Linux development.
+      It is likely available from your distribution (e.g.: apt install clang), or can be downloaded from https://releases.llvm.org/
+    • cmake version 3.22.1
+    ✗ ninja is required for Linux development.
+      It is likely available from your distribution (e.g.: apt install ninja-build), or can be downloaded from https://github.com/ninja-build/ninja/releases
+    • pkg-config version 0.29.2
+    ✗ GTK 3.0 development libraries are required for Linux development.
+      They are likely available from your distribution (e.g.: apt install libgtk-3-dev)
+    ! Unable to access driver information using 'eglinfo'.
+      It is likely available from your distribution (e.g.: apt install mesa-utils)
+
+[✓] Connected device (2 available) [451ms]
+    • Linux (desktop) • linux  • linux-x64      • Ubuntu 22.04.5 LTS 7.3.4
+    • Chrome (web)    • chrome • web-javascript • Google Chrome 159.0.8154.58
+
+[✓] Network resources [364ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 1 category.
+```

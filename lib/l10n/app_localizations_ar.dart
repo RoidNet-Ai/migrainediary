@@ -1,0 +1,475 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appName => 'مذكرة الصداع النصفي';
+
+  @override
+  String get appTagline => 'سجل للنوبات، مع تقرير يقرأه الطبيب';
+
+  @override
+  String get navHome => 'المذكرة';
+
+  @override
+  String get navCalendar => 'التقويم';
+
+  @override
+  String get navReport => 'التقرير';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String get startAttack => 'بدء نوبة';
+
+  @override
+  String get startAttackHint =>
+      'لمسة واحدة تحفظ وقت البداية، وتضيف التفاصيل عندما تستطيع.';
+
+  @override
+  String get ongoingAttack => 'نوبة جارية';
+
+  @override
+  String ongoingSince(String time) {
+    return 'منذ $time';
+  }
+
+  @override
+  String get endAttack => 'إنهاء النوبة';
+
+  @override
+  String get openEntry => 'إضافة التفاصيل';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get last7Days => 'آخر 7 أيام';
+
+  @override
+  String get attacksCount => 'النوبات';
+
+  @override
+  String get daysWithHeadache => 'أيام الصداع';
+
+  @override
+  String get eightWeekTitle => 'سجل الثمانية أسابيع';
+
+  @override
+  String get eightWeekSub =>
+      'تطلب NICE CG150 ثمانية أسابيع على الأقل من التسجيل قبل استخدام المذكرة للمساعدة في التشخيص.';
+
+  @override
+  String get completion => 'نسبة الإكمال';
+
+  @override
+  String daysLogged(int done, int total) {
+    return '$done من $total يوماً';
+  }
+
+  @override
+  String get readyForDoctor => 'سجلك جاهز لعرضه على الطبيب';
+
+  @override
+  String get readyBody =>
+      'لديك ثمانية أسابيع من الإدخالات. افتح التقرير واحفظ ملف PDF.';
+
+  @override
+  String daysToGo(int n) {
+    return 'بقي $n يوماً على علامة الثمانية أسابيع';
+  }
+
+  @override
+  String get recentEntries => 'أحدث الإدخالات';
+
+  @override
+  String get noEntries => 'لا إدخالات بعد';
+
+  @override
+  String get noEntriesBody => 'ابدأ نوبة، أو سجّل نوبة تتذكرها، وستظهر هنا.';
+
+  @override
+  String get logPastAttack => 'تسجيل نوبة سابقة';
+
+  @override
+  String get viewCalendar => 'التقويم';
+
+  @override
+  String get viewReport => 'التقرير';
+
+  @override
+  String get redFlags => 'علامات تستدعي العناية العاجلة';
+
+  @override
+  String get sources => 'المصادر';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get newEntry => 'إدخال جديد';
+
+  @override
+  String get editEntry => 'تعديل الإدخال';
+
+  @override
+  String get severity => 'شدة الألم';
+
+  @override
+  String get severityHint => '1 خفيف، و10 أشد ما مررت به';
+
+  @override
+  String get severityMild => 'خفيف';
+
+  @override
+  String get severityModerate => 'متوسط';
+
+  @override
+  String get severitySevere => 'شديد';
+
+  @override
+  String get startTime => 'البداية';
+
+  @override
+  String get endTime => 'النهاية';
+
+  @override
+  String get duration => 'المدة';
+
+  @override
+  String get stillOngoing => 'لا تزال مستمرة';
+
+  @override
+  String get notEnded => 'لم تنته';
+
+  @override
+  String get symptoms => 'الأعراض المصاحبة';
+
+  @override
+  String get symptomsHint => 'اختر كل ما انطبق عليك';
+
+  @override
+  String get medicines => 'الأدوية المتناولة';
+
+  @override
+  String get medicinesHint => 'اذكر كل ما تناولته، حتى ما اشتريته دون وصفة';
+
+  @override
+  String get addMedicine => 'إضافة دواء';
+
+  @override
+  String get medicineName => 'الاسم';
+
+  @override
+  String get dose => 'الجرعة';
+
+  @override
+  String get prescribed => 'بوصفة طبية';
+
+  @override
+  String get overTheCounter => 'دون وصفة';
+
+  @override
+  String get remove => 'حذف';
+
+  @override
+  String get triggers => 'المحفزات المحتملة';
+
+  @override
+  String get triggersHint => 'ما اختلف في الساعات التي سبقت النوبة';
+
+  @override
+  String get menstrual => 'العلاقة بالدورة الشهرية';
+
+  @override
+  String get menstrualNone => 'لا علاقة';
+
+  @override
+  String get menstrualBefore => 'قبلها';
+
+  @override
+  String get menstrualDuring => 'أثناءها';
+
+  @override
+  String get menstrualAfter => 'بعدها';
+
+  @override
+  String get menstrualUnsure => 'غير متأكدة';
+
+  @override
+  String get notes => 'ملاحظات';
+
+  @override
+  String get notesHint => 'أي شيء آخر يستحق التذكر';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get deleteEntryTitle => 'حذف هذا الإدخال؟';
+
+  @override
+  String get deleteEntryBody => 'سيُحذف من هذا الهاتف ولا يمكن استرجاعه.';
+
+  @override
+  String get saved => 'تم الحفظ';
+
+  @override
+  String get requiredSeverity => 'اختر شدة الألم للحفظ';
+
+  @override
+  String get reportTitle => 'تقرير للطبيب';
+
+  @override
+  String get reportSub =>
+      'مرتّب بالترتيب الذي تطلبه NICE CG150: التكرار والمدة والشدة، والأعراض المصاحبة، وكل دواء تناولته، والمحفزات، والعلاقة بالدورة الشهرية.';
+
+  @override
+  String get period => 'الفترة';
+
+  @override
+  String get last8Weeks => 'آخر 8 أسابيع';
+
+  @override
+  String get last3Months => 'آخر 3 أشهر';
+
+  @override
+  String get allTime => 'كل الإدخالات';
+
+  @override
+  String get frequency => 'التكرار';
+
+  @override
+  String perWeek(String n) {
+    return '$n في الأسبوع';
+  }
+
+  @override
+  String perMonth(String n) {
+    return '$n في الشهر';
+  }
+
+  @override
+  String get averageSeverity => 'متوسط الشدة';
+
+  @override
+  String get averageDuration => 'متوسط المدة';
+
+  @override
+  String get totalAttacks => 'النوبات في الفترة';
+
+  @override
+  String get medicineDays => 'أيام تناول الدواء';
+
+  @override
+  String medicineOveruse(int n) {
+    return 'تناول الدواء مرتفع: $n يوماً في الشهر الأخير. اسأل الطبيب عن الإفراط في استخدام المسكنات.';
+  }
+
+  @override
+  String get topSymptoms => 'الأعراض الأكثر تسجيلاً';
+
+  @override
+  String get topTriggers => 'المحفزات الأكثر تسجيلاً';
+
+  @override
+  String get menstrualPattern => 'نمط العلاقة بالدورة';
+
+  @override
+  String get notEnoughData => 'لا توجد إدخالات كافية في هذه الفترة';
+
+  @override
+  String get exportPdf => 'حفظ PDF';
+
+  @override
+  String get exportCsv => 'تصدير CSV';
+
+  @override
+  String get exportFailed => 'تعذّر إنشاء الملف';
+
+  @override
+  String get reportFooter =>
+      'سُجّل بمذكرة الصداع النصفي. هذا سجل يحتفظ به المريض، وليس تشخيصاً.';
+
+  @override
+  String get redFlagsTitle => 'متى يحتاج الصداع إلى تقييم عاجل';
+
+  @override
+  String get redFlagsIntro =>
+      'تسرد توصية NICE CG150 رقم 1.1.1 علامات تستدعي التقييم الطبي بدل الاكتفاء بالمذكرة. إذا انطبق عليك أي منها الآن، اطلب المساعدة الطبية فوراً.';
+
+  @override
+  String get redFlag1 => 'صداع يزداد سوءاً مع الحمى';
+
+  @override
+  String get redFlag2 => 'صداع مفاجئ يبلغ أقصى شدته خلال 5 دقائق';
+
+  @override
+  String get redFlag3 => 'عجز عصبي جديد الظهور';
+
+  @override
+  String get redFlag4 => 'خلل معرفي جديد الظهور';
+
+  @override
+  String get redFlag5 => 'تغيّر في الشخصية';
+
+  @override
+  String get redFlag6 => 'تراجع في مستوى الوعي';
+
+  @override
+  String get redFlag7 =>
+      'رضّة حديثة على الرأس، عادة خلال الأشهر الثلاثة الماضية';
+
+  @override
+  String get redFlag8 => 'صداع يبدأ مع الكحة أو الحزق أو العطاس';
+
+  @override
+  String get redFlag9 => 'صداع يبدأ مع المجهود البدني';
+
+  @override
+  String get redFlag10 => 'صداع يتغيّر مع تغيّر وضع الجسم';
+
+  @override
+  String get redFlag11 => 'أعراض توحي بالتهاب الشريان ذي الخلايا العملاقة';
+
+  @override
+  String get redFlag12 => 'أعراض وعلامات الزرق الحاد ضيق الزاوية';
+
+  @override
+  String get redFlag13 => 'تغيّر جوهري في صفات الصداع المعتاد';
+
+  @override
+  String get redFlagQuote =>
+      'الاقتباس: NICE CG150، التوصية 1.1.1، آخر تحديث 3 يونيو 2025.';
+
+  @override
+  String get redFlagsAction =>
+      'اتصل بطبيبك أو بخدمات الطوارئ الآن، ولا تنتظر اكتمال المذكرة.';
+
+  @override
+  String get notDiagnosis => 'هذا التطبيق لا يشخّص أي حالة، بل يحفظ سجلك فقط.';
+
+  @override
+  String get sourcesTitle => 'المصادر';
+
+  @override
+  String get sourceNice =>
+      'NICE CG150، الصداع لمن هم فوق 12 عاماً: التشخيص والتدبير. التوصيتان 1.1.1 و1.1.4. آخر تحديث 3 يونيو 2025.';
+
+  @override
+  String get sourcePlay =>
+      'سياسة Google Play لمحتوى الصحة وخدماتها: على تطبيقات الصحة بيان وظيفتها ونشر سياسة خصوصية.';
+
+  @override
+  String get privacyTitle => 'بياناتك';
+
+  @override
+  String get privacyBody =>
+      'كل إدخال يبقى على هذا الهاتف. لا حساب، ولا سحابة، ولا تحليلات، ولا إعلانات. لا شيء يخرج من الجهاز إلا إذا صدّرته بنفسك.';
+
+  @override
+  String get privacyPolicyPending =>
+      'رابط سياسة الخصوصية لصفحة المتجر لم يُوفَّر بعد.';
+
+  @override
+  String get notMedicalDevice =>
+      'هذا التطبيق ليس جهازاً طبياً، ولا يشخّص أي حالة أو يعالجها أو يشفيهما أو يمنعها.';
+
+  @override
+  String get consultDoctor => 'راجع مختصاً في الرعاية الصحية بشأن صداعك.';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsArabic => 'العربية';
+
+  @override
+  String get settingsEnglish => 'English';
+
+  @override
+  String get settingsMenstrual => 'تتبّع العلاقة بالدورة الشهرية';
+
+  @override
+  String get settingsData => 'البيانات';
+
+  @override
+  String get deleteAll => 'حذف كل الإدخالات';
+
+  @override
+  String get deleteAllTitle => 'حذف كل الإدخالات؟';
+
+  @override
+  String get deleteAllBody =>
+      'ستُحذف كل الإدخالات من هذا الهاتف ولا يمكن استرجاعها.';
+
+  @override
+  String get about => 'عن التطبيق';
+
+  @override
+  String version(String v) {
+    return 'الإصدار $v';
+  }
+
+  @override
+  String get calendarLegend =>
+      'النقطة: إدخال. النطاق المظلل هو نافذة الثمانية أسابيع الحالية.';
+
+  @override
+  String get weekdaysShort => 'إثنين ثلاثاء أربعاء خميس جمعة سبت أحد';
+
+  @override
+  String durationMinutes(int n) {
+    return '$n دقيقة';
+  }
+
+  @override
+  String durationHours(int n) {
+    return '$n ساعة';
+  }
+
+  @override
+  String durationHoursMinutes(int h, int m) {
+    return '$h ساعة و$m دقيقة';
+  }
+
+  @override
+  String entriesOnDay(String date) {
+    return 'إدخالات يوم $date';
+  }
+
+  @override
+  String get noEntriesOnDay => 'لا إدخالات في هذا اليوم';
+
+  @override
+  String get addOnDay => 'أضف إدخالاً لهذا اليوم';
+
+  @override
+  String symptomsCount(int n) {
+    return '$n أعراض';
+  }
+
+  @override
+  String medicineSummary(int n) {
+    return '$n أدوية';
+  }
+
+  @override
+  String get noMedicine => 'لا دواء';
+
+  @override
+  String get perWeekShort => 'في الأسبوع';
+}

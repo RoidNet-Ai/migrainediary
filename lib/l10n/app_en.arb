@@ -1,0 +1,241 @@
+{
+  "@@locale": "en",
+  "appName": "Migraine Diary",
+  "appTagline": "A headache log with a report your doctor can read",
+  "navHome": "Diary",
+  "navCalendar": "Calendar",
+  "navReport": "Report",
+  "navSettings": "Settings",
+  "startAttack": "Start an attack",
+  "startAttackHint": "One tap saves the start time. Add the details when you can.",
+  "ongoingAttack": "Attack in progress",
+  "ongoingSince": "Since {time}",
+  "@ongoingSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "endAttack": "End attack",
+  "openEntry": "Add details",
+  "today": "Today",
+  "last7Days": "Last 7 days",
+  "attacksCount": "Attacks",
+  "daysWithHeadache": "Days with headache",
+  "eightWeekTitle": "Eight-week record",
+  "eightWeekSub": "NICE CG150 asks for at least eight weeks of entries before a diary is used to aid diagnosis.",
+  "completion": "Completion",
+  "daysLogged": "{done} of {total} days",
+  "@daysLogged": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readyForDoctor": "Your record is ready to take to a doctor",
+  "readyBody": "You have eight weeks of entries. Open the report and save the PDF.",
+  "daysToGo": "{n} days to the eight-week mark",
+  "@daysToGo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recentEntries": "Recent entries",
+  "noEntries": "No entries yet",
+  "noEntriesBody": "Start an attack, or log one you remember, and it appears here.",
+  "logPastAttack": "Log a past attack",
+  "viewCalendar": "Calendar",
+  "viewReport": "Report",
+  "redFlags": "Urgent signs",
+  "sources": "Sources",
+  "settings": "Settings",
+  "newEntry": "New entry",
+  "editEntry": "Edit entry",
+  "severity": "Severity",
+  "severityHint": "1 is mild, 10 is the worst you have had",
+  "severityMild": "Mild",
+  "severityModerate": "Moderate",
+  "severitySevere": "Severe",
+  "startTime": "Started",
+  "endTime": "Ended",
+  "duration": "Duration",
+  "stillOngoing": "Still ongoing",
+  "notEnded": "Not ended",
+  "symptoms": "Associated symptoms",
+  "symptomsHint": "Pick every one that applied",
+  "medicines": "Medicines taken",
+  "medicinesHint": "Include anything you bought without a prescription",
+  "addMedicine": "Add a medicine",
+  "medicineName": "Name",
+  "dose": "Dose",
+  "prescribed": "Prescribed",
+  "overTheCounter": "Over the counter",
+  "remove": "Remove",
+  "triggers": "Possible triggers",
+  "triggersHint": "What was different in the hours before",
+  "menstrual": "Relation to your period",
+  "menstrualNone": "Not related",
+  "menstrualBefore": "Before",
+  "menstrualDuring": "During",
+  "menstrualAfter": "After",
+  "menstrualUnsure": "Not sure",
+  "notes": "Notes",
+  "notesHint": "Anything else worth remembering",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "deleteEntryTitle": "Delete this entry?",
+  "deleteEntryBody": "It is removed from this phone and cannot be restored.",
+  "saved": "Saved",
+  "requiredSeverity": "Choose a severity to save",
+  "reportTitle": "Doctor report",
+  "reportSub": "Built in the order NICE CG150 asks for: frequency, duration and severity, associated symptoms, every medicine, precipitants, and the menstrual link.",
+  "period": "Period",
+  "last8Weeks": "Last 8 weeks",
+  "last3Months": "Last 3 months",
+  "allTime": "All entries",
+  "frequency": "Frequency",
+  "perWeek": "{n} per week",
+  "@perWeek": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "perMonth": "{n} per month",
+  "@perMonth": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "averageSeverity": "Average severity",
+  "averageDuration": "Average duration",
+  "totalAttacks": "Attacks in period",
+  "medicineDays": "Days with medicine",
+  "medicineOveruse": "Medicine use is high: {n} days in the last month. Ask a doctor about medication overuse.",
+  "@medicineOveruse": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "topSymptoms": "Most reported symptoms",
+  "topTriggers": "Most reported triggers",
+  "menstrualPattern": "Menstrual pattern",
+  "notEnoughData": "Not enough entries in this period",
+  "exportPdf": "Save PDF",
+  "exportCsv": "Export CSV",
+  "exportFailed": "Could not create the file",
+  "reportFooter": "Recorded with Migraine Diary. This is a patient-kept log, not a diagnosis.",
+  "redFlagsTitle": "When a headache needs urgent assessment",
+  "redFlagsIntro": "NICE CG150 recommendation 1.1.1 lists features that need assessment rather than a diary entry. If any of these apply to you now, get medical help urgently.",
+  "redFlag1": "Worsening headache with fever",
+  "redFlag2": "Sudden headache that reaches maximum intensity within 5 minutes",
+  "redFlag3": "New-onset neurological deficit",
+  "redFlag4": "New-onset cognitive dysfunction",
+  "redFlag5": "Change in personality",
+  "redFlag6": "Impaired level of consciousness",
+  "redFlag7": "Recent head trauma, typically within the past 3 months",
+  "redFlag8": "Headache triggered by cough, straining or sneeze",
+  "redFlag9": "Headache triggered by exercise",
+  "redFlag10": "Headache that changes with posture",
+  "redFlag11": "Symptoms suggesting giant cell arteritis",
+  "redFlag12": "Symptoms and signs of acute narrow angle glaucoma",
+  "redFlag13": "A substantial change in the characteristics of your headache",
+  "redFlagQuote": "Quote: NICE CG150, recommendation 1.1.1, last updated 3 June 2025.",
+  "redFlagsAction": "Contact your doctor or emergency services now. Do not wait for the diary to fill.",
+  "notDiagnosis": "This app does not diagnose anything. It only keeps your record.",
+  "sourcesTitle": "Sources",
+  "sourceNice": "NICE CG150, Headaches in over 12s: diagnosis and management. Recommendations 1.1.1 and 1.1.4. Last updated 3 June 2025.",
+  "sourcePlay": "Google Play Health Content and Services policy: health apps declare their function and publish a privacy policy.",
+  "privacyTitle": "Your data",
+  "privacyBody": "Every entry stays on this phone. No account, no cloud, no analytics, no advertising. Nothing leaves the device unless you export it yourself.",
+  "privacyPolicyPending": "A privacy policy link for the store listing is still to be provided.",
+  "notMedicalDevice": "This app is not a medical device and does not diagnose, treat, cure or prevent any condition.",
+  "consultDoctor": "Talk to a healthcare professional about your headaches.",
+  "settingsLanguage": "Language",
+  "settingsArabic": "العربية",
+  "settingsEnglish": "English",
+  "settingsMenstrual": "Track the link to my period",
+  "settingsData": "Data",
+  "deleteAll": "Delete all entries",
+  "deleteAllTitle": "Delete every entry?",
+  "deleteAllBody": "All entries are removed from this phone and cannot be restored.",
+  "about": "About",
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarLegend": "Dot: an entry. The shaded band is the current eight-week window.",
+  "weekdaysShort": "Mon Tue Wed Thu Fri Sat Sun",
+  "durationMinutes": "{n} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{n} h",
+  "@durationHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{h} h {m} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "entriesOnDay": "Entries on {date}",
+  "@entriesOnDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noEntriesOnDay": "No entries on this day",
+  "addOnDay": "Add an entry for this day",
+  "symptomsCount": "{n} symptoms",
+  "@symptomsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicineSummary": "{n} medicines",
+  "@medicineSummary": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noMedicine": "No medicine",
+  "perWeekShort": "per week"
+}

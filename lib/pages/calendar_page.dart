@@ -1,0 +1,268 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../data/models.dart';
+import '../data/repository.dart';
+import '../data/stats.dart';
+import '../l10n/app_localizations.dart';
+import '../ui/fmt.dart';
+import '../ui/widgets.dart';
+
+class CalendarPage extends ConsumerStatefulWidget {
+  const CalendarPage({super.key});
+
+  @override
+  ConsumerState<CalendarPage> createState() => _CalendarPageState();
+}
+
+class _CalendarPageState extends ConsumerState<CalendarPage> {
+  late DateTime _month;
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    _month = DateTime(now.year, now.month);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final async = ref.watch(diaryProvider);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.viewCalendar)),
+      body: async.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('$e')),
+        data: (data) {
+          final progress = EightWeekProgress.of(data.attacks, DateTime.now());
+          final byDay = <String, List<Attack>>{};
+          for (final a in data.attacks) {
+            byDay.putIfAbsent(dayKey(a.start), () => []).add(a);
+          }
+          final first = DateTime(_month.year, _month.month, 1);
+          final daysInMonth =
+              DateTime(_month.year, _month.month + 1, 0).day;
+          final leading = (first.weekday - 1) % 7;
+          final cells = <Widget>[];
+          for (var i = 0; i < leading; i++) {
+            cells.add(const SizedBox.shrink());
+          }
+          for (var d = 1; d <= daysInMonth; d++) {
+            final day = DateTime(_month.year, _month.month, d);
+            final entries = byDay[dayKey(day)] ?? const <Attack>[];
+            final inWindow = progress.windowStart != null &&
+                progress.windowEnd != null &&
+                !day.isBefore(progress.windowStart!) &&
+                day.isBefore(progress.windowEnd!);
+            cells.add(_DayCell(
+              day: day,
+              count: entries.length,
+              inWindow: inWindow,
+              onTap: () => _openDay(context, day, entries),
+            ));
+          }
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              SectionCard(
+                child: Row(
+                  children: [
+                    IconButton(
+                      onPressed: () => setState(() => _month =
+                          DateTime(_month.year, _month.month - 1)),
+                      icon: const Icon(Icons.chevron_left),
+                    ),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          latinDigits(
+                            '${_month.year} / ${_month.month.toString().padLeft(2, '0')}',
+                          ),
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => setState(() => _month =
+                          DateTime(_month.year, _month.month + 1)),
+                      icon: const Icon(Icons.chevron_right),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              SectionCard(
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        for (final w in l10n.weekdaysShort.split(' '))
+                          Expanded(
+                            child: Center(
+                              child: Text(w,
+                                  style: Theme.of(context).textTheme.bodySmall),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    GridView.count(
+                      crossAxisCount: 7,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      children: cells,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(l10n.calendarLegend,
+                        style: Theme.of(context).textTheme.bodySmall),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              SectionCard(
+                title: l10n.eightWeekTitle,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                          value: progress.percent, minHeight: 10),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${num_(progress.percent * 100)}%  ·  '
+                      '${l10n.daysLogged(progress.daysLogged, kEightWeeksDays)}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    if (progress.complete) ...[
+                      const SizedBox(height: 10),
+                      Text(l10n.readyForDoctor,
+                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 4),
+                      Text(l10n.readyBody),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _openDay(
+      BuildContext context, DateTime day, List<Attack> entries) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.entriesOnDay(fullDate(ctx, day)),
+              style: Theme.of(ctx)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 10),
+            if (entries.isEmpty)
+              Text(l10n.noEntriesOnDay)
+            else
+              for (final a in entries)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                      '${clockTime(a.start)}  ·  ${l10n.severity} ${num_(a.severity)}'),
+                  subtitle: Text(
+                    a.end == null
+                        ? l10n.stillOngoing
+                        : durationLabel(
+                            a.durationUntil(DateTime.now()),
+                            minutes: l10n.durationMinutes,
+                            hours: l10n.durationHours,
+                            hoursMinutes: l10n.durationHoursMinutes,
+                          ),
+                  ),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    context.push('/entry', extra: a);
+                  },
+                ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () {
+                Navigator.pop(ctx);
+                context.push('/entry', extra: Attack(
+                  id: 'a${DateTime.now().microsecondsSinceEpoch}',
+                  start: DateTime(day.year, day.month, day.day, 12),
+                  severity: 5,
+                ));
+              },
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addOnDay),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DayCell extends StatelessWidget {
+  const _DayCell({
+    required this.day,
+    required this.count,
+    required this.inWindow,
+    required this.onTap,
+  });
+
+  final DateTime day;
+  final int count;
+  final bool inWindow;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isToday = sameDay(day, DateTime.now());
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        margin: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          color: inWindow ? scheme.primaryContainer.withValues(alpha: 0.45) : null,
+          borderRadius: BorderRadius.circular(10),
+          border: isToday ? Border.all(color: scheme.primary, width: 2) : null,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(num_(day.day)),
+            if (count > 0)
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(
+                  color: scheme.error,
+                  shape: BoxShape.circle,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
