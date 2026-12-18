@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
-import '../ui/clock.dart';
+import '../ui/fmt.dart';
+import '../ui/theme.dart';
 
 class RedFlagsPage extends StatelessWidget {
   const RedFlagsPage({super.key});
@@ -10,7 +11,8 @@ class RedFlagsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final flags = [
       l10n.redFlag1,
       l10n.redFlag2,
@@ -29,65 +31,85 @@ class RedFlagsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.redFlags)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xxl),
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(Gap.xl),
             decoration: BoxDecoration(
-              color: scheme.errorContainer,
-              borderRadius: BorderRadius.circular(20),
+              color: scheme.error,
+              borderRadius: BorderRadius.circular(24),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Icon(Icons.warning_amber_rounded,
-                        color: scheme.onErrorContainer),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n.redFlagsTitle,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: scheme.onErrorContainer,
-                            ),
-                      ),
-                    ),
-                  ],
+                Icon(Icons.warning_amber_rounded,
+                    color: scheme.onError, size: 30),
+                const SizedBox(height: Gap.m),
+                Text(
+                  l10n.redFlagsTitle,
+                  style: theme.textTheme.headlineSmall?.copyWith(color: scheme.onError),
                 ),
-                const SizedBox(height: 10),
-                Text(l10n.redFlagsIntro,
-                    style: TextStyle(color: scheme.onErrorContainer)),
+                const SizedBox(height: Gap.s),
+                Text(
+                  l10n.redFlagsIntro,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onError.withValues(alpha: 0.9),
+                  ),
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 14),
-          for (final f in flags)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: Gap.l),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: Gap.l, vertical: Gap.s),
+              child: Column(
                 children: [
-                  Icon(Icons.circle, size: 8, color: scheme.error),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(f)),
+                  for (var i = 0; i < flags.length; i++) ...[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Gap.m),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 34,
+                            child: Text(
+                              latinDigits(
+                                  (i + 1).toString().padLeft(2, '0')),
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: accentCoral,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(flags[i],
+                                style: theme.textTheme.bodyLarge),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (i != flags.length - 1) const Divider(height: 1),
+                  ],
                 ],
               ),
             ),
-          const SizedBox(height: 8),
-          Text(l10n.redFlagQuote,
-              style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 16),
+          ),
+          const SizedBox(height: Gap.m),
+          Text(l10n.redFlagQuote, style: theme.textTheme.bodySmall),
+          const SizedBox(height: Gap.l),
           FilledButton.icon(
-            style: FilledButton.styleFrom(backgroundColor: scheme.error),
-            onPressed: () =>
-                launchUrl(Uri(scheme: 'tel', path: '112')),
+            style: FilledButton.styleFrom(
+              backgroundColor: scheme.error,
+              foregroundColor: scheme.onError,
+            ),
+            onPressed: () => launchUrl(Uri(scheme: 'tel', path: '112')),
             icon: const Icon(Icons.call),
             label: Text(l10n.redFlagsAction),
           ),
-          const SizedBox(height: 16),
-          Text(l10n.notDiagnosis),
+          const SizedBox(height: Gap.l),
+          Text(l10n.notDiagnosis, style: theme.textTheme.bodySmall),
         ],
       ),
     );
