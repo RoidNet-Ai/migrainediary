@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:migraine_diary/app.dart';
 import 'package:migraine_diary/data/repository.dart';
 import 'package:migraine_diary/data/store.dart';
+import 'package:migraine_diary/ui/clock.dart';
 
 /// Store frames of the real screens, rendered with real data, the real Arabic
 /// font and the real icon font, so nothing in a listing is a mock-up.
@@ -20,7 +21,8 @@ final boundaryKey = GlobalKey();
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final now = DateTime.now();
+  // A frozen clock, so the same frame comes out on every run.
+  final now = DateTime(2026, 12, 18, 10, 30);
   DateTime at(int daysAgo, int hour) {
     final d = now.subtract(Duration(days: daysAgo));
     return DateTime(d.year, d.month, d.day, hour);
@@ -57,6 +59,9 @@ void main() {
       });
 
   Future<void> boot(WidgetTester tester, bool arabic) async {
+    // Frozen per test, and reset after it, so no test inherits another's clock.
+    AppClock.freeze(now);
+    addTearDown(AppClock.reset);
     final almarai = FontLoader('Almarai')
       ..addFont(rootBundle.load('assets/fonts/Almarai-Regular.ttf'))
       ..addFont(rootBundle.load('assets/fonts/Almarai-Bold.ttf'));

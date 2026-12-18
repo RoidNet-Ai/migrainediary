@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/clock.dart';
 import '../ui/fmt.dart';
 import '../ui/widgets.dart';
 
@@ -22,7 +23,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
   @override
   void initState() {
     super.initState();
-    final now = DateTime.now();
+    final now = AppClock.now();
     _month = DateTime(now.year, now.month);
   }
 
@@ -36,7 +37,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (data) {
-          final progress = EightWeekProgress.of(data.attacks, DateTime.now());
+          final progress = EightWeekProgress.of(data.attacks, AppClock.now());
           final byDay = <String, List<Attack>>{};
           for (final a in data.attacks) {
             byDay.putIfAbsent(dayKey(a.start), () => []).add(a);
@@ -189,7 +190,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                     a.end == null
                         ? l10n.stillOngoing
                         : durationLabel(
-                            a.durationUntil(DateTime.now()),
+                            a.durationUntil(AppClock.now()),
                             minutes: l10n.durationMinutes,
                             hours: l10n.durationHours,
                             hoursMinutes: l10n.durationHoursMinutes,
@@ -205,7 +206,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
               onPressed: () {
                 Navigator.pop(ctx);
                 context.push('/entry', extra: Attack(
-                  id: 'a${DateTime.now().microsecondsSinceEpoch}',
+                  id: 'a${AppClock.now().microsecondsSinceEpoch}',
                   start: DateTime(day.year, day.month, day.day, 12),
                   severity: 5,
                 ));
@@ -236,7 +237,7 @@ class _DayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isToday = sameDay(day, DateTime.now());
+    final isToday = sameDay(day, AppClock.now());
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),

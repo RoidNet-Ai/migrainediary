@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
+import '../ui/clock.dart';
 
 class RedFlagsPage extends StatelessWidget {
   const RedFlagsPage({super.key});

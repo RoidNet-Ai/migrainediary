@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/clock.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
 import '../ui/theme.dart';
@@ -44,7 +45,7 @@ class HomePage extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (data) {
-          final now = DateTime.now();
+          final now = AppClock.now();
           final attacks = data.attacks;
           final ongoing = attacks.where((a) => a.ongoing).toList();
           final week = statsFor(
@@ -134,7 +135,7 @@ class HomePage extends ConsumerWidget {
   }
 
   Future<void> _startAttack(BuildContext context, WidgetRef ref) async {
-    final now = DateTime.now();
+    final now = AppClock.now();
     final attack = Attack(
       id: 'a${now.microsecondsSinceEpoch}',
       start: now,
@@ -300,7 +301,7 @@ class _OngoingCard extends ConsumerWidget {
                     onPressed: () async {
                       await ref
                           .read(diaryProvider.notifier)
-                          .saveAttack(attack.copyWith(end: DateTime.now()));
+                          .saveAttack(attack.copyWith(end: AppClock.now()));
                     },
                     child: Text(l10n.endAttack),
                   ),
@@ -398,7 +399,7 @@ class _AttackTile extends StatelessWidget {
     final duration = attack.end == null
         ? l10n.stillOngoing
         : durationLabel(
-            attack.durationUntil(DateTime.now()),
+            attack.durationUntil(AppClock.now()),
             minutes: l10n.durationMinutes,
             hours: l10n.durationHours,
             hoursMinutes: l10n.durationHoursMinutes,

@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/vocab.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/clock.dart';
 import '../report/csv.dart';
 import '../report/export.dart';
 import '../report/report_data.dart';
@@ -40,7 +41,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (data) {
-          final now = DateTime.now();
+          final now = AppClock.now();
           final (from, days) = switch (_period) {
             ReportPeriod.eightWeeks => (
                 dayStart(now).subtract(const Duration(days: 55)),
@@ -218,7 +219,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
   Future<void> _exportPdf(ReportBundle bundle, AppLocalizations l10n) async {
     setState(() => _busy = true);
     try {
-      final now = DateTime.now();
+      final now = AppClock.now();
       final bytes = await buildReportPdf(
         bundle: bundle,
         generatedAt: now,
@@ -259,7 +260,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
     setState(() => _busy = true);
     final l10n = AppLocalizations.of(context)!;
     try {
-      final now = DateTime.now();
+      final now = AppClock.now();
       await shareBytes(
         bytes: Uint8List.fromList(utf8.encode(buildCsv(bundle))),
         fileName: csvFileName(now),

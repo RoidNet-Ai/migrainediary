@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/vocab.dart';
 import '../l10n/app_localizations.dart';
+import '../ui/clock.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
 import '../ui/theme.dart';
@@ -39,7 +40,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     super.initState();
     final a = widget.attack;
     _severity = a?.severity ?? 5;
-    _start = a?.start ?? DateTime.now();
+    _start = a?.start ?? AppClock.now();
     _end = a?.end;
     _ongoing = _end == null;
     _symptoms = [...?a?.symptoms];
@@ -257,7 +258,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
 
   Future<void> _save(BuildContext context, AppLocalizations l10n) async {
     setState(() => _saving = true);
-    final now = DateTime.now();
+    final now = AppClock.now();
     final attack = Attack(
       id: widget.attack?.id ?? 'a${now.microsecondsSinceEpoch}',
       start: _start,
@@ -306,7 +307,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
       context: context,
       initialDate: initial,
       firstDate: DateTime(2020),
-      lastDate: DateTime.now().add(const Duration(days: 1)),
+      lastDate: AppClock.now().add(const Duration(days: 1)),
       helpText: isStart ? l10n.startTime : l10n.endTime,
     );
     if (date == null || !context.mounted) return;
