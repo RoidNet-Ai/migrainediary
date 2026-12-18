@@ -332,7 +332,7 @@ class _OngoingCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
-    return Card(
+    final card = Card(
       color: scheme.errorContainer,
       child: Padding(
         padding: const EdgeInsets.all(Gap.l),
@@ -379,6 +379,21 @@ class _OngoingCard extends ConsumerWidget {
           ],
         ),
       ),
+    );
+    // The consequence of the tap: the running attack lands on the screen
+    // instead of appearing there. Scale and opacity only, and a cut under
+    // reduce-motion.
+    final duration = Motion.of(context, Motion.medium);
+    if (duration == Duration.zero) return card;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.scale(scale: 0.96 + 0.04 * t, child: child),
+      ),
+      child: card,
     );
   }
 }

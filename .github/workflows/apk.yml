@@ -68,11 +68,32 @@ jobs:
           flutter analyze --no-fatal-infos
           flutter test
 
+      # android/gradle.properties is tuned for the two-gigabyte machine this app
+      # is developed on: one worker, a 384 MB heap, no daemon. On a runner that
+      # is the difference between a five-minute build and a forty-five-minute
+      # one, so CI gives Gradle the runner's memory instead.
+      - name: Give Gradle the runner's memory
+        run: |
+          cat > android/gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g
+          org.gradle.daemon=false
+          org.gradle.workers.max=4
+          org.gradle.parallel=true
+          org.gradle.caching=true
+          android.useAndroidX=true
+          android.newDsl=false
+          android.builtInKotlin=false
+          kotlin.daemon.jvmargs=-Xmx2g
+          EOF
+          cat android/gradle.properties
+
       - name: Build the APK
-        timeout-minutes: 25
+        timeout-minutes: 50
         run: |
           set -e
-          ARGS=(--release --target-platform android-arm64)
+          # Icon tree-shaking re-reads every icon font and is minutes of CPU on
+          # a two-core runner for a handful of saved kilobytes.
+          ARGS=(--release --target-platform android-arm64 --no-tree-shake-icons)
           for k in RC_ANDROID_KEY ADMOB_APP_ID_ANDROID ADMOB_BANNER_ANDROID \
                    ADMOB_INTERSTITIAL_ANDROID ADMOB_NATIVE_ANDROID \
                    ADMOB_REWARDED_ANDROID ADMOB_APP_OPEN_ANDROID; do

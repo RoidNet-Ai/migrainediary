@@ -184,12 +184,22 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // The day's number leads, carried in from the grid, and the line
+            // under it says what the panel is. A caption, not a repeat.
+            _DayNumberHero(
+              tag: 'day-${dayKey(day)}',
+              child: Text(
+                num_(day.day),
+                style: Theme.of(ctx).textTheme.displaySmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+              ),
+            ),
             Text(
               l10n.entriesOnDay(fullDate(ctx, day)),
-              style: Theme.of(ctx)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(ctx).colorScheme.onSurfaceVariant,
+                  ),
             ),
             const SizedBox(height: 10),
             if (entries.isEmpty)
@@ -300,16 +310,39 @@ class _DayCell extends StatelessWidget {
           border: isToday ? Border.all(color: scheme.primary, width: 2) : null,
         ),
         child: Center(
-          child: Text(
-            num_(day.day),
-            style: TextStyle(
-              fontWeight:
-                  count > 0 ? FontWeight.w700 : FontWeight.w400,
-              color: count > 0 ? scheme.onSurface : scheme.onSurfaceVariant,
+          // The number is the thing that travels: tapping a day carries it into
+          // the sheet, so the tap and the panel are the same object. Under
+          // reduce-motion it is a plain number in both places.
+          child: _DayNumberHero(
+            tag: 'day-${dayKey(day)}',
+            child: Text(
+              num_(day.day),
+              style: TextStyle(
+                fontWeight:
+                    count > 0 ? FontWeight.w700 : FontWeight.w400,
+                color: count > 0 ? scheme.onSurface : scheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A shared element that disappears when the person asked for no motion.
+class _DayNumberHero extends StatelessWidget {
+  const _DayNumberHero({required this.tag, required this.child});
+
+  final String tag;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.reduced(context)) return child;
+    return Hero(
+      tag: tag,
+      child: Material(color: Colors.transparent, child: child),
     );
   }
 }
