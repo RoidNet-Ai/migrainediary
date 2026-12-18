@@ -1,11 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,8 +24,6 @@ String? _iconFontPath() {
       '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
   return File(path).existsSync() ? path : null;
 }
-
-final boundaryKey = GlobalKey();
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -177,18 +172,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 120));
   }
 
-  /// Writes the frame at exact phone pixels rather than the golden harness's
-  /// own scaling, so Play gets a 1080x2160 image.
-  Future<void> capture(WidgetTester tester, String path) async {
-    final boundary =
-        boundaryKey.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-    final image = await boundary.toImage(pixelRatio: 3.0);
-    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    final file = File(path);
-    await file.parent.create(recursive: true);
-    await file.writeAsBytes(bytes!.buffer.asUint8List());
-  }
-
   const labels = {
     true: {
       'start': 'بدء نوبة',
@@ -203,7 +186,6 @@ void main() {
       'sources': 'Sources',
     },
   };
-
 
   Future<void> shot(
     WidgetTester tester, {

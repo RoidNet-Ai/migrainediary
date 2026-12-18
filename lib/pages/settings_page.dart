@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../app_config.dart';
 import '../data/repository.dart';
 import '../l10n/app_localizations.dart';
-import '../ui/clock.dart';
 import '../ui/widgets.dart';
 
 class SettingsPage extends ConsumerWidget {

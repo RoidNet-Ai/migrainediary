@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-export 'package:flutter/material.dart' show Gap;
-
 /// One palette, one typeface, one scale.
 ///
 /// The app is read at 3 a.m. with a headache, so contrast is high, sizes are

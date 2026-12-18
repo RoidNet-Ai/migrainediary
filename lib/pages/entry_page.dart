@@ -10,7 +10,6 @@ import '../ui/clock.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
 import '../ui/motion.dart';
-import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
 class EntryPage extends ConsumerStatefulWidget {

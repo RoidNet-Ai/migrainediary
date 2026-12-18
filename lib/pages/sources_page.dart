@@ -3,7 +3,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app_config.dart';
 import '../l10n/app_localizations.dart';
-import '../ui/clock.dart';
 import '../ui/widgets.dart';
 
 class SourcesPage extends StatelessWidget {

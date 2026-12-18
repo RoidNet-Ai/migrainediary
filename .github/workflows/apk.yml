@@ -27,7 +27,10 @@ jobs:
       - name: Gates
         run: |
           flutter pub get
-          flutter analyze
+          # Warnings and errors fail the gate. Infos do not: the remaining ones
+          # are deprecation notices from this Flutter version's move of material
+          # into material_ui, and they are tracked separately.
+          flutter analyze --no-fatal-infos
           flutter test
 
       - name: Build the APK
