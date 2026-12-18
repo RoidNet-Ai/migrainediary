@@ -59,7 +59,7 @@ void main() {
       });
 
   Future<void> boot(WidgetTester tester, bool arabic,
-      {Size physical = const Size(1080, 2160)}) async {
+      {Size physical = const Size(1080, 2160), bool empty = false}) async {
     // Frozen per test, and reset after it, so no test inherits another's clock.
     AppClock.freeze(now);
     addTearDown(AppClock.reset);
@@ -77,9 +77,47 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    if (empty) {
+      // Decode the asset into the image cache first: a golden captures what is
+      // already painted, and an asset image decodes through real async I/O that
+      // the fake-async test clock never runs.
+      // Image.asset decodes through real async I/O, which a fake-async widget
+      // test does not run: without this the picture is a white box.
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              diaryStoreProvider.overrideWithValue(MemoryDiaryStore(jsonEncode({
+                'version': 1,
+                'settings': {'arabic': arabic, 'trackMenstrual': true},
+                'attacks': [],
+              })))
+            ],
+            child: const MigraineApp(),
+          ),
+        );
+      });
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        await precacheImage(
+          const AssetImage('assets/illustrations/empty_diary.jpg'),
+          tester.element(find.byType(MigraineApp)),
+        );
+      });
+      await tester.pumpAndSettle();
+      return;
+    }
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [diaryStoreProvider.overrideWithValue(MemoryDiaryStore(seed(arabic)))],
+        overrides: [
+          diaryStoreProvider.overrideWithValue(MemoryDiaryStore(empty
+              ? jsonEncode({
+                  'version': 1,
+                  'settings': {'arabic': arabic, 'trackMenstrual': true},
+                  'attacks': [],
+                })
+              : seed(arabic)))
+        ],
         child: const MigraineApp(),
       ),
     );
@@ -121,8 +159,9 @@ void main() {
     required Future<void> Function(WidgetTester, Map<String, String>) go,
     Size physical = const Size(1080, 2160),
     String prefix = '',
+    bool empty = false,
   }) async {
-    await boot(tester, arabic, physical: physical);
+    await boot(tester, arabic, physical: physical, empty: empty);
     await go(tester, labels[arabic]!);
     await tester.pumpAndSettle();
     await expectLater(
@@ -172,6 +211,12 @@ void main() {
         arabic: arabic,
         name: '7_settings',
         go: (t, l) async => t.tap(find.byIcon(Icons.settings_outlined))));
+
+    testWidgets('$tag 9 empty', (tester) => shot(tester,
+        arabic: arabic,
+        name: '9_empty',
+        empty: true,
+        go: (t, l) async {}));
 
     testWidgets('$tag 8 sources', (tester) => shot(tester,
         arabic: arabic,

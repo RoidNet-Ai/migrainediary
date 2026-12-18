@@ -69,6 +69,7 @@ class HomePage extends ConsumerWidget {
                 hint: l10n.startAttackHint,
               ),
               const SizedBox(height: Gap.m),
+              if (attacks.isNotEmpty)
               SectionCard(
                 title: l10n.last7Days,
                 child: Row(
@@ -85,11 +86,13 @@ class HomePage extends ConsumerWidget {
                   ],
                 ),
               ),
+              if (attacks.isEmpty) const _EmptyCard(),
               const SizedBox(height: Gap.m),
               _Shortcuts(
                 onCalendar: () => context.push('/calendar'),
                 onReport: () => context.push('/report'),
               ),
+              if (attacks.isNotEmpty) ...[
               const SizedBox(height: Gap.xl),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -102,29 +105,13 @@ class HomePage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: Gap.s),
-              if (attacks.isEmpty)
-                SectionCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l10n.noEntries, style: theme.textTheme.titleSmall),
-                      const SizedBox(height: Gap.xs),
-                      Text(l10n.noEntriesBody, style: theme.textTheme.bodyMedium),
-                      const SizedBox(height: Gap.m),
-                      OutlinedButton.icon(
-                        onPressed: () => context.push('/entry'),
-                        icon: const Icon(Icons.history),
-                        label: Text(l10n.logPastAttack),
-                      ),
-                    ],
-                  ),
-                )
-              else
+              if (attacks.isNotEmpty)
                 for (final a in attacks.take(4))
                   Padding(
                     padding: const EdgeInsets.only(bottom: Gap.s),
                     child: _AttackTile(attack: a, arabic: arabic),
                   ),
+              ],
               const SizedBox(height: Gap.l),
               Text(l10n.notMedicalDevice, style: theme.textTheme.bodySmall),
             ],
@@ -252,6 +239,50 @@ class _Hero extends StatelessWidget {
                   hint,
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: ink.withValues(alpha: 0.72)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// First run: a picture of the habit instead of three zeros.
+class _EmptyCard extends StatelessWidget {
+  const _EmptyCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Image.asset(
+              'assets/illustrations/empty_diary.jpg',
+              fit: BoxFit.cover,
+              semanticLabel: l10n.noEntries,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(Gap.l),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.noEntries, style: theme.textTheme.titleMedium),
+                const SizedBox(height: Gap.xs),
+                Text(l10n.noEntriesBody, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: Gap.m),
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/entry'),
+                  icon: const Icon(Icons.history),
+                  label: Text(l10n.logPastAttack),
                 ),
               ],
             ),
