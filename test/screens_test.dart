@@ -58,7 +58,8 @@ void main() {
         ],
       });
 
-  Future<void> boot(WidgetTester tester, bool arabic) async {
+  Future<void> boot(WidgetTester tester, bool arabic,
+      {Size physical = const Size(1080, 2160)}) async {
     // Frozen per test, and reset after it, so no test inherits another's clock.
     AppClock.freeze(now);
     addTearDown(AppClock.reset);
@@ -72,7 +73,7 @@ void main() {
               .readAsBytesSync())));
     await icons.load();
 
-    tester.view.physicalSize = const Size(1080, 2160);
+    tester.view.physicalSize = physical;
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -118,13 +119,15 @@ void main() {
     required bool arabic,
     required String name,
     required Future<void> Function(WidgetTester, Map<String, String>) go,
+    Size physical = const Size(1080, 2160),
+    String prefix = '',
   }) async {
-    await boot(tester, arabic);
+    await boot(tester, arabic, physical: physical);
     await go(tester, labels[arabic]!);
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(MigraineApp),
-      matchesGoldenFile('goldens/${arabic ? 'ar' : 'en'}_$name.png'),
+      matchesGoldenFile('goldens/$prefix${arabic ? 'ar' : 'en'}_$name.png'),
     );
   }
 
@@ -173,6 +176,79 @@ void main() {
     testWidgets('$tag 8 sources', (tester) => shot(tester,
         arabic: arabic,
         name: '8_sources',
+        go: (t, l) async {
+          await t.tap(find.byIcon(Icons.settings_outlined));
+          await t.pumpAndSettle();
+          await t.tap(find.text(l['sources']!).first);
+        }));
+  }
+
+  // The App Store wants 1290x2796 for a 6.7 inch phone; Play takes the
+  // 1080x2160 set above. Same screens, same data, its own frame size.
+  const iosSize = Size(1290, 2796);
+  for (final arabic in [true, false]) {
+    final tag = arabic ? 'ar' : 'en';
+
+    testWidgets('$tag ios 1 home', (tester) => shot(tester,
+        arabic: arabic,
+        name: '1_home',
+        physical: iosSize,
+        prefix: 'ios_',
+        go: (t, l) async {}));
+
+    testWidgets('$tag ios 2 entry', (tester) => shot(tester,
+        arabic: arabic,
+        name: '2_entry',
+        physical: iosSize,
+        prefix: 'ios_',
+        go: (t, l) async => t.tap(find.text(l['start']!))));
+
+    testWidgets('$tag ios 3 calendar', (tester) => shot(tester,
+        arabic: arabic,
+        name: '3_calendar',
+        physical: iosSize,
+        prefix: 'ios_',
+        go: (t, l) async => t.tap(find.text(l['calendar']!).first)));
+
+    testWidgets('$tag ios 4 day', (tester) => shot(tester,
+        arabic: arabic,
+        name: '4_day',
+        physical: iosSize,
+        prefix: 'ios_',
+        go: (t, l) async {
+          await t.tap(find.text(l['calendar']!).first);
+          await t.pumpAndSettle();
+          final day = now.subtract(const Duration(days: 4)).day.toString();
+          await t.tap(find.descendant(
+              of: find.byType(GridView), matching: find.text(day)));
+        }));
+
+    testWidgets('$tag ios 5 report', (tester) => shot(tester,
+        arabic: arabic,
+        name: '5_report',
+        physical: iosSize,
+        prefix: 'ios_',
+        go: (t, l) async => t.tap(find.text(l['report']!).first)));
+
+    testWidgets('$tag ios 6 redflags', (tester) => shot(tester,
+        arabic: arabic,
+        name: '6_redflags',
+        physical: iosSize,
+        prefix: 'ios_',
+        go: (t, l) async => t.tap(find.byIcon(Icons.health_and_safety_outlined))));
+
+    testWidgets('$tag ios 7 settings', (tester) => shot(tester,
+        arabic: arabic,
+        name: '7_settings',
+        physical: iosSize,
+        prefix: 'ios_',
+        go: (t, l) async => t.tap(find.byIcon(Icons.settings_outlined))));
+
+    testWidgets('$tag ios 8 sources', (tester) => shot(tester,
+        arabic: arabic,
+        name: '8_sources',
+        physical: iosSize,
+        prefix: 'ios_',
         go: (t, l) async {
           await t.tap(find.byIcon(Icons.settings_outlined));
           await t.pumpAndSettle();
