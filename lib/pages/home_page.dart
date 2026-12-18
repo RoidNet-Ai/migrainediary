@@ -221,11 +221,17 @@ class _Hero extends StatelessWidget {
                             ?.copyWith(color: ink.withValues(alpha: 0.8)),
                       ),
                     ),
-                    const Spacer(),
-                    Text(
-                      l10n.daysLogged(progress.daysLogged, kEightWeeksDays),
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: ink.withValues(alpha: 0.8)),
+                    const SizedBox(width: Gap.s),
+                    // The label takes what is left and wraps: a longer, more
+                    // accurate sentence must not push the card sideways.
+                    Expanded(
+                      child: Text(
+                        l10n.daysLogged(progress.daysLogged, kEightWeeksDays),
+                        textAlign: TextAlign.end,
+                        maxLines: 2,
+                        style: theme.textTheme.bodyMedium
+                            ?.copyWith(color: ink.withValues(alpha: 0.8)),
+                      ),
                     ),
                   ],
                 ),
@@ -474,12 +480,7 @@ class _AttackTile extends StatelessWidget {
     final theme = Theme.of(context);
     final duration = attack.end == null
         ? l10n.stillOngoing
-        : durationLabel(
-            attack.durationUntil(AppClock.now()),
-            minutes: l10n.durationMinutes,
-            hours: l10n.durationHours,
-            hoursMinutes: l10n.durationHoursMinutes,
-          );
+        : durationText(l10n, attack.durationUntil(AppClock.now()));
     return Card(
       child: ListTile(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),

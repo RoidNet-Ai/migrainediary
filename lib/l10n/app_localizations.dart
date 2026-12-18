@@ -212,7 +212,7 @@ abstract class AppLocalizations {
   /// No description provided for @daysLogged.
   ///
   /// In en, this message translates to:
-  /// **'{done} of {total} days'**
+  /// **'{done} of {total} days logged'**
   String daysLogged(int done, int total);
 
   /// No description provided for @readyForDoctor.
@@ -230,7 +230,7 @@ abstract class AppLocalizations {
   /// No description provided for @daysToGo.
   ///
   /// In en, this message translates to:
-  /// **'{n} days to the eight-week mark'**
+  /// **'{n} days left in the eight weeks'**
   String daysToGo(int n);
 
   /// No description provided for @recentEntries.

@@ -481,6 +481,7 @@ class _TimeRow extends StatelessWidget {
             // A narrow phone with a long Arabic label must not push the value
             // off the row: the label gives way, the value never disappears.
             Expanded(
+              flex: 2,
               child: Text(
                 label,
                 overflow: TextOverflow.ellipsis,
@@ -488,12 +489,14 @@ class _TimeRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: Gap.s),
+            // The value gets the larger share and may wrap: a date cut in half
+            // is worse than a label that shortens.
             Flexible(
+              flex: 3,
               child: Text(
                 value,
                 textAlign: TextAlign.end,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
+                maxLines: 2,
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),

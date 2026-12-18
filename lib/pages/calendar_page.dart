@@ -213,12 +213,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                   subtitle: Text(
                     a.end == null
                         ? l10n.stillOngoing
-                        : durationLabel(
-                            a.durationUntil(AppClock.now()),
-                            minutes: l10n.durationMinutes,
-                            hours: l10n.durationHours,
-                            hoursMinutes: l10n.durationHoursMinutes,
-                          ),
+                        : durationText(
+                            l10n, a.durationUntil(AppClock.now())),
                   ),
                   onTap: () {
                     Navigator.pop(ctx);

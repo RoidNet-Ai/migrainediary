@@ -26,7 +26,7 @@
   "eightWeekTitle": "Eight-week record",
   "eightWeekSub": "NICE CG150 asks for at least eight weeks of entries before a diary is used to aid diagnosis.",
   "completion": "Completion",
-  "daysLogged": "{done} of {total} days",
+  "daysLogged": "{done} of {total} days logged",
   "@daysLogged": {
     "placeholders": {
       "done": {
@@ -39,7 +39,7 @@
   },
   "readyForDoctor": "Your record is ready to take to a doctor",
   "readyBody": "You have eight weeks of entries. Open the report and save the PDF.",
-  "daysToGo": "{n} days to the eight-week mark",
+  "daysToGo": "{n} days left in the eight weeks",
   "@daysToGo": {
     "placeholders": {
       "n": {

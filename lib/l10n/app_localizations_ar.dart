@@ -71,7 +71,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String daysLogged(int done, int total) {
-    return '$done من $total يوماً';
+    return 'سجّلت $done من $total يوماً';
   }
 
   @override
@@ -83,7 +83,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String daysToGo(int n) {
-    return 'بقي $n يوماً على علامة الثمانية أسابيع';
+    return 'بقي $n يوماً على نهاية الأسابيع الثمانية';
   }
 
   @override

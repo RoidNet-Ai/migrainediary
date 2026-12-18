@@ -139,12 +139,8 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                           Expanded(
                             child: StatTile(
                               compact: true,
-                              value: durationLabel(
-                                stats.averageDuration,
-                                minutes: l10n.durationMinutes,
-                                hours: l10n.durationHours,
-                                hoursMinutes: l10n.durationHoursMinutes,
-                              ),
+                              value:
+                                  durationText(l10n, stats.averageDuration),
                               label: l10n.averageDuration,
                             ),
                           ),
