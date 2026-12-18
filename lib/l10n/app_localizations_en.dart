@@ -433,7 +433,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarLegend =>
-      'Dot: an entry. The shaded band is the current eight-week window.';
+      'Colour: how severe that day\'s attack was. The shaded band is the current eight-week window.';
 
   @override
   String get weekdaysShort => 'Mon Tue Wed Thu Fri Sat Sun';
@@ -482,4 +482,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklyCaption => 'One column per week, oldest first';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
 }

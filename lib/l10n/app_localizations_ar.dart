@@ -426,7 +426,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarLegend =>
-      'النقطة: إدخال. النطاق المظلل هو نافذة الثمانية أسابيع الحالية.';
+      'اللون: شدة نوبة ذلك اليوم. النطاق المظلل هو نافذة الثمانية أسابيع الحالية.';
 
   @override
   String get weekdaysShort => 'إثنين ثلاثاء أربعاء خميس جمعة سبت أحد';
@@ -475,4 +475,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weeklyCaption => 'كل عمود أسبوع، الأقدم أولاً';
+
+  @override
+  String get previousMonth => 'الشهر السابق';
+
+  @override
+  String get nextMonth => 'الشهر التالي';
 }

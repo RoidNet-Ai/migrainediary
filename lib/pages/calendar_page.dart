@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,7 +9,13 @@ import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/clock.dart';
 import '../ui/fmt.dart';
+import '../ui/theme.dart';
 import '../ui/widgets.dart';
+
+String _monthLabel(BuildContext context, DateTime month) {
+  final locale = Localizations.localeOf(context).languageCode;
+  return latinDigits(DateFormat('MMMM y', locale).format(month));
+}
 
 class CalendarPage extends ConsumerStatefulWidget {
   const CalendarPage({super.key});
@@ -60,6 +67,11 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
             cells.add(_DayCell(
               day: day,
               count: entries.length,
+              severity: entries.isEmpty
+                  ? 0
+                  : entries
+                      .map((a) => a.severity)
+                      .reduce((a, b) => a > b ? a : b),
               inWindow: inWindow,
               onTap: () => _openDay(context, day, entries),
             ));
@@ -71,6 +83,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                 child: Row(
                   children: [
                     IconButton(
+                      tooltip: l10n.previousMonth,
                       onPressed: () => setState(() => _month =
                           DateTime(_month.year, _month.month - 1)),
                       icon: const Icon(Icons.chevron_left),
@@ -78,17 +91,13 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                     Expanded(
                       child: Center(
                         child: Text(
-                          latinDigits(
-                            '${_month.year} / ${_month.month.toString().padLeft(2, '0')}',
-                          ),
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700),
+                          _monthLabel(context, _month),
+                          style: Theme.of(context).textTheme.titleLarge,
                         ),
                       ),
                     ),
                     IconButton(
+                      tooltip: l10n.nextMonth,
                       onPressed: () => setState(() => _month =
                           DateTime(_month.year, _month.month + 1)),
                       icon: const Icon(Icons.chevron_right),
@@ -225,12 +234,14 @@ class _DayCell extends StatelessWidget {
   const _DayCell({
     required this.day,
     required this.count,
+    required this.severity,
     required this.inWindow,
     required this.onTap,
   });
 
   final DateTime day;
   final int count;
+  final int severity;
   final bool inWindow;
   final VoidCallback onTap;
 
@@ -244,24 +255,25 @@ class _DayCell extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: inWindow ? scheme.primaryContainer.withValues(alpha: 0.45) : null,
-          borderRadius: BorderRadius.circular(10),
+          // An entry tints its day by severity, so the month reads as a heat
+          // map before any number is read.
+          color: count > 0
+              ? accentCoral.withValues(alpha: 0.18 + 0.07 * severity)
+              : inWindow
+                  ? scheme.primaryContainer.withValues(alpha: 0.35)
+                  : null,
+          borderRadius: BorderRadius.circular(12),
           border: isToday ? Border.all(color: scheme.primary, width: 2) : null,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(num_(day.day)),
-            if (count > 0)
-              Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: scheme.error,
-                  shape: BoxShape.circle,
-                ),
-              ),
-          ],
+        child: Center(
+          child: Text(
+            num_(day.day),
+            style: TextStyle(
+              fontWeight:
+                  count > 0 ? FontWeight.w700 : FontWeight.w400,
+              color: count > 0 ? scheme.onSurface : scheme.onSurfaceVariant,
+            ),
+          ),
         ),
       ),
     );

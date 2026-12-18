@@ -872,7 +872,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarLegend.
   ///
   /// In en, this message translates to:
-  /// **'Dot: an entry. The shaded band is the current eight-week window.'**
+  /// **'Colour: how severe that day\'s attack was. The shaded band is the current eight-week window.'**
   String get calendarLegend;
 
   /// No description provided for @weekdaysShort.
@@ -946,6 +946,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One column per week, oldest first'**
   String get weeklyCaption;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
 }
 
 class _AppLocalizationsDelegate
