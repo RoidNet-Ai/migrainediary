@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/clock.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
+import '../ui/motion.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -32,6 +33,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   late TextEditingController _notes;
   bool _ongoing = true;
   bool _saving = false;
+  bool _saved = false;
 
   bool get _isNew => widget.attack == null;
 
@@ -75,7 +77,9 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             ),
         ],
       ),
-      body: ListView(
+      body: Stack(
+        children: [
+          ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           SectionCard(
@@ -252,6 +256,22 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             child: Text(l10n.save),
           ),
         ],
+          ),
+          if (_saved)
+            Positioned.fill(
+              child: ColoredBox(
+                color: Colors.black.withValues(alpha: 0.06),
+                child: Center(
+                  child: SaveFlash(
+                    message: l10n.saved,
+                    onDone: () {
+                      if (mounted) context.go('/');
+                    },
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -272,9 +292,13 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     );
     await ref.read(diaryProvider.notifier).saveAttack(attack);
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(l10n.saved)));
-    context.go('/');
+    // The earned moment: a check that draws itself, then the diary. Nothing
+    // moves at all when the system asks for reduced motion.
+    if (Motion.reduced(context)) {
+      context.go('/');
+    } else {
+      setState(() => _saved = true);
+    }
   }
 
   Future<void> _confirmDelete(

@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/clock.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
+import '../ui/motion.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -162,14 +163,16 @@ class _Hero extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: CustomPaint(
-              painter: AuraPainter(
+            child: BreathingRings(
+              child: CustomPaint(
+                painter: AuraPainter(
                 progress: progress.percent,
                 accent: accentCoral,
                 onSurface: ink,
-                intensity: 1.15,
-                showPoint: false,
-                center: const Offset(0.18, 0.12),
+                  intensity: 1.15,
+                  showPoint: false,
+                  center: const Offset(0.18, 0.12),
+                ),
               ),
             ),
           ),
@@ -187,9 +190,14 @@ class _Hero extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
-                      num_(progress.percent * 100),
-                      style: theme.textTheme.displayLarge?.copyWith(color: ink),
+                    // Counts up to the new value instead of jumping.
+                    AnimatedCount(
+                      value: progress.percent * 100,
+                      builder: (context, v) => Text(
+                        num_(v.round()),
+                        style:
+                            theme.textTheme.displayLarge?.copyWith(color: ink),
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(bottom: 6, left: 2, right: 2),
@@ -210,11 +218,16 @@ class _Hero extends StatelessWidget {
                 const SizedBox(height: Gap.m),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: progress.percent,
-                    minHeight: 10,
-                    backgroundColor: ink.withValues(alpha: 0.18),
-                    valueColor: const AlwaysStoppedAnimation(accentCoral),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: progress.percent),
+                    duration: Motion.of(context, Motion.slow),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, v, _) => LinearProgressIndicator(
+                      value: v,
+                      minHeight: 10,
+                      backgroundColor: ink.withValues(alpha: 0.18),
+                      valueColor: const AlwaysStoppedAnimation(accentCoral),
+                    ),
                   ),
                 ),
                 const SizedBox(height: Gap.l),

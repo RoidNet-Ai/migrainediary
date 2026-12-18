@@ -59,7 +59,14 @@ void main() {
       });
 
   Future<void> boot(WidgetTester tester, bool arabic,
-      {Size physical = const Size(1080, 2160), bool empty = false}) async {
+      {Size physical = const Size(1080, 2160),
+      bool empty = false,
+      bool motion = false}) async {
+    // Frames are captured with motion off unless the frame is about motion:
+    // a looping animation never settles, and a still cannot show it anyway.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        FakeAccessibilityFeatures(disableAnimations: !motion);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     // Frozen per test, and reset after it, so no test inherits another's clock.
     AppClock.freeze(now);
     addTearDown(AppClock.reset);
@@ -122,6 +129,40 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  /// Boots with motion on, so a frame can be taken mid-animation. Nothing here
+  /// may call pumpAndSettle: the breath never settles.
+  Future<void> bootMoving(WidgetTester tester, bool arabic) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: false);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    AppClock.freeze(now);
+    addTearDown(AppClock.reset);
+    final almarai = FontLoader('Almarai')
+      ..addFont(rootBundle.load('assets/fonts/Almarai-Regular.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Almarai-Bold.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Almarai-ExtraBold.ttf'));
+    await almarai.load();
+    final icons = FontLoader('MaterialIcons')
+      ..addFont(Future.value(ByteData.sublistView(
+          File('/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf')
+              .readAsBytesSync())));
+    await icons.load();
+    tester.view.physicalSize = const Size(1080, 2160);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          diaryStoreProvider.overrideWithValue(MemoryDiaryStore(seed(arabic)))
+        ],
+        child: const MigraineApp(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
   }
 
   /// Writes the frame at exact phone pixels rather than the golden harness's
@@ -300,4 +341,29 @@ void main() {
           await t.tap(find.text(l['sources']!).first);
         }));
   }
+
+  // Two frames of motion, taken mid-way, because a still of a finished state
+  // says nothing about how it moves.
+  testWidgets('ar motion: the ring mid-breath', (tester) async {
+    await bootMoving(tester, true);
+    // 2.5 s into a 5 s breath: the widest point of the inhale.
+    await tester.pump(const Duration(milliseconds: 1250));
+    await expectLater(find.byType(MigraineApp),
+        matchesGoldenFile('goldens/motion_breath_ar.png'));
+  });
+
+  testWidgets('ar motion: the check on save, 260 ms in', (tester) async {
+    await bootMoving(tester, true);
+    await tester.tap(find.text('بدء نوبة'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.drag(find.byType(ListView).first, const Offset(0, -4000));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.text('حفظ').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
+    await expectLater(find.byType(MigraineApp),
+        matchesGoldenFile('goldens/motion_saved_ar.png'));
+  });
 }

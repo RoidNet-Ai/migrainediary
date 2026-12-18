@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart' show FakeAccessibilityFeatures;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:migraine_diary/app.dart';
@@ -6,6 +7,17 @@ import 'package:migraine_diary/data/repository.dart';
 import 'package:migraine_diary/data/store.dart';
 
 void main() {
+  // Reduced motion, so a breathing animation cannot keep pumpAndSettle waiting.
+  setUp(() {
+    TestWidgetsFlutterBinding.instance.platformDispatcher
+        .accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+  });
+  tearDown(() {
+    TestWidgetsFlutterBinding.instance.platformDispatcher
+        .clearAccessibilityFeaturesTestValue();
+  });
+
   testWidgets('home screen renders in Arabic and starts an attack', (tester) async {
     final store = MemoryDiaryStore();
     await tester.pumpWidget(

@@ -13,21 +13,51 @@ import 'pages/red_flags_page.dart';
 import 'pages/report_page.dart';
 import 'pages/settings_page.dart';
 import 'pages/sources_page.dart';
+import 'ui/motion.dart';
 import 'ui/theme.dart';
+
+/// Screens arrive rather than cut, and the transition is a fade with a short
+/// rise, which reads as calm and costs one composited layer.
+CustomTransitionPage<void> _page(Widget child, GoRouterState state) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    transitionDuration: Motion.medium,
+    reverseTransitionDuration: Motion.fast,
+    child: child,
+    transitionsBuilder: (context, animation, secondary, child) {
+      if (Motion.reduced(context)) return child;
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.03),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
 
 GoRouter _buildRouter() => GoRouter(
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const HomePage()),
+    GoRoute(path: '/', pageBuilder: (context, state) => _page(const HomePage(), state)),
     GoRoute(
       path: '/entry',
       builder: (context, state) =>
           EntryPage(attack: state.extra is Attack ? state.extra as Attack : null),
     ),
-    GoRoute(path: '/calendar', builder: (context, state) => const CalendarPage()),
-    GoRoute(path: '/report', builder: (context, state) => const ReportPage()),
-    GoRoute(path: '/redflags', builder: (context, state) => const RedFlagsPage()),
-    GoRoute(path: '/sources', builder: (context, state) => const SourcesPage()),
-    GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
+    GoRoute(path: '/calendar', pageBuilder: (context, state) => _page(const CalendarPage(), state)),
+    GoRoute(path: '/report', pageBuilder: (context, state) => _page(const ReportPage(), state)),
+    GoRoute(path: '/redflags', pageBuilder: (context, state) => _page(const RedFlagsPage(), state)),
+    GoRoute(path: '/sources', pageBuilder: (context, state) => _page(const SourcesPage(), state)),
+    GoRoute(path: '/settings', pageBuilder: (context, state) => _page(const SettingsPage(), state)),
   ],
 );
 
