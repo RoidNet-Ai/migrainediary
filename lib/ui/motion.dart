@@ -256,3 +256,47 @@ class _CheckPainter extends CustomPainter {
   @override
   bool shouldRepaint(_CheckPainter old) => old.progress != progress;
 }
+
+/// A control that answers the finger before anything else happens.
+///
+/// The press shrinks it by four percent, which is enough to feel like the app
+/// heard the tap and small enough to read as weight rather than bounce. It is a
+/// transform on the compositor, so it costs nothing to scroll past, and under
+/// reduce-motion it does not move at all.
+class PressableScale extends StatefulWidget {
+  const PressableScale({
+    super.key,
+    required this.child,
+    this.pressedScale = 0.96,
+  });
+
+  final Widget child;
+  final double pressedScale;
+
+  @override
+  State<PressableScale> createState() => _PressableScaleState();
+}
+
+class _PressableScaleState extends State<PressableScale> {
+  bool _down = false;
+
+  void _set(bool value) {
+    if (_down == value) return;
+    setState(() => _down = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Listener(
+      onPointerDown: (_) => _set(true),
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: AnimatedScale(
+        scale: _down ? widget.pressedScale : 1,
+        duration: Motion.of(context, const Duration(milliseconds: 90)),
+        curve: Curves.easeOut,
+        child: widget.child,
+      ),
+    );
+  }
+}

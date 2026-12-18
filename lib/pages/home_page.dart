@@ -252,14 +252,16 @@ class _Hero extends StatelessWidget {
                   style: theme.textTheme.titleMedium?.copyWith(color: ink),
                 ),
                 const SizedBox(height: Gap.l),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: ink,
-                    foregroundColor: scheme.primary,
+                PressableScale(
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: ink,
+                      foregroundColor: scheme.primary,
+                    ),
+                    onPressed: onStart,
+                    icon: const Icon(Icons.add_alert_outlined),
+                    label: Text(label),
                   ),
-                  onPressed: onStart,
-                  icon: const Icon(Icons.add_alert_outlined),
-                  label: Text(label),
                 ),
                 const SizedBox(height: Gap.s),
                 Text(

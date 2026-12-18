@@ -253,9 +253,11 @@ class _EntryPageState extends ConsumerState<EntryPage> {
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
-            child: FilledButton(
-              onPressed: _saving ? null : () => _save(context, l10n),
-              child: Text(l10n.save),
+            child: PressableScale(
+              child: FilledButton(
+                onPressed: _saving ? null : () => _save(context, l10n),
+                child: Text(l10n.save),
+              ),
             ),
           ),
         ],
