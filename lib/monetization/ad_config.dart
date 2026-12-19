@@ -22,7 +22,8 @@ class AdConfig {
 
   /// Test unit ids, used only when [proofMode] is on.
   static const String _testBanner = 'ca-app-pub-3940256099942544/6300978111';
-  static const String _testInterstitial = 'ca-app-pub-3940256099942544/1033173712';
+  static const String _testInterstitial =
+      'ca-app-pub-3940256099942544/1033173712';
   static const String _testNative = 'ca-app-pub-3940256099942544/2247696110';
   static const String _testRewarded = 'ca-app-pub-3940256099942544/5224354917';
   static const String _testAppOpen = 'ca-app-pub-3940256099942544/9257395921';
@@ -31,39 +32,52 @@ class AdConfig {
       bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
 
   /// Capture builds run with ads off: a store screenshot may not carry an ad.
-  static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
+  static const bool captureMode =
+      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
 
-  static const String _androidAppId =
-      String.fromEnvironment('ADMOB_APP_ID_ANDROID');
+  static const String _androidAppId = String.fromEnvironment(
+    'ADMOB_APP_ID_ANDROID',
+  );
   static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
 
-  static const String _androidBanner =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
+  static const String _androidBanner = String.fromEnvironment(
+    'ADMOB_BANNER_ANDROID',
+  );
   static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
 
-  static const String _androidInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
-  static const String _iosInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
+  static const String _androidInterstitial = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_ANDROID',
+  );
+  static const String _iosInterstitial = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_IOS',
+  );
 
-  static const String _androidNative =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
+  static const String _androidNative = String.fromEnvironment(
+    'ADMOB_NATIVE_ANDROID',
+  );
   static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
 
-  static const String _androidRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
-  static const String _iosRewarded = String.fromEnvironment('ADMOB_REWARDED_IOS');
+  static const String _androidRewarded = String.fromEnvironment(
+    'ADMOB_REWARDED_ANDROID',
+  );
+  static const String _iosRewarded = String.fromEnvironment(
+    'ADMOB_REWARDED_IOS',
+  );
 
   // App-open is spelled two ways across the fleet. Both are read, canonical
   // first, so a value set under either name is never silently ignored.
-  static const String _androidAppOpenCanonical =
-      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID');
-  static const String _androidAppOpenLegacy =
-      String.fromEnvironment('ADMOB_APPOPEN_ANDROID');
-  static const String _iosAppOpenCanonical =
-      String.fromEnvironment('ADMOB_APP_OPEN_IOS');
-  static const String _iosAppOpenLegacy =
-      String.fromEnvironment('ADMOB_APPOPEN_IOS');
+  static const String _androidAppOpenCanonical = String.fromEnvironment(
+    'ADMOB_APP_OPEN_ANDROID',
+  );
+  static const String _androidAppOpenLegacy = String.fromEnvironment(
+    'ADMOB_APPOPEN_ANDROID',
+  );
+  static const String _iosAppOpenCanonical = String.fromEnvironment(
+    'ADMOB_APP_OPEN_IOS',
+  );
+  static const String _iosAppOpenLegacy = String.fromEnvironment(
+    'ADMOB_APPOPEN_IOS',
+  );
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
@@ -82,15 +96,15 @@ class AdConfig {
       _unit(isIos ? _iosRewarded : _androidRewarded, _testRewarded);
 
   static String get appOpenUnitId => _unit(
-        isIos
-            ? (_iosAppOpenCanonical.isNotEmpty
-                ? _iosAppOpenCanonical
-                : _iosAppOpenLegacy)
-            : (_androidAppOpenCanonical.isNotEmpty
-                ? _androidAppOpenCanonical
-                : _androidAppOpenLegacy),
-        _testAppOpen,
-      );
+    isIos
+        ? (_iosAppOpenCanonical.isNotEmpty
+              ? _iosAppOpenCanonical
+              : _iosAppOpenLegacy)
+        : (_androidAppOpenCanonical.isNotEmpty
+              ? _androidAppOpenCanonical
+              : _androidAppOpenLegacy),
+    _testAppOpen,
+  );
 
   /// True when the app id and at least one unit id are usable.
   static bool get isConfigured =>
