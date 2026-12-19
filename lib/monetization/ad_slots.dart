@@ -67,7 +67,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
     final ad = BannerAd(
       adUnitId: unitId,
       size: AdSize.banner,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
           if (!mounted) {
@@ -137,7 +137,7 @@ class FullscreenAds {
     if (unitId.isEmpty) return;
     InterstitialAd.load(
       adUnitId: unitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) => _interstitial = ad,
         onAdFailedToLoad: (error) =>
