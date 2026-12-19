@@ -2,6 +2,11 @@
     <!-- One-time purchase. No subscription is sold, so nothing recurring is
          charged and nothing is billed in the background. -->
     <uses-permission android:name="com.android.vending.BILLING" />
+    <!-- The daily reminder: a notification the person turns on themselves,
+         asked for at the moment they turn it on and never at launch. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The reminder survives a restart; the plugin re-registers it at boot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Advertising ID, used by AdMob for ad measurement. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <application

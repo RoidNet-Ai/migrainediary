@@ -1450,6 +1450,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of use'**
   String get termsOfUse;
+
+  /// No description provided for @reminderSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderSection;
+
+  /// No description provided for @reminderSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me once a day'**
+  String get reminderSwitch;
+
+  /// No description provided for @reminderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One notification at a time you choose. Off until you turn it on, and the notification permission is asked at that moment.'**
+  String get reminderNote;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get reminderTime;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Migraine diary'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your day: an attack or not, and any medicine you took.'**
+  String get reminderBody;
+
+  /// No description provided for @reminderPermissionOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are not allowed, so the reminder will not appear. You can allow them in the phone\'s settings and turn it on here.'**
+  String get reminderPermissionOff;
 }
 
 class _AppLocalizationsDelegate

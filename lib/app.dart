@@ -17,6 +17,7 @@ import 'pages/red_flags_page.dart';
 import 'pages/report_page.dart';
 import 'pages/settings_page.dart';
 import 'pages/sources_page.dart';
+import 'reminders/reminders.dart';
 import 'ui/motion.dart';
 import 'ui/theme.dart';
 
@@ -79,6 +80,31 @@ class _MigraineAppState extends ConsumerState<MigraineApp> {
   // One router per app instance: a shared one would carry the last screen from
   // one run into the next, which is wrong in a test and wrong after a restart.
   late final GoRouter _router = _buildRouter();
+
+  @override
+  void initState() {
+    super.initState();
+    // A reminder that was on stays on across a restart or an app update: the
+    // schedule lives in the phone, and a reinstall clears it while the setting
+    // in the diary survives a restore.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _resyncReminder());
+  }
+
+  Future<void> _resyncReminder() async {
+    try {
+      final data = await ref.read(diaryProvider.future);
+      if (!data.settings.reminderEnabled) return;
+      final l10n =
+          lookupAppLocalizations(Locale(data.settings.arabic ? 'ar' : 'en'));
+      await ref.read(remindersProvider).scheduleDaily(
+            minutes: data.settings.reminderMinutes,
+            title: l10n.reminderTitle,
+            body: l10n.reminderBody,
+          );
+    } catch (_) {
+      // No reminder surface, or no permission: the diary still works.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -795,4 +795,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Terms of use';
+
+  @override
+  String get reminderSection => 'Daily reminder';
+
+  @override
+  String get reminderSwitch => 'Remind me once a day';
+
+  @override
+  String get reminderNote =>
+      'One notification at a time you choose. Off until you turn it on, and the notification permission is asked at that moment.';
+
+  @override
+  String get reminderTime => 'Reminder time';
+
+  @override
+  String get reminderTitle => 'Migraine diary';
+
+  @override
+  String get reminderBody =>
+      'Log your day: an attack or not, and any medicine you took.';
+
+  @override
+  String get reminderPermissionOff =>
+      'Notifications are not allowed, so the reminder will not appear. You can allow them in the phone\'s settings and turn it on here.';
 }

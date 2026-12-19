@@ -43,7 +43,8 @@ void main() {
   });
 
   test('a document from a newer version is refused whole', () {
-    final newer = fixture.replaceFirst('"version": 1', '"version": 2');
+    final newer =
+        fixture.replaceFirst('"version": 1', '"version": ${kSchemaVersion + 1}');
     expect(() => DiaryData.decode(newer), throwsA(isA<DiaryVersionException>()));
   });
 
@@ -113,7 +114,8 @@ void main() {
   testWidgets('a newer document opens a refusal, not a diary', (tester) async {
     AppClock.freeze(DateTime(2026, 12, 19, 10));
     addTearDown(AppClock.reset);
-    final newer = fixture.replaceFirst('"version": 1', '"version": 2');
+    final newer =
+        fixture.replaceFirst('"version": 1', '"version": ${kSchemaVersion + 1}');
     await tester.pumpWidget(ProviderScope(
       overrides: [
         diaryStoreProvider.overrideWithValue(MemoryDiaryStore(newer)),

@@ -801,4 +801,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsOfUse => 'شروط الاستخدام';
+
+  @override
+  String get reminderSection => 'التذكير اليومي';
+
+  @override
+  String get reminderSwitch => 'ذكّرني مرة في اليوم';
+
+  @override
+  String get reminderNote =>
+      'إشعار واحد في الوقت الذي تختاره. مطفأ حتى تشغّله، ويُطلب إذن الإشعارات في اللحظة التي تشغّله فيها.';
+
+  @override
+  String get reminderTime => 'وقت التذكير';
+
+  @override
+  String get reminderTitle => 'مذكرة الصداع النصفي';
+
+  @override
+  String get reminderBody => 'سجّل يومك: نوبة أو لا، والدواء إن تناولته.';
+
+  @override
+  String get reminderPermissionOff =>
+      'لم يُسمح بالإشعارات، فالتذكير لن يظهر. يمكنك السماح بها من إعدادات الهاتف ثم تشغيله هنا.';
 }

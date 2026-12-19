@@ -125,7 +125,13 @@ class DiarySettings {
     this.trackMenstrual = true,
     this.localeChosen = false,
     this.onboarded = false,
+    this.reminderEnabled = false,
+    this.reminderMinutes = defaultReminderMinutes,
   });
+
+  /// Eight in the evening: late enough that the day is over, early enough that
+  /// it is not the last thing before sleep.
+  static const int defaultReminderMinutes = 20 * 60;
 
   final bool arabic;
   final bool trackMenstrual;
@@ -138,17 +144,29 @@ class DiarySettings {
   /// Whether the three intro pages have been seen.
   final bool onboarded;
 
+  /// The daily reminder. Off until the person turns it on, and off by default
+  /// even for someone who has used the app for weeks.
+  final bool reminderEnabled;
+
+  /// Minutes after midnight for the reminder, so the time survives a restart
+  /// and does not depend on the phone's time zone being re-read.
+  final int reminderMinutes;
+
   DiarySettings copyWith({
     bool? arabic,
     bool? trackMenstrual,
     bool? localeChosen,
     bool? onboarded,
+    bool? reminderEnabled,
+    int? reminderMinutes,
   }) =>
       DiarySettings(
         arabic: arabic ?? this.arabic,
         trackMenstrual: trackMenstrual ?? this.trackMenstrual,
         localeChosen: localeChosen ?? this.localeChosen,
         onboarded: onboarded ?? this.onboarded,
+        reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+        reminderMinutes: reminderMinutes ?? this.reminderMinutes,
       );
 
   Map<String, dynamic> toJson() => {
@@ -156,6 +174,8 @@ class DiarySettings {
         'trackMenstrual': trackMenstrual,
         'localeChosen': localeChosen,
         'onboarded': onboarded,
+        'reminderEnabled': reminderEnabled,
+        'reminderMinutes': reminderMinutes,
       };
 
   /// A stored file with no flags belongs to someone who has already used the
@@ -165,6 +185,9 @@ class DiarySettings {
         trackMenstrual: j['trackMenstrual'] as bool? ?? true,
         localeChosen: j['localeChosen'] as bool? ?? true,
         onboarded: j['onboarded'] as bool? ?? true,
+        reminderEnabled: j['reminderEnabled'] as bool? ?? false,
+        reminderMinutes: (j['reminderMinutes'] as num?)?.toInt() ??
+            DiarySettings.defaultReminderMinutes,
       );
 }
 
@@ -231,7 +254,7 @@ class MidasEntry {
 }
 
 /// The version of the document this build writes and can read.
-const int kSchemaVersion = 1;
+const int kSchemaVersion = 2;
 
 /// The file on the phone was written by a newer version of the app.
 ///

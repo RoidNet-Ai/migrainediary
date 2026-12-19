@@ -303,6 +303,10 @@ void main() {
         go: (t, l) async {
           await t.tap(find.byIcon(Icons.settings_outlined));
           await t.pumpAndSettle();
+          // The Data card sits below the reminder card now, so the list has to
+          // be scrolled before the row is on screen to tap.
+          await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
+          await t.pumpAndSettle();
           await t.tap(find.text(l['sources']!).first);
         }));
   }

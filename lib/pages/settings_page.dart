@@ -14,6 +14,7 @@ import '../data/models.dart';
 import '../report/export.dart';
 import '../ui/clock.dart';
 import '../ui/fmt.dart';
+import '../reminders/reminders.dart';
 import '../monetization/ads_init.dart';
 import '../monetization/purchases.dart';
 import '../data/repository.dart';
@@ -90,6 +91,8 @@ class SettingsPage extends ConsumerWidget {
                   .updateSettings(settings.copyWith(trackMenstrual: v)),
             ),
           ),
+          const SizedBox(height: 12),
+          const _ReminderCard(),
           const SizedBox(height: 12),
           const _SupportSection(),
           const SizedBox(height: 12),
@@ -373,6 +376,112 @@ class _BackupTilesState extends ConsumerState<_BackupTiles> {
         ),
         const Divider(height: 1),
       ],
+    );
+  }
+}
+
+/// The daily reminder.
+///
+/// Off by default and off until the person turns it on. The permission is asked
+/// at that moment, not at launch: an app that asks before it has shown what it
+/// is for is asking a stranger for something.
+class _ReminderCard extends ConsumerStatefulWidget {
+  const _ReminderCard();
+
+  @override
+  ConsumerState<_ReminderCard> createState() => _ReminderCardState();
+}
+
+class _ReminderCardState extends ConsumerState<_ReminderCard> {
+  bool _busy = false;
+
+  String _clock(int minutes) {
+    final h = (minutes ~/ 60).toString().padLeft(2, '0');
+    final m = (minutes % 60).toString().padLeft(2, '0');
+    return '$h:$m';
+  }
+
+  Future<void> _toggle(bool on) async {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = ref.read(settingsProvider);
+    final reminders = ref.read(remindersProvider);
+    final notifier = ref.read(diaryProvider.notifier);
+    setState(() => _busy = true);
+    try {
+      if (!on) {
+        await reminders.cancel();
+        await notifier.updateSettings(settings.copyWith(reminderEnabled: false));
+        return;
+      }
+      final granted = await reminders.askPermission();
+      if (!granted) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.reminderPermissionOff)));
+        }
+        return;
+      }
+      await notifier.updateSettings(settings.copyWith(reminderEnabled: true));
+      await reminders.scheduleDaily(
+        minutes: settings.reminderMinutes,
+        title: l10n.reminderTitle,
+        body: l10n.reminderBody,
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _pickTime() async {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = ref.read(settingsProvider);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(
+          hour: settings.reminderMinutes ~/ 60,
+          minute: settings.reminderMinutes % 60),
+    );
+    if (picked == null) return;
+    final minutes = picked.hour * 60 + picked.minute;
+    await ref
+        .read(diaryProvider.notifier)
+        .updateSettings(settings.copyWith(reminderMinutes: minutes));
+    if (settings.reminderEnabled) {
+      await ref.read(remindersProvider).scheduleDaily(
+            minutes: minutes,
+            title: l10n.reminderTitle,
+            body: l10n.reminderBody,
+          );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = ref.watch(settingsProvider);
+    return SectionCard(
+      title: l10n.reminderSection,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.reminderNote,
+              style: Theme.of(context).textTheme.bodySmall),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.reminderSwitch),
+            value: settings.reminderEnabled,
+            onChanged: _busy ? null : _toggle,
+          ),
+          if (settings.reminderEnabled)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.schedule_outlined),
+              title: Text(l10n.reminderTime),
+              trailing: Text(_clock(settings.reminderMinutes)),
+              onTap: _busy ? null : _pickTime,
+            ),
+        ],
+      ),
     );
   }
 }
