@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "settings": {
+    "arabic": true,
+    "trackMenstrual": true,
+    "localeChosen": true,
+    "onboarded": true
+  },
+  "attacks": [
+    {
+      "id": "a1700000000000000",
+      "start": "2026-12-14T09:00:00.000",
+      "end": "2026-12-14T14:00:00.000",
+      "severity": 8,
+      "symptoms": ["nausea", "photophobia"],
+      "medicines": [
+        {"termId": "sumatriptan", "customName": "", "dose": "50 mg", "prescribed": true}
+      ],
+      "triggers": ["poor_sleep"],
+      "menstrual": "none",
+      "notes": "started at work"
+    },
+    {
+      "id": "a1700000000000001",
+      "start": "2026-12-11T18:00:00.000",
+      "end": "2026-12-11T22:00:00.000",
+      "severity": 5,
+      "symptoms": ["fatigue"],
+      "medicines": [
+        {"termId": "ibuprofen", "customName": "", "dose": "400 mg", "prescribed": false}
+      ],
+      "triggers": ["weather"],
+      "menstrual": "none",
+      "notes": ""
+    }
+  ],
+  "midas": [
+    {
+      "id": "m1700000000000000",
+      "date": "2026-12-10T09:00:00.000",
+      "days": [3, 4, 5, 4, 2],
+      "headacheDays": 14,
+      "intensity": 7
+    }
+  ]
+}

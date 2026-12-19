@@ -117,11 +117,52 @@ class RootGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(diaryProvider);
+    // Checked before the loading branch: a provider that carries an error while
+    // still reporting loading would otherwise show a blank screen and no reason.
+    if (async.hasError && async.error is DiaryVersionException) {
+      return const _RefusedDocument();
+    }
     return async.when(
       loading: () => const Scaffold(body: SizedBox.shrink()),
-      error: (e, _) => const HomePage(),
+      // A document from a newer build is refused whole: the app says so and
+      // opens nothing, because reading part of it and then saving would write
+      // the missing part away.
+      error: (e, _) =>
+          e is DiaryVersionException ? const _RefusedDocument() : const HomePage(),
       data: (data) =>
           data.settings.onboarded ? const HomePage() : const OnboardingPage(),
+    );
+  }
+}
+
+/// Shown instead of the diary when the file on the phone was written by a newer
+/// version of the app. Nothing is read, nothing is written, and the way out is
+/// an update.
+class _RefusedDocument extends StatelessWidget {
+  const _RefusedDocument();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.system_update_alt,
+                  size: 40, color: theme.colorScheme.primary),
+              const SizedBox(height: 16),
+              Text(l10n.backupNewerTitle, style: theme.textTheme.titleLarge),
+              const SizedBox(height: 12),
+              Text(l10n.backupNewerBody, style: theme.textTheme.bodyMedium),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

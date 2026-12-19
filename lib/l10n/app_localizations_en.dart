@@ -708,4 +708,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get overuseSourceNote =>
       'Thresholds from the International Classification of Headache Disorders, 3rd edition, section 8.2.';
+
+  @override
+  String get backupExport => 'Save a copy of the diary';
+
+  @override
+  String get backupExportNote =>
+      'One file with everything you have logged. It leaves the app for wherever you send it, and keeping it safe after that is yours.';
+
+  @override
+  String get backupImport => 'Restore from a copy';
+
+  @override
+  String get backupImportNote =>
+      'The file is read first and you see what is in it before anything changes. Nothing in your diary is deleted.';
+
+  @override
+  String get backupFoundTitle => 'What this file holds';
+
+  @override
+  String backupFoundAttacks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n attacks',
+      one: '1 attack',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupFoundMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n medicine entries',
+      one: '1 medicine entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupFoundMidas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n MIDAS questionnaires',
+      one: '1 MIDAS questionnaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupFoundRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String backupAdds(String attacks, String midas) {
+    return '$attacks and $midas will be added. What you already have stays as it is; nothing is overwritten.';
+  }
+
+  @override
+  String get backupNothingNew =>
+      'Everything in the file is already in your diary, so nothing will change.';
+
+  @override
+  String get backupRestore => 'Add to the diary';
+
+  @override
+  String get backupDone => 'Added to the diary';
+
+  @override
+  String get backupBadFile => 'That is not a backup file from this app';
+
+  @override
+  String get backupNewerTitle =>
+      'The diary on this phone is newer than this app';
+
+  @override
+  String get backupNewerBody =>
+      'A newer version of the app wrote it. Nothing was read and nothing was changed. Update the app to open it. Do not log an attack now: saving would write over it.';
 }

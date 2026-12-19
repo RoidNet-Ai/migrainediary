@@ -706,4 +706,93 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get overuseSourceNote =>
       'الحدود من التصنيف الدولي لاضطرابات الصداع، الإصدار الثالث، البند 8.2.';
+
+  @override
+  String get backupExport => 'احفظ نسخة من المذكرة';
+
+  @override
+  String get backupExportNote =>
+      'ملف واحد يحمل كل ما سجّلته. يخرج من التطبيق إلى المكان الذي تختاره أنت، وحفظه بعد ذلك مسؤوليتك.';
+
+  @override
+  String get backupImport => 'استعد من نسخة';
+
+  @override
+  String get backupImportNote =>
+      'يُقرأ الملف أولاً ويُعرض ما فيه قبل أي تغيير. لا يُحذف شيء من مذكرتك.';
+
+  @override
+  String get backupFoundTitle => 'ما وجدته في هذا الملف';
+
+  @override
+  String backupFoundAttacks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n نوبة',
+      many: '$n نوبة',
+      few: '$n نوبات',
+      two: 'نوبتان',
+      one: 'نوبة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupFoundMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n سجل دواء',
+      many: '$n سجل دواء',
+      few: '$n سجلات دواء',
+      two: 'سجلّا دواء',
+      one: 'سجل دواء واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupFoundMidas(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n استبيان MIDAS',
+      many: '$n استبيان MIDAS',
+      few: '$n استبيانات MIDAS',
+      two: 'استبيانا MIDAS',
+      one: 'استبيان MIDAS واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupFoundRange(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String backupAdds(String attacks, String midas) {
+    return 'سيُضاف $attacks و$midas. ما عندك يبقى كما هو، ولا يُستبدل شيء.';
+  }
+
+  @override
+  String get backupNothingNew =>
+      'كل ما في الملف موجود عندك بالفعل، ولن يتغيّر شيء.';
+
+  @override
+  String get backupRestore => 'أضف إلى المذكرة';
+
+  @override
+  String get backupDone => 'أُضيفت إلى المذكرة';
+
+  @override
+  String get backupBadFile => 'هذا ليس ملف نسخة من هذا التطبيق';
+
+  @override
+  String get backupNewerTitle => 'المذكرة على هذا الهاتف أحدث من التطبيق';
+
+  @override
+  String get backupNewerBody =>
+      'كتبها إصدار أحدث من التطبيق، ولم يُقرأ منها شيء ولم يُغيَّر فيها شيء. حدّث التطبيق ليفتحها. لا تسجّل نوبة الآن: الحفظ سيكتب فوقها.';
 }

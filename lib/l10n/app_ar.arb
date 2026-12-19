@@ -207,5 +207,21 @@
   "overuseClassLine": "{name}: {days, plural, one{يوم واحد} two{يومان} few{{days} أيام} many{{days} يوماً} other{{days} يوم}} من أصل {threshold}",
   "overuseReached": "بلغ الحد",
   "overuseNotDiagnosis": "هذا ليس تشخيصاً. صداع الاستخدام المتكرر يحتاج أيضاً إلى صداع في 15 يوماً أو أكثر شهرياً لأكثر من ثلاثة أشهر، والطبيب هو من يقرّره.",
-  "overuseSourceNote": "الحدود من التصنيف الدولي لاضطرابات الصداع، الإصدار الثالث، البند 8.2."
+  "overuseSourceNote": "الحدود من التصنيف الدولي لاضطرابات الصداع، الإصدار الثالث، البند 8.2.",
+  "backupExport": "احفظ نسخة من المذكرة",
+  "backupExportNote": "ملف واحد يحمل كل ما سجّلته. يخرج من التطبيق إلى المكان الذي تختاره أنت، وحفظه بعد ذلك مسؤوليتك.",
+  "backupImport": "استعد من نسخة",
+  "backupImportNote": "يُقرأ الملف أولاً ويُعرض ما فيه قبل أي تغيير. لا يُحذف شيء من مذكرتك.",
+  "backupFoundTitle": "ما وجدته في هذا الملف",
+  "backupFoundAttacks": "{n, plural, one{نوبة واحدة} two{نوبتان} few{{n} نوبات} many{{n} نوبة} other{{n} نوبة}}",
+  "backupFoundMedicines": "{n, plural, one{سجل دواء واحد} two{سجلّا دواء} few{{n} سجلات دواء} many{{n} سجل دواء} other{{n} سجل دواء}}",
+  "backupFoundMidas": "{n, plural, one{استبيان MIDAS واحد} two{استبيانا MIDAS} few{{n} استبيانات MIDAS} many{{n} استبيان MIDAS} other{{n} استبيان MIDAS}}",
+  "backupFoundRange": "من {from} إلى {to}",
+  "backupAdds": "سيُضاف {attacks} و{midas}. ما عندك يبقى كما هو، ولا يُستبدل شيء.",
+  "backupNothingNew": "كل ما في الملف موجود عندك بالفعل، ولن يتغيّر شيء.",
+  "backupRestore": "أضف إلى المذكرة",
+  "backupDone": "أُضيفت إلى المذكرة",
+  "backupBadFile": "هذا ليس ملف نسخة من هذا التطبيق",
+  "backupNewerTitle": "المذكرة على هذا الهاتف أحدث من التطبيق",
+  "backupNewerBody": "كتبها إصدار أحدث من التطبيق، ولم يُقرأ منها شيء ولم يُغيَّر فيها شيء. حدّث التطبيق ليفتحها. لا تسجّل نوبة الآن: الحفظ سيكتب فوقها."
 }

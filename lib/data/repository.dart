@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'backup.dart';
 import 'models.dart';
 import 'store.dart';
 
@@ -70,6 +71,16 @@ class DiaryNotifier extends AsyncNotifier<DiaryData> {
     await _commit(data.copyWith(midas: list));
   }
 
+  /// Adds everything in a backup file that the diary does not already hold.
+  /// Returns how many attacks were new, so the screen can say so.
+  Future<int> restoreBackup(String raw) async {
+    final data = await _current();
+    final merged = mergeBackup(current: data, raw: raw);
+    final added = merged.attacks.length - data.attacks.length;
+    await _commit(merged);
+    return added;
+  }
+
   Future<void> clearAll() async {
     final data = await _current();
     await _commit(data.copyWith(attacks: const []));
@@ -81,8 +92,13 @@ class DiaryNotifier extends AsyncNotifier<DiaryData> {
   }
 }
 
-final diaryProvider =
-    AsyncNotifierProvider<DiaryNotifier, DiaryData>(DiaryNotifier.new);
+/// No retry. A read that failed because the file belongs to a newer build will
+/// fail the same way every time, and a provider that retries leaves the screen
+/// on its loading branch forever while the error sits underneath it.
+final diaryProvider = AsyncNotifierProvider<DiaryNotifier, DiaryData>(
+  DiaryNotifier.new,
+  retry: (_, __) => null,
+);
 
 final settingsProvider = Provider<DiarySettings>((ref) {
   final data = ref.watch(diaryProvider).value;

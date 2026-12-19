@@ -1342,6 +1342,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thresholds from the International Classification of Headache Disorders, 3rd edition, section 8.2.'**
   String get overuseSourceNote;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of the diary'**
+  String get backupExport;
+
+  /// No description provided for @backupExportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One file with everything you have logged. It leaves the app for wherever you send it, and keeping it safe after that is yours.'**
+  String get backupExportNote;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a copy'**
+  String get backupImport;
+
+  /// No description provided for @backupImportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is read first and you see what is in it before anything changes. Nothing in your diary is deleted.'**
+  String get backupImportNote;
+
+  /// No description provided for @backupFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What this file holds'**
+  String get backupFoundTitle;
+
+  /// No description provided for @backupFoundAttacks.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 attack} other{{n} attacks}}'**
+  String backupFoundAttacks(int n);
+
+  /// No description provided for @backupFoundMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine entry} other{{n} medicine entries}}'**
+  String backupFoundMedicines(int n);
+
+  /// No description provided for @backupFoundMidas.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 MIDAS questionnaire} other{{n} MIDAS questionnaires}}'**
+  String backupFoundMidas(int n);
+
+  /// No description provided for @backupFoundRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String backupFoundRange(String from, String to);
+
+  /// No description provided for @backupAdds.
+  ///
+  /// In en, this message translates to:
+  /// **'{attacks} and {midas} will be added. What you already have stays as it is; nothing is overwritten.'**
+  String backupAdds(String attacks, String midas);
+
+  /// No description provided for @backupNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the file is already in your diary, so nothing will change.'**
+  String get backupNothingNew;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the diary'**
+  String get backupRestore;
+
+  /// No description provided for @backupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the diary'**
+  String get backupDone;
+
+  /// No description provided for @backupBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a backup file from this app'**
+  String get backupBadFile;
+
+  /// No description provided for @backupNewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The diary on this phone is newer than this app'**
+  String get backupNewerTitle;
+
+  /// No description provided for @backupNewerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of the app wrote it. Nothing was read and nothing was changed. Update the app to open it. Do not log an attack now: saving would write over it.'**
+  String get backupNewerBody;
 }
 
 class _AppLocalizationsDelegate

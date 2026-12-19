@@ -2,7 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+
 import '../app_config.dart';
+import '../data/backup.dart';
+import '../data/models.dart';
+import '../report/export.dart';
+import '../ui/clock.dart';
+import '../ui/fmt.dart';
 import '../monetization/ads_init.dart';
 import '../monetization/purchases.dart';
 import '../data/repository.dart';
@@ -92,6 +102,7 @@ class SettingsPage extends ConsumerWidget {
                   title: Text(l10n.sourcesTitle),
                   onTap: () => context.push('/sources'),
                 ),
+                const _BackupTiles(),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.delete_forever_outlined,
@@ -205,6 +216,146 @@ class _PrivacyOptionsRowState extends State<_PrivacyOptionsRow> {
       title: Text(l10n.settingsPrivacyOptions),
       trailing: const Icon(Icons.chevron_right),
       onTap: AdsInit.showPrivacyOptions,
+    );
+  }
+}
+
+/// Export and import of the whole diary.
+///
+/// The export writes the same JSON the store holds and hands it to the share
+/// sheet, so the file goes wherever the person sends it. The import reads a
+/// file first and shows what is in it before anything is written: a restore
+/// that silently merged would be a restore nobody could check.
+class _BackupTiles extends ConsumerStatefulWidget {
+  const _BackupTiles();
+
+  @override
+  ConsumerState<_BackupTiles> createState() => _BackupTilesState();
+}
+
+class _BackupTilesState extends ConsumerState<_BackupTiles> {
+  bool _busy = false;
+
+  Future<void> _export() async {
+    final l10n = AppLocalizations.of(context)!;
+    final data = ref.read(diaryProvider).value;
+    if (data == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      await shareBytes(
+        bytes: Uint8List.fromList(backupBytes(data)),
+        fileName: backupFileName(AppClock.now()),
+        mime: 'application/json',
+        subject: 'migraine-diary',
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.exportFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _import() async {
+    final l10n = AppLocalizations.of(context)!;
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final picked = await FilePicker.pickFiles(withData: true);
+      final bytes = picked?.files.single.bytes;
+      if (bytes == null) return;
+      final raw = utf8.decode(bytes);
+      final current = ref.read(diaryProvider).value ?? const DiaryData();
+      final BackupPreview preview;
+      try {
+        preview = previewBackup(raw, current: current);
+      } on DiaryVersionException {
+        _say(l10n.backupNewerBody);
+        return;
+      } catch (_) {
+        _say(l10n.backupBadFile);
+        return;
+      }
+      if (!mounted) return;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l10n.backupFoundTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _line(l10n.backupFoundAttacks(preview.attacks)),
+              _line(l10n.backupFoundMedicines(preview.medicineEntries)),
+              _line(l10n.backupFoundMidas(preview.midas)),
+              if (preview.from != null && preview.to != null)
+                _line(l10n.backupFoundRange(
+                    fullDate(ctx, preview.from!), fullDate(ctx, preview.to!))),
+              const SizedBox(height: 12),
+              Text(preview.addsNothing
+                  ? l10n.backupNothingNew
+                  : l10n.backupAdds(
+                      l10n.backupFoundAttacks(preview.newAttacks),
+                      l10n.backupFoundMidas(preview.newMidas))),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(l10n.backupRestore),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+      await ref.read(diaryProvider.notifier).restoreBackup(raw);
+      _say(l10n.backupDone);
+    } catch (_) {
+      _say(l10n.backupBadFile);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Widget _line(String text) => Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Text(text),
+      );
+
+  void _say(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.save_alt_outlined),
+          title: Text(l10n.backupExport),
+          subtitle: Text(l10n.backupExportNote),
+          enabled: !_busy,
+          onTap: _export,
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.settings_backup_restore_outlined),
+          title: Text(l10n.backupImport),
+          subtitle: Text(l10n.backupImportNote),
+          enabled: !_busy,
+          onTap: _import,
+        ),
+        const Divider(height: 1),
+      ],
     );
   }
 }

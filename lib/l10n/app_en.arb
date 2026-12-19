@@ -317,5 +317,62 @@
   },
   "overuseReached": "At the limit",
   "overuseNotDiagnosis": "This is not a diagnosis. Medication-overuse headache also needs a headache on 15 or more days a month for more than three months, and a doctor decides that.",
-  "overuseSourceNote": "Thresholds from the International Classification of Headache Disorders, 3rd edition, section 8.2."
+  "overuseSourceNote": "Thresholds from the International Classification of Headache Disorders, 3rd edition, section 8.2.",
+  "backupExport": "Save a copy of the diary",
+  "backupExportNote": "One file with everything you have logged. It leaves the app for wherever you send it, and keeping it safe after that is yours.",
+  "backupImport": "Restore from a copy",
+  "backupImportNote": "The file is read first and you see what is in it before anything changes. Nothing in your diary is deleted.",
+  "backupFoundTitle": "What this file holds",
+  "backupFoundAttacks": "{n, plural, =1{1 attack} other{{n} attacks}}",
+  "backupFoundMedicines": "{n, plural, =1{1 medicine entry} other{{n} medicine entries}}",
+  "backupFoundMidas": "{n, plural, =1{1 MIDAS questionnaire} other{{n} MIDAS questionnaires}}",
+  "backupFoundRange": "{from} to {to}",
+  "backupAdds": "{attacks} and {midas} will be added. What you already have stays as it is; nothing is overwritten.",
+  "backupNothingNew": "Everything in the file is already in your diary, so nothing will change.",
+  "backupRestore": "Add to the diary",
+  "backupDone": "Added to the diary",
+  "backupBadFile": "That is not a backup file from this app",
+  "backupNewerTitle": "The diary on this phone is newer than this app",
+  "backupNewerBody": "A newer version of the app wrote it. Nothing was read and nothing was changed. Update the app to open it. Do not log an attack now: saving would write over it.",
+  "@backupFoundAttacks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@backupFoundMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@backupFoundMidas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@backupAdds": {
+    "placeholders": {
+      "attacks": {
+        "type": "String"
+      },
+      "midas": {
+        "type": "String"
+      }
+    }
+  },
+  "@backupFoundRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  }
 }

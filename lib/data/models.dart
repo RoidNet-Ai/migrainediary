@@ -230,6 +230,22 @@ class MidasEntry {
       );
 }
 
+/// The version of the document this build writes and can read.
+const int kSchemaVersion = 1;
+
+/// The file on the phone was written by a newer version of the app.
+///
+/// It is refused rather than half-read: a partial read followed by a save
+/// writes the missing fields away with no error and no way back.
+class DiaryVersionException implements Exception {
+  const DiaryVersionException(this.found);
+
+  final int found;
+
+  @override
+  String toString() => 'DiaryVersionException(found: $found)';
+}
+
 class DiaryData {
   const DiaryData({
     this.attacks = const [],
@@ -253,7 +269,7 @@ class DiaryData {
       );
 
   String encode() => jsonEncode({
-        'version': 1,
+        'version': kSchemaVersion,
         'settings': settings.toJson(),
         'attacks': attacks.map((a) => a.toJson()).toList(),
         'midas': midas.map((m) => m.toJson()).toList(),
@@ -262,6 +278,12 @@ class DiaryData {
   static DiaryData decode(String raw) {
     if (raw.trim().isEmpty) return const DiaryData();
     final j = jsonDecode(raw) as Map<String, dynamic>;
+    // A document written by a newer version is refused whole. Half-reading it
+    // would fill the fields this version knows and drop the rest, and the next
+    // save would write that loss back to the file without anyone seeing an
+    // error.
+    final version = (j['version'] as num?)?.toInt() ?? kSchemaVersion;
+    if (version > kSchemaVersion) throw DiaryVersionException(version);
     return DiaryData(
       attacks: (j['attacks'] as List?)
               ?.map((e) => Attack.fromJson(e as Map<String, dynamic>))
