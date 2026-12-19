@@ -9,3 +9,6 @@ android/local.properties
 android/key.properties
 *.jks
 *.keystore
+
+# Golden-failure output from a failed frame test run
+test/failures/
