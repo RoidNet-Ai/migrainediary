@@ -27,7 +27,8 @@ class AdConfig {
   static const String _testRewarded = 'ca-app-pub-3940256099942544/5224354917';
   static const String _testAppOpen = 'ca-app-pub-3940256099942544/9257395921';
 
-  static const bool proofMode = bool.fromEnvironment('ADMOB_PROOF');
+  static const bool proofMode =
+      bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
 
   /// Capture builds run with ads off: a store screenshot may not carry an ad.
   static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
