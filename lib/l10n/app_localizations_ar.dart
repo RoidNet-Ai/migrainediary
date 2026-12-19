@@ -201,7 +201,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get menstrualAfter => 'بعدها';
 
   @override
-  String get menstrualUnsure => 'غير متأكدة';
+  String get menstrualUnsure => 'غير متأكد';
 
   @override
   String get notes => 'ملاحظات';
@@ -386,7 +386,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notMedicalDevice =>
-      'هذا التطبيق ليس جهازاً طبياً، ولا يشخّص أي حالة أو يعالجها أو يشفيهما أو يمنعها.';
+      'هذا التطبيق ليس جهازاً طبياً، ولا يشخّص أي حالة أو يعالجها أو يشفيها أو يمنعها.';
 
   @override
   String get consultDoctor => 'راجع مختصاً في الرعاية الصحية بشأن صداعك.';
@@ -505,7 +505,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportPerk3 => 'عرض النمط الشهري';
 
   @override
-  String get supportFreeTitle => 'ويبقى مجاناً دائماً';
+  String get supportFreeTitle => 'يبقى مجاناً دائماً';
 
   @override
   String get supportFreeBody =>
@@ -572,7 +572,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get midasIntro =>
-      'خمسة أسئلة عن آخر 3 أشهر، ثم سؤالان يقرأهما الطبيب ولا يدخلان في الحساب. الدرجة يقيسها الطبيب؛ التطبيق يجمع الأيام فقط.';
+      'خمسة أسئلة عن آخر 3 أشهر، ثم سؤالان يقرأهما الطبيب ولا يدخلان في الحساب. الدرجة يقرأها الطبيب؛ التطبيق يجمع الأيام فقط.';
 
   @override
   String get midasQ1 =>
@@ -677,7 +677,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overuseExplain =>
-      'التصنيف الدولي ICHD-3 يسمّي الاستخدام المتكرر بأيام مختلفة بحسب الدواء: 15 يوماً في الشهر للمسكنات البسيطة، و10 أيام للتريبتان والمسكنات المركّبة والإرغوتامين والأفيونيات.';
+      'التصنيف الدولي ICHD-3 يحدد الاستخدام المتكرر بحسب فئة الدواء: 15 يوماً في الشهر للمسكنات البسيطة، و10 أيام للتريبتان والمسكنات المركّبة والإرغوتامين والأفيونيات.';
 
   @override
   String get overuseNone => 'لم يبلغ أي دواء حده في آخر 30 يوماً.';
@@ -693,7 +693,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'يومان',
       one: 'يوم واحد',
     );
-    return '$name: $_temp0 من أصل $threshold';
+    return '$name: $_temp0 والحد $threshold';
   }
 
   @override
@@ -722,7 +722,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'يُقرأ الملف أولاً ويُعرض ما فيه قبل أي تغيير. لا يُحذف شيء من مذكرتك.';
 
   @override
-  String get backupFoundTitle => 'ما وجدته في هذا الملف';
+  String get backupFoundTitle => 'ما يحتويه هذا الملف';
 
   @override
   String backupFoundAttacks(int n) {

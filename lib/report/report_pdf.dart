@@ -221,5 +221,5 @@ String _menstrualName(MenstrualLink link, bool arabic) => switch (link) {
       MenstrualLink.before => arabic ? 'قبل الدورة' : 'Before',
       MenstrualLink.during => arabic ? 'أثناء الدورة' : 'During',
       MenstrualLink.after => arabic ? 'بعد الدورة' : 'After',
-      MenstrualLink.unsure => arabic ? 'غير متأكدة' : 'Not sure',
+      MenstrualLink.unsure => arabic ? 'غير متأكد' : 'Not sure',
     };
