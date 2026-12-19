@@ -374,5 +374,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "privacyPolicy": "Privacy policy",
+  "termsOfUse": "Terms of use"
 }

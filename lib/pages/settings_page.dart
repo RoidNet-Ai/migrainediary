@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'dart:convert';
 import 'dart:typed_data';
@@ -124,6 +125,22 @@ class SettingsPage extends ConsumerWidget {
                 Text(l10n.notMedicalDevice),
                 const SizedBox(height: 8),
                 Text(l10n.privacyBody),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 16,
+                  children: [
+                    TextButton(
+                      onPressed: () => launchUrl(
+                          Uri.parse(AppConfig.privacy(settings.arabic))),
+                      child: Text(l10n.privacyPolicy),
+                    ),
+                    TextButton(
+                      onPressed: () => launchUrl(
+                          Uri.parse(AppConfig.terms(settings.arabic))),
+                      child: Text(l10n.termsOfUse),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

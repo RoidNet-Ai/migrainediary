@@ -795,4 +795,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get backupNewerBody =>
       'كتبها إصدار أحدث من التطبيق، ولم يُقرأ منها شيء ولم يُغيَّر فيها شيء. حدّث التطبيق ليفتحها. لا تسجّل نوبة الآن: الحفظ سيكتب فوقها.';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get termsOfUse => 'شروط الاستخدام';
 }

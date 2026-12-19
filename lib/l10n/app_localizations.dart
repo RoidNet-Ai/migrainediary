@@ -1438,6 +1438,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A newer version of the app wrote it. Nothing was read and nothing was changed. Update the app to open it. Do not log an attack now: saving would write over it.'**
   String get backupNewerBody;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsOfUse;
 }
 
 class _AppLocalizationsDelegate

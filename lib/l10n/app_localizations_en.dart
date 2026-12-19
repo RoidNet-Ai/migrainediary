@@ -789,4 +789,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupNewerBody =>
       'A newer version of the app wrote it. Nothing was read and nothing was changed. Update the app to open it. Do not log an attack now: saving would write over it.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get termsOfUse => 'Terms of use';
 }
