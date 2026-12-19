@@ -94,6 +94,13 @@ class _BreathingRingsState extends State<BreathingRings>
       _c.value = 0.5;
     } else if (!_c.isAnimating) {
       _c.repeat(reverse: true);
+      // A controller started during the first build can be left with a muted
+      // ticker; starting again once the frame is up makes the loop reliable.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !Motion.reduced(context) && !_c.isAnimating) {
+          _c.repeat(reverse: true);
+        }
+      });
     }
   }
 
@@ -287,13 +294,16 @@ class _PressableScaleState extends State<PressableScale> {
 
   @override
   Widget build(BuildContext context) {
+    // Reduce-motion means no movement, not a faster movement: the control is
+    // the control and nothing about it changes under the finger.
+    if (Motion.reduced(context)) return widget.child;
     return Listener(
       onPointerDown: (_) => _set(true),
       onPointerUp: (_) => _set(false),
       onPointerCancel: (_) => _set(false),
       child: AnimatedScale(
         scale: _down ? widget.pressedScale : 1,
-        duration: Motion.of(context, const Duration(milliseconds: 90)),
+        duration: const Duration(milliseconds: 90),
         curve: Curves.easeOut,
         child: widget.child,
       ),

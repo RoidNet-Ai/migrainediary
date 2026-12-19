@@ -330,7 +330,9 @@ class WeekBars extends StatelessWidget {
 /// a coral arc over it. It is the same shape as the launcher icon, so a screen
 /// that carries it looks like the same app as the one on the home screen.
 class AppMark extends StatelessWidget {
-  const AppMark({super.key, this.size = 64, this.animate = true});
+  /// Static by default: a mark on a settings page is identity, not motion. It
+  /// only breathes where it is the point of the screen.
+  const AppMark({super.key, this.size = 64, this.animate = false});
 
   final double size;
   final bool animate;
