@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../data/midas.dart';
 import '../data/models.dart';
+import '../data/overuse.dart';
 import '../data/repository.dart';
 import '../data/vocab.dart';
 import '../l10n/app_localizations.dart';
@@ -18,6 +19,7 @@ import '../report/report_data.dart';
 import '../report/report_pdf.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
+import '../ui/motion.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -151,17 +153,11 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                           ),
                         ],
                       ),
-                      if (bundle.medicineOveruse) ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          l10n.medicineOveruse(bundle.medicineDaysLastMonth),
-                          style: TextStyle(
-                              color: Theme.of(context).colorScheme.error),
-                        ),
-                      ],
                     ],
                   ),
                 ),
+                const SizedBox(height: 12),
+                _OveruseCard(report: bundle.overuse, arabic: settings.arabic),
                 const SizedBox(height: 12),
                 SectionCard(
                   title: l10n.perWeekShort,
@@ -256,6 +252,20 @@ class _ReportPageState extends ConsumerState<ReportPage> {
     return '${entry.score}  ·  $grade  ·  $date';
   }
 
+  /// What the PDF prints about medicine: the plain day count the report has
+  /// always carried, then the class that reached its own ICHD-3 threshold.
+  String _overuseLine(ReportBundle bundle, AppLocalizations l10n) {
+    final base = l10n.medicineOveruse(bundle.medicineDaysLastMonth);
+    if (bundle.overuse.reached.isEmpty) return base;
+    final worst = bundle.overuse.reached.first;
+    final detail = l10n.overuseClassLine(
+      classLabel(worst.drugClass, arabic: bundle.arabic),
+      worst.days,
+      worst.threshold,
+    );
+    return '$base · $detail';
+  }
+
   Future<void> _exportPdf(ReportBundle bundle, AppLocalizations l10n) async {
     setState(() => _busy = true);
     try {
@@ -277,7 +287,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
           menstrual: l10n.menstrualPattern,
           footer: l10n.reportFooter,
           notDiagnosis: l10n.notDiagnosis,
-          overuse: l10n.medicineOveruse(bundle.medicineDaysLastMonth),
+          overuse: _overuseLine(bundle, l10n),
           midasLabel: l10n.midasTitle,
           midasValue: _midasLine(ref),
         ),
@@ -426,6 +436,93 @@ class _MidasCard extends ConsumerWidget {
                 label: Text(l10n.insightsTitle),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The medicine counter, by class, with each class measured against its own
+/// ICHD-3 threshold instead of one flat number.
+class _OveruseCard extends StatelessWidget {
+  const _OveruseCard({required this.report, required this.arabic});
+
+  final OveruseReport report;
+  final bool arabic;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return SectionCard(
+      title: l10n.overuseTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.overuseExplain, style: theme.textTheme.bodySmall),
+          const SizedBox(height: Gap.m),
+          if (report.counts.isEmpty)
+            Text(l10n.overuseNone, style: theme.textTheme.bodyMedium)
+          else
+            for (final c in report.counts) ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.overuseClassLine(
+                        classLabel(c.drugClass, arabic: arabic),
+                        c.days,
+                        c.threshold,
+                      ),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                  if (c.reached)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: Gap.s, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: scheme.errorContainer,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        l10n.overuseReached,
+                        style: theme.textTheme.labelSmall
+                            ?.copyWith(color: scheme.onErrorContainer),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: Gap.xs),
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: c.fraction),
+                duration: Motion.of(context, Motion.slow),
+                curve: Curves.easeOutCubic,
+                builder: (context, t, _) => ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: t,
+                    minHeight: 8,
+                    backgroundColor: scheme.surfaceContainerHighest,
+                    valueColor: AlwaysStoppedAnimation(
+                        c.reached ? accentCoral : scheme.primary),
+                  ),
+                ),
+              ),
+              const SizedBox(height: Gap.m),
+            ],
+          Text(
+            l10n.overuseNotDiagnosis,
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: Gap.xs),
+          Text(
+            l10n.overuseSourceNote,
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ),

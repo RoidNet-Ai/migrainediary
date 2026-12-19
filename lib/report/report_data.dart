@@ -1,4 +1,5 @@
 import '../data/models.dart';
+import '../data/overuse.dart';
 import '../data/stats.dart';
 import '../data/vocab.dart';
 
@@ -11,6 +12,7 @@ class ReportBundle {
     required this.menstrual,
     required this.medicineOveruse,
     required this.medicineDaysLastMonth,
+    required this.overuse,
     required this.arabic,
     required this.from,
     required this.to,
@@ -22,6 +24,9 @@ class ReportBundle {
   final Map<MenstrualLink, int> menstrual;
   final bool medicineOveruse;
   final int medicineDaysLastMonth;
+
+  /// The class-by-class count that decides [medicineOveruse].
+  final OveruseReport overuse;
   final bool arabic;
   final DateTime from;
   final DateTime to;
@@ -43,13 +48,15 @@ ReportBundle buildBundle({
   final stats = statsFor(attacks, from, to, days);
   final monthStart = DateTime(now.year, now.month, 1);
   final monthStats = statsFor(attacks, monthStart, now.add(const Duration(days: 1)), 30);
+  final overuse = overuseReport(attacks, now: now);
   return ReportBundle(
     stats: stats,
     symptoms: [for (final e in stats.topSymptoms()) (e.key, e.value)],
     triggers: [for (final e in stats.topTriggers()) (e.key, e.value)],
     menstrual: stats.menstrualCounts,
-    medicineOveruse: monthStats.medicineDays >= 10,
+    medicineOveruse: overuse.anyReached,
     medicineDaysLastMonth: monthStats.medicineDays,
+    overuse: overuse,
     arabic: arabic,
     from: from,
     to: to,

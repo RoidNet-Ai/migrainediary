@@ -1300,6 +1300,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The diary, the report and the PDF are always free. The analysis over months opens with the ads removed.'**
   String get insightsLockedBody;
+
+  /// No description provided for @overuseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine counter'**
+  String get overuseTitle;
+
+  /// No description provided for @overuseExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'ICHD-3 names overuse by drug class: 15 days a month for simple analgesics, and 10 days for triptans, combination analgesics, ergotamine and opioids.'**
+  String get overuseExplain;
+
+  /// No description provided for @overuseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicine reached its limit in the last 30 days.'**
+  String get overuseNone;
+
+  /// No description provided for @overuseClassLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {days} days, limit {threshold}'**
+  String overuseClassLine(String name, int days, int threshold);
+
+  /// No description provided for @overuseReached.
+  ///
+  /// In en, this message translates to:
+  /// **'At the limit'**
+  String get overuseReached;
+
+  /// No description provided for @overuseNotDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a diagnosis. Medication-overuse headache also needs a headache on 15 or more days a month for more than three months, and a doctor decides that.'**
+  String get overuseNotDiagnosis;
+
+  /// No description provided for @overuseSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Thresholds from the International Classification of Headache Disorders, 3rd edition, section 8.2.'**
+  String get overuseSourceNote;
 }
 
 class _AppLocalizationsDelegate

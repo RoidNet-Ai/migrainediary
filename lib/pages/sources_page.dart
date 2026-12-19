@@ -76,6 +76,25 @@ class SourcesPage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           SectionCard(
+            title: 'ICHD-3 8.2',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.overuseSourceNote),
+                const SizedBox(height: 8),
+                TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.parse(AppConfig.ichdUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.open_in_new, size: 18),
+                  label: const Text('ichd-3.org · 8.2'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SectionCard(
             title: l10n.privacyTitle,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

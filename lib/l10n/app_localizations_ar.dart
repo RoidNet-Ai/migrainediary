@@ -671,4 +671,39 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get insightsLockedBody =>
       'المذكرة والتقرير وملف PDF مجانية دائماً. التحليل عبر الأشهر يُفتح مع إزالة الإعلانات.';
+
+  @override
+  String get overuseTitle => 'عدّاد الدواء';
+
+  @override
+  String get overuseExplain =>
+      'التصنيف الدولي ICHD-3 يسمّي الاستخدام المتكرر بأيام مختلفة بحسب الدواء: 15 يوماً في الشهر للمسكنات البسيطة، و10 أيام للتريبتان والمسكنات المركّبة والإرغوتامين والأفيونيات.';
+
+  @override
+  String get overuseNone => 'لم يبلغ أي دواء حده في آخر 30 يوماً.';
+
+  @override
+  String overuseClassLine(String name, int days, int threshold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$name: $_temp0 من أصل $threshold';
+  }
+
+  @override
+  String get overuseReached => 'بلغ الحد';
+
+  @override
+  String get overuseNotDiagnosis =>
+      'هذا ليس تشخيصاً. صداع الاستخدام المتكرر يحتاج أيضاً إلى صداع في 15 يوماً أو أكثر شهرياً لأكثر من ثلاثة أشهر، والطبيب هو من يقرّره.';
+
+  @override
+  String get overuseSourceNote =>
+      'الحدود من التصنيف الدولي لاضطرابات الصداع، الإصدار الثالث، البند 8.2.';
 }

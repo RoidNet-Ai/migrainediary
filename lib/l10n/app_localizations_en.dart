@@ -681,4 +681,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get insightsLockedBody =>
       'The diary, the report and the PDF are always free. The analysis over months opens with the ads removed.';
+
+  @override
+  String get overuseTitle => 'Medicine counter';
+
+  @override
+  String get overuseExplain =>
+      'ICHD-3 names overuse by drug class: 15 days a month for simple analgesics, and 10 days for triptans, combination analgesics, ergotamine and opioids.';
+
+  @override
+  String get overuseNone =>
+      'No medicine reached its limit in the last 30 days.';
+
+  @override
+  String overuseClassLine(String name, int days, int threshold) {
+    return '$name: $days days, limit $threshold';
+  }
+
+  @override
+  String get overuseReached => 'At the limit';
+
+  @override
+  String get overuseNotDiagnosis =>
+      'This is not a diagnosis. Medication-overuse headache also needs a headache on 15 or more days a month for more than three months, and a doctor decides that.';
+
+  @override
+  String get overuseSourceNote =>
+      'Thresholds from the International Classification of Headache Disorders, 3rd edition, section 8.2.';
 }

@@ -11,6 +11,11 @@ class AppConfig {
   static const String midasUrl =
       'https://doi.org/10.1212/WNL.56.suppl_1.S20';
 
+  /// ICHD-3 section 8.2, medication-overuse headache: the class-by-class
+  /// day thresholds the counter uses.
+  static const String ichdUrl =
+      'https://ichd-3.org/8-headache-attributed-to-a-substance-or-its-withdrawal/8-2-medication-overuse-headache-moh/';
+
   /// Medication-overuse flag: NICE CG150 1.1.5 asks about using acute
   /// treatment on more than 10 days a month for triptans, or 15 for simple
   /// analgesics. The app warns above the lower bound rather than diagnosing.

@@ -5,7 +5,6 @@ import 'package:migraine_diary/app.dart';
 import 'package:migraine_diary/data/repository.dart';
 import 'package:migraine_diary/data/store.dart';
 import 'package:migraine_diary/ui/art.dart';
-import 'package:migraine_diary/ui/clock.dart';
 import 'package:migraine_diary/ui/motion.dart';
 import 'package:migraine_diary/ui/widgets.dart';
 
