@@ -276,7 +276,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String medicineOveruse(int n) {
-    return 'تناول الدواء مرتفع: $n يوماً في الشهر الأخير. اسأل الطبيب عن الإفراط في استخدام المسكنات.';
+    return 'تناول الدواء مرتفع: $n يوماً في الشهر الأخير. اسأل الطبيب عن الإفراط في استخدام الدواء.';
   }
 
   @override
@@ -429,7 +429,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'اللون: شدة نوبة ذلك اليوم. النطاق المظلل هو نافذة الثمانية أسابيع الحالية.';
 
   @override
-  String get weekdaysShort => 'إثنين ثلاثاء أربعاء خميس جمعة سبت أحد';
+  String get weekdaysShort => 'اثنين ثلاثاء أربعاء خميس جمعة سبت أحد';
 
   @override
   String durationMinutes(int n) {
@@ -656,7 +656,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get insightsPatternNote =>
-      'العمود هو عدد الأيام التي سجّلت فيها صداعاً. العمود الكورالي شهر بلغت فيه أيام الدواء 10 أو أكثر، وهو حد يستحق أن يقرأه الطبيب.';
+      'العمود هو عدد الأيام التي سجّلت فيها صداعاً. العمود المرجاني شهر بلغت فيه أيام الدواء 10 أو أكثر، وهو حد يستحق أن يقرأه الطبيب.';
 
   @override
   String get insightsMidasTrend => 'درجة MIDAS عبر الأشهر';
@@ -677,7 +677,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overuseExplain =>
-      'التصنيف الدولي ICHD-3 يحدد الاستخدام المتكرر بحسب فئة الدواء: 15 يوماً في الشهر للمسكنات البسيطة، و10 أيام للتريبتان والمسكنات المركّبة والإرغوتامين والأفيونيات.';
+      'التصنيف الدولي ICHD-3 يحدد الإفراط في الاستخدام بحسب فئة الدواء: 15 يوماً في الشهر للمسكنات البسيطة، و10 أيام للتريبتان والمسكنات المركّبة والإرغوتامين والأفيونيات.';
 
   @override
   String get overuseNone => 'لم يبلغ أي دواء حده في آخر 30 يوماً.';
@@ -701,7 +701,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overuseNotDiagnosis =>
-      'هذا ليس تشخيصاً. صداع الاستخدام المتكرر يحتاج أيضاً إلى صداع في 15 يوماً أو أكثر شهرياً لأكثر من ثلاثة أشهر، والطبيب هو من يقرّره.';
+      'هذا ليس تشخيصاً. صداع الإفراط في استخدام الدواء يحتاج أيضاً إلى صداع في 15 يوماً أو أكثر شهرياً لأكثر من ثلاثة أشهر، والطبيب هو من يقرّره.';
 
   @override
   String get overuseSourceNote =>
