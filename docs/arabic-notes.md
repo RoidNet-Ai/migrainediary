@@ -98,3 +98,67 @@ Flutter SDK than the repo was written against); `flutter test` 128 of 128 pass.
 Seven goldens hold these screens and were re-shot in the same commit:
 ar_3_calendar, ar_4_day, ar_5_report, ar_11_insights, ios_ar_3_calendar,
 ios_ar_4_day, ios_ar_5_report. Nothing else moved on pixels.
+
+## Third read, 21 December 2026 (a third reader, full ARB, gates run)
+
+The first section of this file records the first pass: 55 of 232 pairs, 9 per
+cent. That number is history and it is not this app's coverage. The second pass
+read all 233 ARB keys, and this pass read them again, independently, and ran the
+gates on Flutter 3.50.3 rather than trusting the earlier claim.
+
+How: `app_en.arb` and `app_ar.arb` both hold 233 keys, so the pair was taken by
+key. Every pair was read for meaning, not grammar. Then the Arabic outside the
+ARB: `lib/data/vocab.dart` (56 terms), `lib/data/overuse.dart` (6 drug classes),
+`lib/report/report_pdf.dart` (5 menstrual labels) - 67 labels, all read.
+`lib/report/arabic.dart` holds glyph tables and `lib/ui/fmt.dart` holds unit
+forms; both are code, not copy, and were read as code.
+
+Strings changed: 7 Arabic and 2 English.
+
+- wrong word, three of them the same defect: `midasGradeII`, `midasGradeIII` and
+  `midasGradeIV` dropped the noun. The English grades are "Mild or infrequent
+  disability", "Moderate disability", "Severe disability"; the Arabic said
+  خفيفة أو غير متكررة / متوسطة / شديدة - "mild", "moderate", "severe" of nothing,
+  while grade I alone kept إعاقة. On the report the doctor reads, grade III said
+  only "moderate". All four now name إعاقة.
+- wrong word: `onb1Title` read نوبة واحدة، بلمسة for "One tap starts an attack" -
+  the nouns were swapped, so the first screen of the app said "one attack, with a
+  tap" where the English says one tap starts it. Now لمسة واحدة تبدأ النوبة, the
+  same shape as `startAttackHint` two keys away.
+- wrong name, one label for two actions: `remove` and `delete` were both حذف.
+  `remove` is the tooltip that takes one medicine off an entry, `delete` removes
+  the whole entry - two different, differently irreversible actions, and the app
+  keeps them apart in English. `remove` is إزالة now.
+- wrong name, one screen with two names: `supportFreeBody` and `onb3Body` called
+  it شاشة العلامات الحمراء, a calque of "red-flag screen", while the screen and its
+  entry point are called علامات تستدعي العناية العاجلة everywhere else in the app.
+  Both now use the app's own name. The English had the same defect - it said
+  "the red-flag screen" in those two strings and "Urgent signs" on the screen -
+  so those two English strings were changed too, to "the urgent-signs screen".
+  That is the only English changed in this pass.
+
+Left alone on purpose: `midasSourceNote` carries an Arabic clause the English
+does not ("والصياغة العربية ترجمة له"). It is true and it protects the app from
+claiming a validated Arabic MIDAS; it is not a mistranslation. `eightWeekSub`
+says من التسجيل where the English says "of entries"; التسجيل is used for the same
+act two screens later and reads naturally.
+
+## How much was looked at (third read)
+
+300 pairs: 233 of 233 ARB keys, plus 67 hard-coded labels. No sample and no
+percentage - every piece of Arabic this app can put on a screen was read against
+its English source. The generated `app_localizations_ar.dart` was regenerated
+with `flutter gen-l10n` from the ARB, so it holds no independent copy.
+
+Not read, and this is the limit: the long body paragraphs (`privacyBody`,
+`redFlagsIntro`, `backupNewerBody`, `overuseExplain`) were read by eye against
+the English, not checked against a second Arabic authority. A subtle inversion
+inside a well-formed sentence could still be sitting there. Nothing in this pass
+found one. Store listing copy and screenshots are outside this file's scope.
+
+Gates, run here on Flutter 3.50.3: `flutter gen-l10n` regenerated the mirror from
+the ARB; `flutter analyze --no-fatal-infos` reports no error and no warning (34
+infos, all the material_ui deprecation notices this SDK raises); `flutter test`
+128 of 128 pass. Two goldens moved and were re-shot in this commit -
+`ar_5_report` and `ios_ar_5_report` - because the MIDAS grade is printed on the
+report screen and grade III now reads إعاقة متوسطة. No other frame moved.

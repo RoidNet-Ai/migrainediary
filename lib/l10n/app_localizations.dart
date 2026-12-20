@@ -1010,7 +1010,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportFreeBody.
   ///
   /// In en, this message translates to:
-  /// **'The diary, the attack entry, the red-flag screen and the PDF your doctor reads.'**
+  /// **'The diary, the attack entry, the urgent-signs screen and the PDF your doctor reads.'**
   String get supportFreeBody;
 
   /// No description provided for @supportBuy.
@@ -1094,7 +1094,7 @@ abstract class AppLocalizations {
   /// No description provided for @onb3Body.
   ///
   /// In en, this message translates to:
-  /// **'Everything you record stays on your phone. The red-flag screen quotes the guideline; it does not diagnose.'**
+  /// **'Everything you record stays on your phone. The urgent-signs screen quotes the guideline; it does not diagnose.'**
   String get onb3Body;
 
   /// No description provided for @onbNext.

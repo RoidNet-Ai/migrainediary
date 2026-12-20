@@ -516,7 +516,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportFreeBody =>
-      'The diary, the attack entry, the red-flag screen and the PDF your doctor reads.';
+      'The diary, the attack entry, the urgent-signs screen and the PDF your doctor reads.';
 
   @override
   String supportBuy(Object price) {
@@ -564,7 +564,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onb3Body =>
-      'Everything you record stays on your phone. The red-flag screen quotes the guideline; it does not diagnose.';
+      'Everything you record stays on your phone. The urgent-signs screen quotes the guideline; it does not diagnose.';
 
   @override
   String get onbNext => 'Next';

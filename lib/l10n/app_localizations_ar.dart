@@ -177,7 +177,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overTheCounter => 'دون وصفة';
 
   @override
-  String get remove => 'حذف';
+  String get remove => 'إزالة';
 
   @override
   String get triggers => 'المحفزات المحتملة';
@@ -509,7 +509,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get supportFreeBody =>
-      'المذكرة، تسجيل النوبة، شاشة العلامات الحمراء، وملف PDF الذي يقرأه الطبيب.';
+      'المذكرة، تسجيل النوبة، شاشة العلامات التي تستدعي العناية العاجلة، وملف PDF الذي يقرأه الطبيب.';
 
   @override
   String supportBuy(Object price) {
@@ -538,7 +538,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsPrivacyOptions => 'خيارات الخصوصية';
 
   @override
-  String get onb1Title => 'نوبة واحدة، بلمسة';
+  String get onb1Title => 'لمسة واحدة تبدأ النوبة';
 
   @override
   String get onb1Body =>
@@ -556,7 +556,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onb3Body =>
-      'كل ما تسجله يبقى على هاتفك. وشاشة العلامات الحمراء تنقل كلام الدليل، ولا تشخّص.';
+      'كل ما تسجله يبقى على هاتفك. وشاشة العلامات التي تستدعي العناية العاجلة تنقل كلام الدليل، ولا تشخّص.';
 
   @override
   String get onbNext => 'التالي';
@@ -614,13 +614,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get midasGradeI => 'إعاقة قليلة أو نادرة';
 
   @override
-  String get midasGradeII => 'خفيفة أو غير متكررة';
+  String get midasGradeII => 'إعاقة خفيفة أو غير متكررة';
 
   @override
-  String get midasGradeIII => 'متوسطة';
+  String get midasGradeIII => 'إعاقة متوسطة';
 
   @override
-  String get midasGradeIV => 'شديدة';
+  String get midasGradeIV => 'إعاقة شديدة';
 
   @override
   String get midasSave => 'حفظ الدرجة';

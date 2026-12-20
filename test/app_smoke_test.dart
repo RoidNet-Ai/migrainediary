@@ -63,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Page one: the gesture, then the duration, then privacy.
-    expect(find.text('نوبة واحدة، بلمسة'), findsOneWidget);
+    expect(find.text('لمسة واحدة تبدأ النوبة'), findsOneWidget);
     await tester.tap(find.text('التالي'));
     await tester.pumpAndSettle();
     expect(find.text('ثمانية أسابيع، ثم تقرير'), findsOneWidget);
