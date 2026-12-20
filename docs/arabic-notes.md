@@ -33,3 +33,15 @@ read".
 ## Open items
 None left open. lib/l10n/app_localizations_ar.dart is GENERATED from
 lib/l10n/app_ar.arb: change the ARB and regenerate, do not hand-edit the Dart.
+
+## How much was looked at
+
+55 pairs were extracted and compared against their English. The app has 603
+Arabic strings across its source, of which 232 are entries in
+`lib/l10n/app_ar.arb` - the file that holds the app's own copy - and 249 are the
+generated `app_localizations_ar.dart` that mirrors it. So the extractor paired
+55 of the 232 ARB entries: under a quarter of this app's copy was compared, and
+nothing outside the pair set was read at all.
+
+That is the weakest coverage of the health apps and it should be read as a gap,
+not as a clean result.
