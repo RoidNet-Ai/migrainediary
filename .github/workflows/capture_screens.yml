@@ -35,9 +35,11 @@ jobs:
         run: flutter test --update-goldens test/capture_screens_test.dart
 
       - name: List captures
+        if: always()
         run: find store/raw-captures -name '*.png' | sort
 
       - name: Upload captures
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: migrainediary-raw-captures
