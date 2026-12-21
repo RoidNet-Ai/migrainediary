@@ -66,13 +66,23 @@ class AdsInit {
     }
     try {
       final consent = Completer<void>();
-      await ConsentInformation.instance.requestConsentInfoUpdate(
-        ConsentRequestParameters(),
+      // requestConsentInfoUpdate is void; a missing/failed channel reports
+      // through the zone, so guard it or widget tests see an unhandled error.
+      runZonedGuarded(
         () {
-          if (!consent.isCompleted) consent.complete();
+          ConsentInformation.instance.requestConsentInfoUpdate(
+            ConsentRequestParameters(),
+            () {
+              if (!consent.isCompleted) consent.complete();
+            },
+            (FormError e) {
+              error = e.message;
+              if (!consent.isCompleted) consent.complete();
+            },
+          );
         },
-        (FormError e) {
-          error = e.message;
+        (Object e, StackTrace st) {
+          error = '$e';
           if (!consent.isCompleted) consent.complete();
         },
       );
