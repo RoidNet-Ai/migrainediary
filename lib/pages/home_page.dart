@@ -36,11 +36,6 @@ class HomePage extends ConsumerWidget {
                 color: theme.colorScheme.error),
             onPressed: () => context.push('/redflags'),
           ),
-          IconButton(
-            tooltip: l10n.settings,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push('/settings'),
-          ),
           const SizedBox(width: Gap.s),
         ],
       ),
