@@ -21,7 +21,6 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final settings = ref.watch(settingsProvider);
     final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final async = ref.watch(diaryProvider);
     final theme = Theme.of(context);
