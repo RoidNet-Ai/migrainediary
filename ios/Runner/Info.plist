@@ -159,6 +159,8 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Use the camera only when you tap to add a photo. Your diary stays on your phone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a backup file or photo only when you tap import. Your diary stays on your phone.</string>
 	<key>UILaunchStoryboardName</key>
