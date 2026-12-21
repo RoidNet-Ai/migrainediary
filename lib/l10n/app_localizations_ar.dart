@@ -404,6 +404,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsMenstrual => 'تتبّع العلاقة بالدورة الشهرية';
 
   @override
+  String get settingsMenstrualBody =>
+      'عندما يكون هذا الخيار يعمل، يسألك كل إدخال نوبة عن علاقتها بالدورة الشهرية. ثم يعرض تقرير الطبيب النمط. بياناتك تبقى على هاتفك.';
+
+  @override
+  String get menstrualHint =>
+      'اختر الأقرب. يمكنك تغييره لاحقًا عند تعديل الإدخال.';
+
+  @override
   String get settingsData => 'البيانات';
 
   @override
