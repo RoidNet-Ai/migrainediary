@@ -29,7 +29,7 @@ on:
       build_number:
         description: 'CFBundleVersion (build number; pubspec 1.0.0+3, build 3 rejected by Apple 90683)'
         required: false
-        default: '4'
+        default: '5'
       upload:
         description: 'Upload to ASC/TestFlight after building (false: build + verify only)'
         type: boolean
