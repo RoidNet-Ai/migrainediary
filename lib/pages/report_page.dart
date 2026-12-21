@@ -47,7 +47,6 @@ class _ReportPageState extends ConsumerState<ReportPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final settings = ref.watch(settingsProvider);
     final effectiveArabic = Localizations.localeOf(context).languageCode == 'ar';
     final async = ref.watch(diaryProvider);
     return Scaffold(
