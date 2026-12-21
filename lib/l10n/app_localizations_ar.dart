@@ -819,7 +819,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderTitle => 'مذكرة الصداع النصفي';
 
   @override
-  String get reminderBody => 'سجّل يومك: نوبة أو لا، والدواء إن تناولته.';
+  String get reminderBody => 'سجّل يومك: نوبة أم لا، والدواء إن تناولته.';
 
   @override
   String get reminderPermissionOff =>
