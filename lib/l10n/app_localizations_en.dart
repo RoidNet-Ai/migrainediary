@@ -860,4 +860,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adLabel => 'Ad';
+
+  @override
+  String get homeTab => 'Home';
 }
