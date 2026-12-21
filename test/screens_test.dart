@@ -307,7 +307,11 @@ void main() {
           // be scrolled before the row is on screen to tap.
           await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
           await t.pumpAndSettle();
-          await t.scrollUntilVisible(find.text(l['sources']!).first, 200);
+          for (var i = 0; i < 6 && find.text(l['sources']!).evaluate().isEmpty; i++) {
+            await t.drag(find.byType(ListView).last, const Offset(0, -500));
+            await t.pumpAndSettle();
+          }
+          await t.ensureVisible(find.text(l['sources']!).first);
           await t.pumpAndSettle();
           await t.tap(find.text(l['sources']!).first);
         }));
@@ -382,7 +386,11 @@ void main() {
         go: (t, l) async {
           await t.tap(find.byIcon(Icons.settings_outlined));
           await t.pumpAndSettle();
-          await t.scrollUntilVisible(find.text(l['sources']!).first, 200);
+          for (var i = 0; i < 6 && find.text(l['sources']!).evaluate().isEmpty; i++) {
+            await t.drag(find.byType(ListView).last, const Offset(0, -500));
+            await t.pumpAndSettle();
+          }
+          await t.ensureVisible(find.text(l['sources']!).first);
           await t.pumpAndSettle();
           await t.tap(find.text(l['sources']!).first);
         }));
