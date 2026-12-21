@@ -1,0 +1,27 @@
+name: Update goldens
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  goldens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test --update-goldens test/screens_test.dart
+      - name: Commit updated goldens
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add test/goldens
+          git diff --cached --quiet && echo "no golden changes" && exit 0
+          git commit -m "test: update goldens for prepared design"
+          git push
