@@ -1,0 +1,46 @@
+name: Raw store captures
+
+# Manual capture run: renders the real screens 1-10 (EN/AR, phone/iPad)
+# from test/capture_screens_test.dart with a seeded filled diary and
+# uploads the PNGs as an artifact. No signing, no store upload.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  FLUTTER_NO_INTERACTIVE: true
+
+jobs:
+  captures:
+    name: Capture raw screens
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Render captures
+        run: flutter test --update-goldens test/capture_screens_test.dart
+
+      - name: List captures
+        run: find store/raw-captures -name '*.png' | sort
+
+      - name: Upload captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: migrainediary-raw-captures
+          path: store/raw-captures/**
+          if-no-files-found: error
+          retention-days: 14
