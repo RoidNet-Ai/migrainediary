@@ -9,7 +9,9 @@ import 'package:migraine_diary/app.dart';
 import 'package:migraine_diary/data/repository.dart';
 import 'package:migraine_diary/data/store.dart';
 import 'package:migraine_diary/monetization/purchases.dart';
+import 'package:migraine_diary/l10n/app_localizations.dart';
 import 'package:migraine_diary/ui/clock.dart';
+import 'package:migraine_diary/ui/widgets.dart';
 
 /// Raw store captures for the designer (Omar, musa #29): the real screens
 /// 1-10 in the brief's order, English and Arabic, phone and iPad sizes,
@@ -228,18 +230,26 @@ void main() {
         await t.pumpAndSettle();
         await t.tap(find.byIcon(Icons.assignment_outlined));
         await t.pumpAndSettle();
-        // Answer every question: 3, 4, 5, 4, 2, then A 14, B 7.
+        // Answer every question: 3, 4, 5, 4, 2, then A 14, B 7. Each
+        // plus is found inside its own question card: the lazy list
+        // unbuilds cards above the fold, so a plain index finder breaks.
         const answers = [3, 4, 5, 4, 2, 14, 7];
+        final loc = lookupAppLocalizations(
+            Locale(l['next'] == 'Next' ? 'en' : 'ar'));
+        final questions = [
+          loc.midasQ1, loc.midasQ2, loc.midasQ3, loc.midasQ4, loc.midasQ5,
+          loc.midasQA, loc.midasQB,
+        ];
         for (var q = 0; q < answers.length; q++) {
-          // The lazy list builds only the visible question cards, so an
-          // index finder for a later card throws until it is scrolled in.
-          for (var i = 0;
-              i < 12 && find.byIcon(Icons.add).evaluate().length <= q;
-              i++) {
-            await t.drag(find.byType(ListView).first, const Offset(0, -400));
-            await t.pumpAndSettle();
-          }
-          final plus = find.byIcon(Icons.add).at(q);
+          await t.scrollUntilVisible(find.text(questions[q]), 300,
+              scrollable: find.byType(Scrollable).first);
+          await t.pumpAndSettle();
+          final plus = find.descendant(
+            of: find.ancestor(
+                of: find.text(questions[q]),
+                matching: find.byType(SectionCard)),
+            matching: find.byIcon(Icons.add),
+          );
           await t.ensureVisible(plus);
           await t.pumpAndSettle();
           for (var n = 0; n < answers[q]; n++) {
