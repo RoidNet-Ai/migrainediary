@@ -74,7 +74,7 @@ void main() {
         'version': 1,
         'settings': {
           'arabic': arabic,
-          'trackMenstrual': true,
+          'trackMenstrual': false,
           'localeChosen': true,
           'onboarded': onboarded,
         },
@@ -177,7 +177,7 @@ void main() {
           'report': 'التقرير',
           'recent': 'أحدث الإدخالات',
           'analysis': 'التحليل',
-          'triggers': 'المحفزات المحتملة',
+          'medicines': 'الأدوية المتناولة',
           'next': 'التالي',
         }
       : {
@@ -185,7 +185,7 @@ void main() {
           'report': 'Report',
           'recent': 'Recent entries',
           'analysis': 'Analysis',
-          'triggers': 'Possible triggers',
+          'medicines': 'Medicines taken',
           'next': 'Next',
         };
 
@@ -263,10 +263,14 @@ void main() {
         await t.pumpAndSettle();
       case 9:
         await openEntry(t, l);
-        await t.scrollUntilVisible(find.text(l['triggers']!), 300,
+        // Anchor on the medicines card so medicine, triggers and notes
+        // all fit the frame with nothing cropped at the top.
+        await t.scrollUntilVisible(find.text(l['medicines']!), 300,
             scrollable: find.byType(Scrollable).first);
         await t.pumpAndSettle();
-        await t.drag(find.byType(ListView).first, const Offset(0, -260));
+        await t.ensureVisible(find.text(l['medicines']!));
+        await t.pumpAndSettle();
+        await t.drag(find.byType(ListView).first, const Offset(0, -30));
         await t.pumpAndSettle();
       case 10:
         await t.tap(find.text(l['next']!));
