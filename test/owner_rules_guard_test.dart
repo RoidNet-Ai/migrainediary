@@ -24,7 +24,7 @@ void main() {
 
   test('ios privacy: 9 types, no tracking, no usage description', () {
     final manifest = read('ios/Runner/PrivacyInfo.xcprivacy');
-    expect('NSPrivacyCollectedDataType>'.allMatches(manifest).length,
+    expect('<key>NSPrivacyCollectedDataType</key>'.allMatches(manifest).length,
         greaterThanOrEqualTo(9));
     expect(manifest, contains('<key>NSPrivacyTracking</key>'));
     final plist = read('ios/Runner/Info.plist');
