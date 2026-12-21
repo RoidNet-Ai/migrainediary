@@ -231,9 +231,16 @@ void main() {
         // Answer every question: 3, 4, 5, 4, 2, then A 14, B 7.
         const answers = [3, 4, 5, 4, 2, 14, 7];
         for (var q = 0; q < answers.length; q++) {
+          // The lazy list builds only the visible question cards, so an
+          // index finder for a later card throws until it is scrolled in.
+          for (var i = 0;
+              i < 12 && find.byIcon(Icons.add).evaluate().length <= q;
+              i++) {
+            await t.drag(find.byType(ListView).first, const Offset(0, -400));
+            await t.pumpAndSettle();
+          }
           final plus = find.byIcon(Icons.add).at(q);
-          await t.scrollUntilVisible(plus, 300,
-              scrollable: find.byType(Scrollable).first);
+          await t.ensureVisible(plus);
           await t.pumpAndSettle();
           for (var n = 0; n < answers[q]; n++) {
             await t.tap(plus);
