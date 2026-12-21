@@ -27,8 +27,11 @@ adb shell input keyevent HOME; sleep 2; shot 00_launcher
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
 shot 01_first_launch; dump 01_first_launch
 # Onboarding: tap Start/Skip/Next as present
+# Flutter semantics may not expose text to uiautomator; coordinate fallback
+# taps Skip (top corner) then Next (bottom button) through onboarding.
+adb shell input tap 125 215; sleep 2
 for i in 1 2 3 4; do
-  tap_text "Skip" || tap_text "Next" || tap_text "Start" || tap_text "تخطي" || tap_text "التالي" || tap_text "ابدأ" || break
+  tap_text "Skip" || tap_text "Next" || tap_text "Start" || adb shell input tap 540 2220
   sleep 2
 done
 shot 02_home; dump 02_home
