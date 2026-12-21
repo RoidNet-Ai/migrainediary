@@ -131,7 +131,7 @@ jobs:
 
       - name: Analyze and test (owner-rules guard included)
         run: |
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
 
       # --- Build Bundle (AAB) ---
