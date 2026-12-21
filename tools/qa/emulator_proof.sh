@@ -52,6 +52,28 @@ shot 09_resume; dump 09_resume
 adb shell am force-stop "$PKG"; sleep 1
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
 shot 10_relaunch; dump 10_relaunch
+
+# Dark mode + language + menstrual proof (2026-12-21 feedback fixes).
+# Best-effort taps; screenshots are the evidence, inspected by a human.
+adb shell cmd uimode night yes; sleep 2
+adb shell am force-stop "$PKG"; sleep 1
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
+shot 11_dark_home_en; dump 11_dark_home_en; note "NOTE dark home EN shot 11"
+adb shell input tap 945 2280; sleep 3; shot 12_dark_settings_en; dump 12_dark_settings_en
+tap_text "العربية" || true; sleep 3; shot 13_dark_settings_ar; dump 13_dark_settings_ar
+adb shell input tap 945 2280; sleep 3; shot 14_dark_home_ar; dump 14_dark_home_ar; note "NOTE dark home AR shot 14"
+adb shell input tap 135 2280; sleep 3
+tap_text "English" || true; sleep 3; shot 15_settings_en_again
+adb shell cmd uimode night no; sleep 2
+adb shell am force-stop "$PKG"; sleep 1
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
+shot 16_light_home_en; dump 16_light_home_en; note "NOTE light home EN shot 16"
+tap_text "Start an attack" || true; sleep 3
+adb shell input swipe 540 1800 540 600 400; sleep 2
+adb shell input swipe 540 1800 540 600 400; sleep 2
+adb shell input swipe 540 1800 540 600 400; sleep 2
+shot 17_entry_menstrual_en; dump 17_entry_menstrual_en; note "NOTE entry menstrual shot 17"
+adb shell input keyevent BACK; sleep 2
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null || true
 grep -E "Ads: (banner|interstitial|native|rewarded|appopen) (loaded|shown|failed|earned)|AdsInit:" "$OUT/logcat.txt" | tail -n 40 | tee -a "$SUMMARY" || true
 if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then note "FAIL fatal exception in logcat"; else note "PASS no FATAL EXCEPTION"; fi
