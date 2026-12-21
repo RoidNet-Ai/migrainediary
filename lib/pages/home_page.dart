@@ -58,7 +58,7 @@ class HomePage extends ConsumerWidget {
             },
             destinations: [
               NavigationDestination(
-                  icon: const Icon(Icons.home_outlined), label: l10n.appName),
+                  icon: const Icon(Icons.home_outlined), label: l10n.homeTab),
               NavigationDestination(
                   icon: const Icon(Icons.calendar_month_outlined),
                   label: l10n.viewCalendar),
