@@ -1518,6 +1518,8 @@ abstract class AppLocalizations {
   String get rateApp;
 
   String get adLabel;
+
+  String get homeTab;
 }
 
 class _AppLocalizationsDelegate
