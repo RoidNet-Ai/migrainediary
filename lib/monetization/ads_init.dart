@@ -66,7 +66,7 @@ class AdsInit {
     }
     try {
       final consent = Completer<void>();
-      ConsentInformation.instance.requestConsentInfoUpdate(
+      await ConsentInformation.instance.requestConsentInfoUpdate(
         ConsentRequestParameters(),
         () {
           if (!consent.isCompleted) consent.complete();
