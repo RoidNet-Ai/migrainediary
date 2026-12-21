@@ -141,6 +141,13 @@ class DiarySettings {
   /// to something else.
   final bool localeChosen;
 
+  /// The language the UI is actually showing: the chosen one, or the
+  /// phone's until a choice is made. Settings must show THIS as selected,
+  /// otherwise Arabic looks already picked on an English phone and tapping
+  /// it fires no change.
+  bool effectiveArabic(String phoneLanguageCode) =>
+      localeChosen ? arabic : phoneLanguageCode == 'ar';
+
   /// Whether the three intro pages have been seen.
   final bool onboarded;
 

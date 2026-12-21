@@ -184,7 +184,7 @@ class _TapArt extends StatelessWidget {
           height: 150,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: scheme.primary,
+            color: heroCardColor(scheme),
             boxShadow: [
               BoxShadow(
                 color: scheme.primary.withValues(alpha: 0.28),
@@ -252,7 +252,7 @@ class _PrivateArt extends StatelessWidget {
         width: 118,
         height: 190,
         decoration: BoxDecoration(
-          color: scheme.primary,
+          color: heroCardColor(scheme),
           borderRadius: BorderRadius.circular(22),
           boxShadow: [
             BoxShadow(

@@ -62,7 +62,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsProvider);
-    final arabic = settings.arabic;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -226,16 +226,25 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             const SizedBox(height: 12),
             SectionCard(
               title: l10n.menstrual,
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final link in MenstrualLink.values)
-                    ChoiceChip(
-                      label: Text(_menstrualLabel(l10n, link)),
-                      selected: _menstrual == link,
-                      onSelected: (_) => setState(() => _menstrual = link),
-                    ),
+                  Text(l10n.menstrualHint,
+                      style: theme.textTheme.bodySmall),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final link in MenstrualLink.values)
+                        ChoiceChip(
+                          label: Text(_menstrualLabel(l10n, link)),
+                          selected: _menstrual == link,
+                          onSelected: (_) =>
+                              setState(() => _menstrual = link),
+                        ),
+                    ],
+                  ),
                 ],
               ),
             ),

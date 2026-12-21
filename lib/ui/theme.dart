@@ -8,6 +8,15 @@ const Color _seed = Color(0xFF2B4A73);
 const Color _surfaceTint = Color(0xFFF4F6FA);
 const Color accentCoral = Color(0xFFE06C5F);
 
+/// Background for the deep-blue cards that carry white text (home hero,
+/// MIDAS result, onboarding art). In dark mode scheme.primary is a pale
+/// blue, so white text on it is unreadable; use a deep navy there.
+/// Light mode is unchanged.
+Color heroCardColor(ColorScheme scheme) =>
+    scheme.brightness == Brightness.dark
+        ? const Color(0xFF1D3557)
+        : scheme.primary;
+
 /// Spacing steps. Every gap in the app comes from here.
 class Gap {
   static const double xs = 4;

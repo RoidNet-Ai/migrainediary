@@ -833,6 +833,18 @@ abstract class AppLocalizations {
   /// **'Track the link to my period'**
   String get settingsMenstrual;
 
+  /// No description provided for @settingsMenstrualBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When this is on, each attack entry asks how it relates to your period. The doctor report then shows the pattern. Your data stays on your phone.'**
+  String get settingsMenstrualBody;
+
+  /// No description provided for @menstrualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the closest one. You can change it later when you edit the entry.'**
+  String get menstrualHint;
+
   /// No description provided for @settingsData.
   ///
   /// In en, this message translates to:

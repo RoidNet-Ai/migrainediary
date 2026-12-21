@@ -168,6 +168,8 @@
   "settingsArabic": "العربية",
   "settingsEnglish": "English",
   "settingsMenstrual": "Track the link to my period",
+  "settingsMenstrualBody": "When this is on, each attack entry asks how it relates to your period. The doctor report then shows the pattern. Your data stays on your phone.",
+  "menstrualHint": "Pick the closest one. You can change it later when you edit the entry.",
   "settingsData": "Data",
   "deleteAll": "Delete all entries",
   "deleteAllTitle": "Delete every entry?",

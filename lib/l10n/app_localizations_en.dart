@@ -411,6 +411,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMenstrual => 'Track the link to my period';
 
   @override
+  String get settingsMenstrualBody =>
+      'When this is on, each attack entry asks how it relates to your period. The doctor report then shows the pattern. Your data stays on your phone.';
+
+  @override
+  String get menstrualHint =>
+      'Pick the closest one. You can change it later when you edit the entry.';
+
+  @override
   String get settingsData => 'Data';
 
   @override
