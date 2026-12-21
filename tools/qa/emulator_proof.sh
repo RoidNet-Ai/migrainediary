@@ -60,15 +60,16 @@ adb shell am force-stop "$PKG"; sleep 1
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
 shot 11_dark_home_en; dump 11_dark_home_en; note "NOTE dark home EN shot 11"
 adb shell input tap 945 2280; sleep 3; shot 12_dark_settings_en; dump 12_dark_settings_en
-tap_text "العربية" || true; sleep 3; shot 13_dark_settings_ar; dump 13_dark_settings_ar
-adb shell input tap 945 2280; sleep 3; shot 14_dark_home_ar; dump 14_dark_home_ar; note "NOTE dark home AR shot 14"
-adb shell input tap 135 2280; sleep 3
-tap_text "English" || true; sleep 3; shot 15_settings_en_again
+adb shell input tap 300 660; sleep 3; shot 13_dark_settings_ar; dump 13_dark_settings_ar
+adb shell input tap 1000 200; sleep 3; shot 14_dark_home_ar; dump 14_dark_home_ar; note "NOTE dark home AR shot 14"
+adb shell input tap 135 2280; sleep 3; shot 14b_dark_settings_ar2
+adb shell input tap 780 800; sleep 3; shot 15_settings_en_again; dump 15_settings_en_again
+adb shell input tap 80 200; sleep 2
 adb shell cmd uimode night no; sleep 2
 adb shell am force-stop "$PKG"; sleep 1
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
 shot 16_light_home_en; dump 16_light_home_en; note "NOTE light home EN shot 16"
-tap_text "Start an attack" || true; sleep 3
+adb shell input tap 340 850; sleep 4; shot 16b_entry_top
 adb shell input swipe 540 1800 540 600 400; sleep 2
 adb shell input swipe 540 1800 540 600 400; sleep 2
 adb shell input swipe 540 1800 540 600 400; sleep 2
