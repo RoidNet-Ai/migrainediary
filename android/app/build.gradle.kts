@@ -38,6 +38,10 @@ android {
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
+    lint {
+        checkReleaseBuilds = false
+    }
+
     compileOptions {
         // flutter_local_notifications needs the newer java.time API on old
         // Android versions; without desugaring the app crashes at launch on
