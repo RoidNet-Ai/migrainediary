@@ -27,7 +27,10 @@ adb shell input keyevent HOME; sleep 2; shot 00_launcher
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
 shot 01_first_launch; dump 01_first_launch
 # Onboarding: tap Start/Skip/Next as present
-for t in Start Skip Next "ابدأ" "تخطي" "التالي"; do tap_text "$t" && sleep 2; done
+for i in 1 2 3 4; do
+  tap_text "Skip" || tap_text "Next" || tap_text "Start" || tap_text "تخطي" || tap_text "التالي" || tap_text "ابدأ" || break
+  sleep 2
+done
 shot 02_home; dump 02_home
 # Scroll home: native ad + rewarded entry
 adb shell input swipe 540 1600 540 700 400; sleep 3; shot 03_home_scroll; dump 03_home_scroll
