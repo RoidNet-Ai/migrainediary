@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Migraine Diary";
 "CFBundleName" = "Migraine Diary";
+"NSPhotoLibraryUsageDescription" = "Choose a backup file or photo only when you tap import. Your diary stays on your phone.";

@@ -1,7 +1,7 @@
 name: iOS publish (build + upload to ASC/TestFlight, no submission)
 
 # Builds the iOS release on a macOS runner and uploads it to App Store
-# Connect / TestFlight, attached to version 1.0 with releaseType MANUAL.
+# Connect / TestFlight, attached to version 1.0 with releaseType AFTER_APPROVAL (automatic).
 # It NEVER submits for review; submission is a separate decision after
 # Muhammad's test.
 #
@@ -27,9 +27,9 @@ on:
         required: false
         default: '1.0'
       build_number:
-        description: 'CFBundleVersion (build number; pubspec is 1.0.0+3)'
+        description: 'CFBundleVersion (build number; pubspec 1.0.0+3, build 3 rejected by Apple 90683)'
         required: false
-        default: '3'
+        default: '4'
       upload:
         description: 'Upload to ASC/TestFlight after building (false: build + verify only)'
         type: boolean
