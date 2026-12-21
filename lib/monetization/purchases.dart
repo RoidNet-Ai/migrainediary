@@ -37,11 +37,11 @@ class PurchasesService {
   /// A dart-define can still override them in CI.
   static const String _androidKey = String.fromEnvironment(
     'RC_ANDROID_KEY',
-    defaultValue: '',
+    defaultValue: 'goog_OydptinrorQZyHxhnnmFTrlQlBD',
   );
   static const String _iosKey = String.fromEnvironment(
     'RC_IOS_KEY',
-    defaultValue: '',
+    defaultValue: 'appl_xCOwVvjksVOCEImofsZRAhNqYEp',
   );
 
   static String get _key =>
