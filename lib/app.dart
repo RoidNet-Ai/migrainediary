@@ -118,7 +118,7 @@ class _MigraineAppState extends ConsumerState<MigraineApp>
       final data = await ref.read(diaryProvider.future);
       if (!data.settings.reminderEnabled) return;
       final l10n =
-          lookupAppLocalizations(Locale(data.settings.arabic ? 'ar' : 'en'));
+          lookupAppLocalizations(Locale(data.settings.effectiveArabic(WidgetsBinding.instance.platformDispatcher.locale.languageCode) ? 'ar' : 'en'));
       await ref.read(remindersProvider).scheduleDaily(
             minutes: data.settings.reminderMinutes,
             title: l10n.reminderTitle,
@@ -135,9 +135,8 @@ class _MigraineAppState extends ConsumerState<MigraineApp>
     // Until the person picks a language, follow the phone. An Arabic phone
     // opens in Arabic; a Turkish or English phone opens in English rather than
     // in a language its owner did not choose.
-    final arabic = settings.localeChosen
-        ? settings.arabic
-        : WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'ar';
+    final arabic = settings.effectiveArabic(
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode);
     final locale = Locale(arabic ? 'ar' : 'en');
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,
