@@ -22,7 +22,7 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsProvider);
-    final arabic = settings.arabic;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final async = ref.watch(diaryProvider);
     final theme = Theme.of(context);
 
@@ -228,7 +228,7 @@ class _Hero extends StatelessWidget {
     final scheme = theme.colorScheme;
     final ink = Colors.white;
     return Card(
-      color: scheme.primary,
+      color: heroCardColor(scheme),
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
@@ -318,7 +318,7 @@ class _Hero extends StatelessWidget {
                   child: FilledButton.icon(
                     style: FilledButton.styleFrom(
                       backgroundColor: ink,
-                      foregroundColor: scheme.primary,
+                      foregroundColor: heroCardColor(scheme),
                     ),
                     onPressed: onStart,
                     icon: const Icon(Icons.add_alert_outlined),
@@ -567,6 +567,13 @@ class _AttackTile extends StatelessWidget {
 
 Color _severityColor(BuildContext context, int severity) {
   final scheme = Theme.of(context).colorScheme;
+  // The number on the disc is white, so dark mode needs deep fills:
+  // tertiary/primary are pale there and the number would vanish.
+  if (scheme.brightness == Brightness.dark) {
+    if (severity <= 3) return const Color(0xFF14532D);
+    if (severity <= 6) return heroCardColor(scheme);
+    return const Color(0xFF9C2B1E);
+  }
   if (severity <= 3) return scheme.tertiary;
   if (severity <= 6) return scheme.primary;
   return accentCoral;
