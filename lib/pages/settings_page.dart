@@ -32,6 +32,10 @@ class SettingsPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(diaryProvider.notifier);
+    // Show the language on screen as selected, not the stored default:
+    // on an English phone Arabic was pre-ticked and tapping it did nothing.
+    final effectiveArabic = settings.effectiveArabic(
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings)),
@@ -67,7 +71,7 @@ class SettingsPage extends ConsumerWidget {
                 RadioListTile<bool>(
                   contentPadding: EdgeInsets.zero,
                   value: true,
-                  groupValue: settings.arabic,
+                  groupValue: effectiveArabic,
                   title: Text(l10n.settingsArabic),
                   onChanged: (v) => notifier.updateSettings(
                       settings.copyWith(arabic: v ?? true, localeChosen: true)),
@@ -75,7 +79,7 @@ class SettingsPage extends ConsumerWidget {
                 RadioListTile<bool>(
                   contentPadding: EdgeInsets.zero,
                   value: false,
-                  groupValue: settings.arabic,
+                  groupValue: effectiveArabic,
                   title: Text(l10n.settingsEnglish),
                   onChanged: (v) => notifier.updateSettings(
                       settings.copyWith(arabic: v ?? false, localeChosen: true)),
@@ -88,6 +92,8 @@ class SettingsPage extends ConsumerWidget {
             child: SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.settingsMenstrual),
+              subtitle: Text(l10n.settingsMenstrualBody,
+                  style: Theme.of(context).textTheme.bodySmall),
               value: settings.trackMenstrual,
               onChanged: (v) => notifier
                   .updateSettings(settings.copyWith(trackMenstrual: v)),
@@ -138,12 +144,12 @@ class SettingsPage extends ConsumerWidget {
                   children: [
                     TextButton(
                       onPressed: () => launchUrl(
-                          Uri.parse(AppConfig.privacy(settings.arabic))),
+                          Uri.parse(AppConfig.privacy(effectiveArabic))),
                       child: Text(l10n.privacyPolicy),
                     ),
                     TextButton(
                       onPressed: () => launchUrl(
-                          Uri.parse(AppConfig.terms(settings.arabic))),
+                          Uri.parse(AppConfig.terms(effectiveArabic))),
                       child: Text(l10n.termsOfUse),
                     ),
                   ],
@@ -517,7 +523,7 @@ class _ContactSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final arabic = ref.watch(settingsProvider).arabic;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final emailTile = ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.mail_outline),
