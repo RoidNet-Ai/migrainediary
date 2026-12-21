@@ -27,9 +27,9 @@ on:
         required: false
         default: '1.0'
       build_number:
-        description: 'CFBundleVersion (build number; pubspec is 1.0.0+9)'
+        description: 'CFBundleVersion (build number; pubspec is 1.0.0+3)'
         required: false
-        default: '9'
+        default: '3'
       upload:
         description: 'Upload to ASC/TestFlight after building (false: build + verify only)'
         type: boolean
@@ -249,7 +249,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$BUNDLE_ID"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "$BUILD_NAME"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "ca-app-pub-1953373847953177~6449932542"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "ca-app-pub-1953373847953177~6176779424"
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
           # No-tracking proof on the exact IPA (build 8 defect: a leftover
           # NSUserTrackingUsageDescription made ASC demand tracking types).
