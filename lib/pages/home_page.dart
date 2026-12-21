@@ -7,6 +7,7 @@ import '../data/repository.dart';
 import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
 import '../monetization/ad_slots.dart';
+import '../monetization/purchases.dart';
 import '../ui/clock.dart';
 import '../ui/art.dart';
 import '../ui/fmt.dart';
@@ -43,7 +44,34 @@ class HomePage extends ConsumerWidget {
           const SizedBox(width: Gap.s),
         ],
       ),
-      bottomNavigationBar: const AdFooter(),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const AdFooter(),
+          NavigationBar(
+            height: 60,
+            selectedIndex: 0,
+            onDestinationSelected: (i) {
+              if (i == 1) context.push('/calendar');
+              if (i == 2) context.push('/report');
+              if (i == 3) context.push('/settings');
+            },
+            destinations: [
+              NavigationDestination(
+                  icon: const Icon(Icons.home_outlined), label: l10n.appName),
+              NavigationDestination(
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: l10n.viewCalendar),
+              NavigationDestination(
+                  icon: const Icon(Icons.description_outlined),
+                  label: l10n.reportTitle),
+              NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  label: l10n.settings),
+            ],
+          ),
+        ],
+      ),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
@@ -104,6 +132,39 @@ class HomePage extends ConsumerWidget {
                 onCalendar: () => context.push('/calendar'),
                 onReport: () => context.push('/report'),
               ),
+              const SizedBox(height: Gap.m),
+              ValueListenableBuilder<bool>(
+                valueListenable: PurchasesService.supporter,
+                builder: (context, supporter, _) => supporter
+                    ? const SizedBox.shrink()
+                    : SectionCard(
+                        title: l10n.rewardedTitle,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l10n.rewardedBody),
+                            const SizedBox(height: Gap.s),
+                            FilledButton.icon(
+                              onPressed: () async {
+                                final ok = await RewardedAds.show();
+                                if (!context.mounted) return;
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(ok
+                                        ? l10n.rewardedThanks
+                                        : l10n.rewardedFailed),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.play_circle_outline),
+                              label: Text(l10n.rewardedButton),
+                            ),
+                          ],
+                        ),
+                      ),
+              ),
+              const SizedBox(height: Gap.m),
+              const NativeAdCard(),
               if (attacks.isNotEmpty) ...[
               const SizedBox(height: Gap.xl),
               Row(

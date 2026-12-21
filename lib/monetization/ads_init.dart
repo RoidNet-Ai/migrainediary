@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
+import 'ad_slots.dart';
 
 /// How far the ads path got. The app asks for an ad only in [AdsState.ready].
 enum AdsState { unconfigured, consentFailed, consentDenied, initFailed, ready }
@@ -101,8 +102,19 @@ class AdsInit {
       });
       await init.future;
 
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(
+          maxAdContentRating: MaxAdContentRating.pg,
+          tagForChildDirectedTreatment:
+              TagForChildDirectedTreatment.unspecified,
+          tagForUnderAgeOfConsent: TagForUnderAgeOfConsent.unspecified,
+        ),
+      );
       state = AdsState.ready;
       adsReady.value = true;
+      FullscreenAds.preload();
+      RewardedAds.preload();
+      AppOpenAds.preload();
     } catch (e) {
       error = '$e';
       state = AdsState.initFailed;

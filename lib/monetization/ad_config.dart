@@ -2,25 +2,26 @@ import 'package:flutter/foundation.dart';
 
 /// The AdMob identifiers this app is wired to.
 ///
-/// Nothing is hardcoded. Every id arrives at build time as a `--dart-define`
-/// value (see `.github/workflows/apk.yml`), using the same variable names the
-/// rest of the fleet uses. An id that is missing or malformed turns that
-/// format off, rather than shipping a build that looks wired and earns
-/// nothing. Each format is judged on its own: one missing unit never disables
-/// the others.
+/// The real ids of this app's own AdMob records (Android and iOS, verified
+/// live 2026-12-21, five units each) are pinned as defaults. A
+/// `--dart-define` with the fleet variable names can still override them.
+/// An id that is missing or malformed turns that format off, rather than
+/// shipping a build that looks wired and earns nothing. Each format is
+/// judged on its own: one missing unit never disables the others.
 ///
 /// Two fleet-wide switches ride along:
 ///  * [captureMode] keeps ads off entirely, so a store screenshot can never
 ///    carry one.
-///  * [proofMode] accepts Google's test publisher id, so a proof build can be
-///    seen working without a real AdMob record. A store build never sets it.
+///  * [proofMode] accepts Google's test publisher id, so a proof build can
+///    be seen working. It is compiled out of release builds
+///    (`!kReleaseMode`), so a store build never uses a test id.
 class AdConfig {
   AdConfig._();
 
   /// Google's test publisher. Real ids never start with this.
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
-  /// Test unit ids, used only when [proofMode] is on.
+  /// Test unit ids, used only when [proofMode] is on (never in release).
   static const String _testBanner = 'ca-app-pub-3940256099942544/6300978111';
   static const String _testInterstitial =
       'ca-app-pub-3940256099942544/1033173712';
@@ -37,46 +38,56 @@ class AdConfig {
 
   static const String _androidAppId = String.fromEnvironment(
     'ADMOB_APP_ID_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177~7416196139',
   );
-  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
+  static const String _iosAppId = String.fromEnvironment(
+    'ADMOB_APP_ID_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177~6176779424',
+  );
 
   static const String _androidBanner = String.fromEnvironment(
     'ADMOB_BANNER_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/6368351114',
   );
-  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
+  static const String _iosBanner = String.fromEnvironment(
+    'ADMOB_BANNER_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/2495041944',
+  );
 
   static const String _androidInterstitial = String.fromEnvironment(
     'ADMOB_INTERSTITIAL_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/6424191432',
   );
   static const String _iosInterstitial = String.fromEnvironment(
     'ADMOB_INTERSTITIAL_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/8611371078',
   );
 
   static const String _androidNative = String.fromEnvironment(
     'ADMOB_NATIVE_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/6288460060',
   );
-  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
+  static const String _iosNative = String.fromEnvironment(
+    'ADMOB_NATIVE_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/5985207735',
+  );
 
   static const String _androidRewarded = String.fromEnvironment(
     'ADMOB_REWARDED_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/3742187771',
   );
   static const String _iosRewarded = String.fromEnvironment(
     'ADMOB_REWARDED_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/9980293060',
   );
 
-  // App-open is spelled two ways across the fleet. Both are read, canonical
-  // first, so a value set under either name is never silently ignored.
-  static const String _androidAppOpenCanonical = String.fromEnvironment(
+  static const String _androidAppOpen = String.fromEnvironment(
     'ADMOB_APP_OPEN_ANDROID',
+    defaultValue: 'ca-app-pub-1953373847953177/5111109762',
   );
-  static const String _androidAppOpenLegacy = String.fromEnvironment(
-    'ADMOB_APPOPEN_ANDROID',
-  );
-  static const String _iosAppOpenCanonical = String.fromEnvironment(
+  static const String _iosAppOpen = String.fromEnvironment(
     'ADMOB_APP_OPEN_IOS',
-  );
-  static const String _iosAppOpenLegacy = String.fromEnvironment(
-    'ADMOB_APPOPEN_IOS',
+    defaultValue: 'ca-app-pub-1953373847953177/6505925794',
   );
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
@@ -86,8 +97,10 @@ class AdConfig {
   static String get bannerUnitId =>
       _unit(isIos ? _iosBanner : _androidBanner, _testBanner);
 
-  static String get interstitialUnitId =>
-      _unit(isIos ? _iosInterstitial : _androidInterstitial, _testInterstitial);
+  static String get interstitialUnitId => _unit(
+        isIos ? _iosInterstitial : _androidInterstitial,
+        _testInterstitial,
+      );
 
   static String get nativeUnitId =>
       _unit(isIos ? _iosNative : _androidNative, _testNative);
@@ -95,16 +108,8 @@ class AdConfig {
   static String get rewardedUnitId =>
       _unit(isIos ? _iosRewarded : _androidRewarded, _testRewarded);
 
-  static String get appOpenUnitId => _unit(
-    isIos
-        ? (_iosAppOpenCanonical.isNotEmpty
-              ? _iosAppOpenCanonical
-              : _iosAppOpenLegacy)
-        : (_androidAppOpenCanonical.isNotEmpty
-              ? _androidAppOpenCanonical
-              : _androidAppOpenLegacy),
-    _testAppOpen,
-  );
+  static String get appOpenUnitId =>
+      _unit(isIos ? _iosAppOpen : _androidAppOpen, _testAppOpen);
 
   /// True when the app id and at least one unit id are usable.
   static bool get isConfigured =>
@@ -118,10 +123,11 @@ class AdConfig {
       appOpenUnitId.isNotEmpty;
 
   /// A unit id, or Google's test id in proof mode, or empty for off.
+  /// A real unit id must be a publisher id and never the test publisher.
   static String _unit(String value, String testValue) {
     if (proofMode) return testValue;
     if (value.isEmpty) return '';
-    if (!value.startsWith('$testPublisher/')) return '';
+    if (!value.startsWith('ca-app-pub-')) return '';
     if (value.startsWith(testPublisher)) return '';
     return value;
   }

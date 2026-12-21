@@ -158,10 +158,10 @@
   "notDiagnosis": "This app does not diagnose anything. It only keeps your record.",
   "sourcesTitle": "Sources",
   "sourceNice": "NICE CG150, Headaches in over 12s: diagnosis and management. Recommendations 1.1.1 and 1.1.4. Last updated 3 June 2025.",
-  "sourcePlay": "Google Play Health Content and Services policy: health apps declare their function and publish a privacy policy.",
+  "sourcePlay": "Health apps declare their function and publish a privacy policy.",
   "privacyTitle": "Your data",
   "privacyBody": "Everything you enter stays on this phone. No account, no cloud, no analytics. Nothing leaves the device unless you export it yourself. Ads are only requested after you consent, and supporting the app removes them for good.",
-  "privacyPolicyPending": "A privacy policy link for the store listing is still to be provided.",
+  "privacyPolicyPending": "Privacy policy: roidnet.com/links/app-privacy.html",
   "notMedicalDevice": "This app is not a medical device and does not diagnose, treat, cure or prevent any condition.",
   "consultDoctor": "Talk to a healthcare professional about your headaches.",
   "settingsLanguage": "Language",
@@ -383,5 +383,25 @@
   "reminderTime": "Reminder time",
   "reminderTitle": "Migraine diary",
   "reminderBody": "Log your day: an attack or not, and any medicine you took.",
-  "reminderPermissionOff": "Notifications are not allowed, so the reminder will not appear. You can allow them in the phone's settings and turn it on here."
+  "reminderPermissionOff": "Notifications are not allowed, so the reminder will not appear. You can allow them in the phone's settings and turn it on here.",
+  "rewardedTitle": "Open the analysis for 24 hours",
+  "rewardedBody": "Watch a short ad and the monthly analysis opens for a full day. No payment.",
+  "rewardedButton": "Watch an ad, open for 24 hours",
+  "rewardedFailed": "The ad is not ready yet. Try again in a moment.",
+  "rewardedThanks": "Done. The analysis is open for 24 hours.",
+  "discountTitle": "A lower price, one time only",
+  "discountLead": "The same unlock, at the discount price. One payment, no subscription.",
+  "discountBuy": "Unlock for {price}",
+  "@discountBuy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "contactTitle": "Contact us",
+  "contactEmail": "Email support",
+  "contactWhatsapp": "WhatsApp",
+  "rateApp": "Rate the app",
+  "adLabel": "Ad"
 }

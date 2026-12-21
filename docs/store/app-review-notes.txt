@@ -1,0 +1,67 @@
+Migraine Diary & Headache Log - App Review notes
+
+PURPOSE
+A migraine and headache diary in English and Arabic (Latin digits in
+both). One tap starts an attack entry; the person adds severity,
+symptoms, triggers and medicine. A calendar, a medicine-overuse
+counter, an urgent-signs (red flags) screen, a MIDAS questionnaire and
+an eight-week doctor-ready PDF report complete the app. The clinical
+backbone is NICE CG150 recommendations 1.1.1 (red flags) and 1.1.4
+(the eight-week diary record), quoted and linked in the app.
+
+AUDIENCE AND SAFETY POSITION
+Adults who get migraine or headache and want a clear record for their
+doctor. This is not a medical device, not a diagnosis and not a
+treatment. The app says so on the home screen, in onboarding, in
+Settings and on the sources screen, and the urgent-signs screen tells
+the user when to seek urgent care. It makes no cure claim and is not
+affiliated with NICE, ICHD, MIDAS or any clinic or health service.
+
+NO ACCOUNT / HOW TO ACCESS EVERYTHING
+No sign-in, no account, no demo credentials. Everything opens on first
+launch after a three-page intro; all content is bundled and works
+offline. Entries stay on the device only and can be edited and deleted
+in the app. Backup export/import is a file the user shares themselves.
+
+FREE AND PAID CONTENT
+Free forever: the diary, the attack entry, the calendar, the
+medicine counter, the urgent-signs screen, the MIDAS questionnaire and
+the doctor PDF report. The paid unlock opens the analysis (monthly
+pattern and MIDAS grade over months) and removes all ads. A rewarded
+ad also opens the analysis for 24 hours; the rewarded entry is on the
+home screen and on the locked analysis screen. To see the paywall, tap
+"Remove ads and support the app" in Settings or the locked analysis
+card. Closing the first paywall shows a discount offer with its own
+real product and price; closing that returns home. Restore Purchase is
+on the paywall and in Settings.
+
+IN-APP PURCHASES (both unlock the same Pro entitlement, no subscription)
+- com.roidnet.migrainediary.pro_lifetime - non-consumable, USD 24.99.
+  Opens the analysis and removes all ads, permanently.
+- com.roidnet.migrainediary.pro_lifetime_discount - non-consumable,
+  USD 14.99, shown only on the discount offer after the first paywall
+  is closed. Same unlock, permanently.
+Other territories use Apple's converted equivalent prices. Terms and
+the privacy policy are linked on the paywall and in Settings.
+
+EXTERNAL SERVICES
+- RevenueCat (purchases_flutter) manages the Pro entitlement with an
+  anonymous app user ID. No name, email or account ID is sent; the app
+  has no accounts.
+- Google AdMob (google_mobile_ads) serves banner, interstitial,
+  app-open, native (labelled Ad) and rewarded ads to free users only;
+  Pro removes all ads. All ad requests are non-personalized. UMP
+  consent is shown where required. There is no ATT prompt and no
+  tracking: PrivacyInfo.xcprivacy declares 9 data types, all Not
+  Linked and Tracking No, NSPrivacyTracking=false, empty tracking
+  domains.
+- Local notifications only, for an optional daily reminder the user
+  turns on themselves. No analytics, no crash-reporting SDK, and no
+  backend of ours receives user data. Diary entries never leave the
+  phone unless the user exports them.
+
+REGIONAL DIFFERENCES AND DISTINCTNESS
+The same content and features in every territory and both languages;
+only store prices vary. This app is distinct from our other apps: its
+own migraine-diary content, head-and-record icon, navy-and-coral
+identity and one-tap attack flow. Release is manual after approval.

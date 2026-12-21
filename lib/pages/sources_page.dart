@@ -101,8 +101,14 @@ class SourcesPage extends StatelessWidget {
               children: [
                 Text(l10n.privacyBody),
                 const SizedBox(height: 8),
-                Text(l10n.privacyPolicyPending,
-                    style: Theme.of(context).textTheme.bodySmall),
+                TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.parse(AppConfig.privacyEn),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.open_in_new, size: 18),
+                  label: Text(l10n.privacyPolicy),
+                ),
               ],
             ),
           ),

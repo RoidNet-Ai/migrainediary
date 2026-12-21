@@ -1492,6 +1492,32 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications are not allowed, so the reminder will not appear. You can allow them in the phone\'s settings and turn it on here.'**
   String get reminderPermissionOff;
+
+  String get rewardedTitle;
+
+  String get rewardedBody;
+
+  String get rewardedButton;
+
+  String get rewardedFailed;
+
+  String get rewardedThanks;
+
+  String get discountTitle;
+
+  String get discountLead;
+
+  String discountBuy(Object price);
+
+  String get contactTitle;
+
+  String get contactEmail;
+
+  String get contactWhatsapp;
+
+  String get rateApp;
+
+  String get adLabel;
 }
 
 class _AppLocalizationsDelegate

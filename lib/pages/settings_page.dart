@@ -7,6 +7,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
+import 'package:in_app_review/in_app_review.dart';
 
 import '../app_config.dart';
 import '../data/backup.dart';
@@ -95,6 +97,8 @@ class SettingsPage extends ConsumerWidget {
           const _ReminderCard(),
           const SizedBox(height: 12),
           const _SupportSection(),
+          const SizedBox(height: 12),
+          const _ContactSection(),
           const SizedBox(height: 12),
           SectionCard(
             title: l10n.settingsData,
@@ -480,6 +484,67 @@ class _ReminderCardState extends ConsumerState<_ReminderCard> {
               trailing: Text(_clock(settings.reminderMinutes)),
               onTap: _busy ? null : _pickTime,
             ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// Contact by market and the rate button. Arabic UI: WhatsApp first with
+/// the development-services message. English UI: support email first,
+/// WhatsApp secondary with an app-support message. The number is never
+/// shown as text.
+class _ContactSection extends ConsumerWidget {
+  const _ContactSection();
+
+  Future<void> _rate(BuildContext context) async {
+    final review = InAppReview.instance;
+    try {
+      if (await review.isAvailable()) {
+        await review.requestReview().timeout(const Duration(seconds: 3));
+        return;
+      }
+    } catch (_) {
+      // Fall through to the store page: the button must always respond.
+    }
+    final url = defaultTargetPlatform == TargetPlatform.iOS
+        ? AppConfig.appStoreUrl
+        : AppConfig.playStoreUrl;
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final arabic = ref.watch(settingsProvider).arabic;
+    final emailTile = ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.mail_outline),
+      title: Text(l10n.contactEmail),
+      subtitle: const Text(AppConfig.supportEmail),
+      onTap: () => launchUrl(Uri.parse(AppConfig.supportEmailUrl(l10n.appName))),
+    );
+    final whatsappTile = ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.chat_outlined),
+      title: Text(l10n.contactWhatsapp),
+      onTap: () => launchUrl(
+        Uri.parse(AppConfig.whatsappUrl(arabic: arabic, appName: l10n.appName)),
+        mode: LaunchMode.externalApplication,
+      ),
+    );
+    return SectionCard(
+      title: l10n.contactTitle,
+      child: Column(
+        children: [
+          if (arabic) ...[whatsappTile, emailTile] else ...[emailTile, whatsappTile],
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.star_outline),
+            title: Text(l10n.rateApp),
+            onTap: () => _rate(context),
+          ),
         ],
       ),
     );

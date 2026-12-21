@@ -1,1 +1,7 @@
-First release.
+Our first release.
+
+- Log a migraine attack in one tap, in under 20 seconds
+- Eight-week diary with a doctor-ready PDF report
+- Medicine counter and urgent-signs screen
+- Monthly analysis and MIDAS grade over months
+- Works offline, no account, your data stays on your phone

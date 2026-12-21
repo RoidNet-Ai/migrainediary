@@ -70,6 +70,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
       request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
+          debugPrint('Ads: banner loaded');
           if (!mounted) {
             ad.dispose();
             return;
@@ -80,7 +81,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
           });
         },
         onAdFailedToLoad: (ad, error) {
-          debugPrint('Ads: banner failed ${error.message}');
+          debugPrint('Ads: banner failed ${error.code} ${error.message}');
           ad.dispose();
         },
       ),
@@ -139,7 +140,7 @@ class FullscreenAds {
       adUnitId: unitId,
       request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) => _interstitial = ad,
+        onAdLoaded: (ad) { debugPrint('Ads: interstitial loaded'); _interstitial = ad; },
         onAdFailedToLoad: (error) =>
             debugPrint('Ads: interstitial failed ${error.message}'),
       ),
@@ -158,6 +159,8 @@ class FullscreenAds {
     _interstitial = null;
     final shown = Completer<bool>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (ad) =>
+          debugPrint('Ads: interstitial shown'),
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         if (!shown.isCompleted) shown.complete(true);
@@ -188,5 +191,240 @@ class AdFooter extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: Gap.xs, top: Gap.xs),
       child: const BannerAdBar(),
     );
+  }
+}
+
+/// A native ad inside a list, labelled "Ad" by the platform factory
+/// (Android Kotlin / iOS Swift, both with a real MediaView). Collapses to
+/// nothing while loading, on no-fill, and for supporters.
+class NativeAdCard extends StatefulWidget {
+  const NativeAdCard({super.key});
+
+  @override
+  State<NativeAdCard> createState() => _NativeAdCardState();
+}
+
+class _NativeAdCardState extends State<NativeAdCard> {
+  NativeAd? _ad;
+  bool _loaded = false;
+
+  bool get _wanted =>
+      AdConfig.isConfigured &&
+      AdsInit.adsReady.value &&
+      !PurchasesService.supporter.value;
+
+  @override
+  void initState() {
+    super.initState();
+    AdsInit.adsReady.addListener(_onState);
+    PurchasesService.supporter.addListener(_onState);
+    if (_wanted) _load();
+  }
+
+  void _onState() {
+    if (!mounted) return;
+    if (_wanted && _ad == null) {
+      _load();
+    } else if (!_wanted && _ad != null) {
+      _ad!.dispose();
+      _ad = null;
+      setState(() => _loaded = false);
+    }
+  }
+
+  void _load() {
+    final unitId = AdConfig.nativeUnitId;
+    if (unitId.isEmpty) return;
+    final ad = NativeAd(
+      adUnitId: unitId,
+      factoryId: 'listTile',
+      request: const AdRequest(nonPersonalizedAds: true),
+      listener: NativeAdListener(
+        onAdLoaded: (ad) {
+          debugPrint('Ads: native loaded');
+          if (!mounted) {
+            ad.dispose();
+            return;
+          }
+          setState(() {
+            _ad = ad as NativeAd;
+            _loaded = true;
+          });
+        },
+        onAdFailedToLoad: (ad, error) {
+          debugPrint('Ads: native failed ${error.code} ${error.message}');
+          ad.dispose();
+        },
+        onAdImpression: (ad) => debugPrint('Ads: native shown'),
+      ),
+    );
+    ad.load();
+  }
+
+  @override
+  void dispose() {
+    AdsInit.adsReady.removeListener(_onState);
+    PurchasesService.supporter.removeListener(_onState);
+    _ad?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_loaded || _ad == null) return const SizedBox.shrink();
+    return Card(
+      margin: EdgeInsets.zero,
+      child: SizedBox(height: 320, child: AdWidget(ad: _ad!)),
+    );
+  }
+}
+
+/// Rewarded: the person chooses to watch, and the reward is real — the
+/// analysis opens for 24 hours. Never forced, never fake.
+class RewardedAds {
+  RewardedAds._();
+
+  static RewardedAd? _ad;
+  static bool _loading = false;
+
+  static bool get _allowed =>
+      AdConfig.isConfigured &&
+      AdsInit.adsReady.value &&
+      !PurchasesService.paid.value;
+
+  static void preload() {
+    if (!_allowed || _ad != null || _loading) return;
+    final unitId = AdConfig.rewardedUnitId;
+    if (unitId.isEmpty) return;
+    _loading = true;
+    RewardedAd.load(
+      adUnitId: unitId,
+      request: const AdRequest(nonPersonalizedAds: true),
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          debugPrint('Ads: rewarded loaded');
+          _loading = false;
+          _ad = ad;
+        },
+        onAdFailedToLoad: (error) {
+          debugPrint('Ads: rewarded failed ${error.code} ${error.message}');
+          _loading = false;
+        },
+      ),
+    );
+  }
+
+  /// Shows the rewarded ad. Returns true only when the reward was earned.
+  static Future<bool> show() async {
+    if (!_allowed) return false;
+    final ad = _ad;
+    if (ad == null) {
+      preload();
+      return false;
+    }
+    _ad = null;
+    var earned = false;
+    final done = Completer<bool>();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (ad) =>
+          debugPrint('Ads: rewarded shown'),
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        preload();
+        if (!done.isCompleted) done.complete(earned);
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        debugPrint('Ads: rewarded show failed ${error.message}');
+        if (!done.isCompleted) done.complete(false);
+      },
+    );
+    await ad.show(
+      onUserEarnedReward: (ad, reward) {
+        earned = true;
+        debugPrint('Ads: rewarded earned ${reward.amount} ${reward.type}');
+        unawaited(PurchasesService.grantRewardedUnlock());
+      },
+    );
+    return done.future;
+  }
+}
+
+/// App-open: only on return from background, never on cold launch, never
+/// for supporters, with a cooldown and the 4-hour expiry Google requires.
+class AppOpenAds {
+  AppOpenAds._();
+
+  static AppOpenAd? _ad;
+  static DateTime? _loadedAt;
+  static DateTime? _lastShown;
+  static bool _loading = false;
+  static bool _showing = false;
+
+  static bool get _allowed =>
+      AdConfig.isConfigured &&
+      AdsInit.adsReady.value &&
+      !PurchasesService.supporter.value &&
+      !_showing &&
+      (_lastShown == null ||
+          DateTime.now().difference(_lastShown!) >
+              const Duration(minutes: 5));
+
+  static void preload() {
+    if (!_allowed || _ad != null || _loading) return;
+    final unitId = AdConfig.appOpenUnitId;
+    if (unitId.isEmpty) return;
+    _loading = true;
+    AppOpenAd.load(
+      adUnitId: unitId,
+      request: const AdRequest(nonPersonalizedAds: true),
+      adLoadCallback: AppOpenAdLoadCallback(
+        onAdLoaded: (ad) {
+          debugPrint('Ads: appopen loaded');
+          _loading = false;
+          _ad = ad;
+          _loadedAt = DateTime.now();
+        },
+        onAdFailedToLoad: (error) {
+          debugPrint('Ads: appopen failed ${error.code} ${error.message}');
+          _loading = false;
+        },
+      ),
+    );
+  }
+
+  static void onResumed() {
+    if (!_allowed) return;
+    final ad = _ad;
+    if (ad == null) {
+      preload();
+      return;
+    }
+    if (_loadedAt != null &&
+        DateTime.now().difference(_loadedAt!) > const Duration(hours: 4)) {
+      ad.dispose();
+      _ad = null;
+      preload();
+      return;
+    }
+    _ad = null;
+    _showing = true;
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (ad) =>
+          debugPrint('Ads: appopen shown'),
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        _showing = false;
+        _lastShown = DateTime.now();
+        preload();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        _showing = false;
+        debugPrint('Ads: appopen show failed ${error.message}');
+        preload();
+      },
+    );
+    unawaited(ad.show());
   }
 }

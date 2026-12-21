@@ -20,13 +20,34 @@ class AppConfig {
   /// build opens the Arabic page: a policy in a language the reader did not
   /// choose is a policy they cannot check.
   static const String privacyAr =
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/privacy/ar/';
+      'https://roidnet.com/links/app-privacy.html';
   static const String privacyEn =
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/privacy/en/';
-  static const String termsAr =
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/terms/ar/';
-  static const String termsEn =
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/terms/en/';
+      'https://roidnet.com/links/app-privacy.html';
+  static const String termsAr = 'https://roidnet.com/links/app-terms.html';
+  static const String termsEn = 'https://roidnet.com/links/app-terms.html';
+
+  static const String supportEmail = 'info@roidnet.com';
+  static const String website = 'https://roidnet.com';
+
+  /// Contact by market: Arabic UI opens WhatsApp with the development
+  /// services message; English UI leads with support email and WhatsApp is
+  /// only a secondary app-support route. The number is never shown as text.
+  static const String _whatsappNumber = '963933025098';
+
+  static String whatsappUrl({required bool arabic, required String appName}) {
+    final message = arabic
+        ? 'السلام عليكم، أنا قادم من تطبيق $appName وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
+        : 'Hello, I need help with the $appName app.';
+    return 'https://wa.me/$_whatsappNumber?text=${Uri.encodeComponent(message)}';
+  }
+
+  static String supportEmailUrl(String appName) =>
+      'mailto:$supportEmail?subject=${Uri.encodeComponent('$appName support')}';
+
+  static const String playStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.roidnet.migrainediary';
+  static const String appStoreUrl =
+      'https://apps.apple.com/app/id6850186176';
 
   static String privacy(bool arabic) => arabic ? privacyAr : privacyEn;
   static String terms(bool arabic) => arabic ? termsAr : termsEn;

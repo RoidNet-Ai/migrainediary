@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../app_config.dart';
 import '../l10n/app_localizations.dart';
 import '../monetization/purchases.dart';
 import '../ui/theme.dart';
@@ -9,7 +13,10 @@ import '../ui/widgets.dart';
 /// One purchase, one price, one screen. No countdown, no crossed-out number,
 /// no subscription.
 class PaywallPage extends ConsumerStatefulWidget {
-  const PaywallPage({super.key});
+  const PaywallPage({super.key, this.discount = false});
+
+  /// The discount offer, shown when the first paywall is closed.
+  final bool discount;
 
   @override
   ConsumerState<PaywallPage> createState() => _PaywallPageState();
@@ -20,7 +27,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   Future<void> _buy() async {
     setState(() => _busy = true);
-    final ok = await PurchasesService.buy();
+    final ok = await PurchasesService.buy(discount: widget.discount);
     if (!mounted) return;
     setState(() => _busy = false);
     final l10n = AppLocalizations.of(context)!;
@@ -46,15 +53,30 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final price = PurchasesService.priceLabel;
+    final price = widget.discount
+        ? PurchasesService.discountPriceLabel
+        : PurchasesService.priceLabel;
     final isSupporter = PurchasesService.supporter.value;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.supportTitle)),
+      appBar: AppBar(
+        title: Text(widget.discount ? l10n.discountTitle : l10n.supportTitle),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () {
+            if (widget.discount) {
+              context.go('/');
+            } else {
+              context.pushReplacement('/support-discount');
+            }
+          },
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xxl),
         children: [
-          Text(l10n.supportLead, style: theme.textTheme.titleMedium),
+          Text(widget.discount ? l10n.discountLead : l10n.supportLead,
+              style: theme.textTheme.titleMedium),
           const SizedBox(height: Gap.xs),
           Text(
             l10n.supportOneTime,
@@ -95,13 +117,26 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               width: double.infinity,
               child: FilledButton(
                 onPressed: _busy ? null : _buy,
-                child: Text(l10n.supportBuy(price)),
+                child: Text(widget.discount ? l10n.discountBuy(price) : l10n.supportBuy(price)),
               ),
             ),
           const SizedBox(height: Gap.s),
           TextButton(
             onPressed: _busy || !PurchasesService.available ? null : _restore,
             child: Text(l10n.supportRestore),
+          ),
+          Wrap(
+            spacing: 16,
+            children: [
+              TextButton(
+                onPressed: () => launchUrl(Uri.parse(AppConfig.termsEn)),
+                child: Text(l10n.termsOfUse),
+              ),
+              TextButton(
+                onPressed: () => launchUrl(Uri.parse(AppConfig.privacyEn)),
+                child: Text(l10n.privacyPolicy),
+              ),
+            ],
           ),
         ],
       ),
