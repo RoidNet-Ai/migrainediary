@@ -162,3 +162,14 @@ infos, all the material_ui deprecation notices this SDK raises); `flutter test`
 128 of 128 pass. Two goldens moved and were re-shot in this commit -
 `ar_5_report` and `ios_ar_5_report` - because the MIDAS grade is printed on the
 report screen and grade III now reads إعاقة متوسطة. No other frame moved.
+
+## A class half-fixed looks done
+
+Read the strings as a class, not one at a time. Three classes have bitten this
+audit four separate times: a count with its noun dropped ("{n}" where the English
+says "{n} questions"), one label for two different actions, and one thing named
+two ways in the same app. When you fix one member of a class, find every other
+member in the same file before you close the app - the next reader will not
+re-open it, and a half-fixed class reads exactly like a finished one. In this
+fleet the count strings are the ones most often left half-fixed: check every
+string whose English contains a number.
