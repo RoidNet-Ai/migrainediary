@@ -22,3 +22,13 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// webview_flutter_android lintVital crashes with AGP9/Kotlin (NoSuchMethodError
+// in JavaDocParser); release lint is not a shipping gate for this app.
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital")) {
+            enabled = false
+        }
+    }
+}
