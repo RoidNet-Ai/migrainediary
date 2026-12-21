@@ -403,5 +403,6 @@
   "contactEmail": "Email support",
   "contactWhatsapp": "WhatsApp",
   "rateApp": "Rate the app",
-  "adLabel": "Ad"
+  "adLabel": "Ad",
+  "homeTab": "Home"
 }
