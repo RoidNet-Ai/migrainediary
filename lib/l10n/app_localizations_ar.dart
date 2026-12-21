@@ -865,4 +865,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adLabel => 'إعلان';
+
+  @override
+  String get homeTab => 'الرئيسية';
 }
