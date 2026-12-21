@@ -287,7 +287,7 @@ class _BackupTilesState extends ConsumerState<_BackupTiles> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final picked = await FilePicker.pickFiles(withData: true);
+      final picked = await FilePicker.platform.pickFiles(withData: true);
       final bytes = picked?.files.single.bytes;
       if (bytes == null) return;
       final raw = utf8.decode(bytes);
