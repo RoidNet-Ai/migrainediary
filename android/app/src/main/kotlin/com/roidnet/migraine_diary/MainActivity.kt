@@ -13,29 +13,35 @@ import com.google.android.gms.ads.nativead.NativeAdView
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin
-import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin.NativeAdFactory
+import android.content.Context
+import io.flutter.plugins.googlemobileads.NativeAdFactory
 
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        flutterEngine.plugins.add(GoogleMobileAdsPlugin())
         super.configureFlutterEngine(flutterEngine)
         // The app's own native-ad factory: real MediaView, "Ad" badge.
         GoogleMobileAdsPlugin.registerNativeAdFactory(
             flutterEngine,
             "listTile",
-            ListTileNativeAdFactory()
+            ListTileNativeAdFactory(this)
         )
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "listTile")
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 }
 
 /// Native ad layout (factory id "listTile"). The main image/video asset
 /// renders in a real MediaView bound to the ad's mediaContent, as Google
 /// requires; the layout carries a visible "Ad" badge.
-class ListTileNativeAdFactory : NativeAdFactory {
+class ListTileNativeAdFactory(private val context: Context) : NativeAdFactory {
     override fun createNativeAd(
         nativeAd: NativeAd,
         customOptions: MutableMap<String, Any>?
     ): NativeAdView {
-        val context = nativeAd.context
         val adView = NativeAdView(context)
         val pad = (12 * context.resources.displayMetrics.density).toInt()
 
