@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "مذكرة الصداع النصفي";
 "CFBundleName" = "مذكرة الصداع النصفي";
+"NSPhotoLibraryUsageDescription" = "اختر ملف النسخة الاحتياطية أو صورة فقط عندما تضغط استيراد. مذكرتك تبقى على هاتفك.";

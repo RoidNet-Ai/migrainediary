@@ -2,7 +2,7 @@
 """Upload an .ipa to App Store Connect / TestFlight for migrainediary.
 
 Upload only: the build is uploaded, waited for until VALID, and attached
-to the target version (1.0) so it is ready; releaseType is forced MANUAL.
+to the target version (1.0) so it is ready; releaseType is forced AFTER_APPROVAL (automatic, Muhammad 2026-12-21).
 It NEVER submits for review and never touches metadata/screenshots
 (store_prepare.yml owns those). Idempotent: a build number ASC already
 has for this version is not uploaded again.
@@ -99,6 +99,14 @@ def wait_for_build(c, app, short_version, build_number, timeout=1800):
         b = find_build(c, app, short_version, build_number)
         state = b and b["attributes"].get("processingState")
         print("build", build_number, "processingState=", state, flush=True)
+        if not b:
+            ups = c.all(f"/v1/apps/{app}/buildUploads", **{"limit": 5})
+            for u in ups:
+                ua = u["attributes"]
+                if ua.get("cfBundleVersion") == build_number:
+                    errs = (ua.get("state") or {}).get("errors") or []
+                    if errs:
+                        raise SystemExit(f"Apple upload errors for build {build_number}: {errs}")
         if state == "VALID":
             return b
         if state == "INVALID":
@@ -178,11 +186,11 @@ def main():
         raise SystemExit(f"ASC version {short} not found; not creating one")
     print("version", short, ver["attributes"].get("appStoreState"),
           "releaseType=", ver["attributes"].get("releaseType"), flush=True)
-    if ver["attributes"].get("releaseType") != "MANUAL":
+    if ver["attributes"].get("releaseType") != "AFTER_APPROVAL":
         c.call("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {
             "type": "appStoreVersions", "id": ver["id"],
-            "attributes": {"releaseType": "MANUAL"}}})
-        print("releaseType set MANUAL", flush=True)
+            "attributes": {"releaseType": "AFTER_APPROVAL"}}})
+        print("releaseType set AFTER_APPROVAL", flush=True)
 
     existing = find_build(c, app, short, number)
     if existing and existing["attributes"].get("processingState") == "VALID":
