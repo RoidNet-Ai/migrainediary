@@ -1,57 +1,57 @@
-🌟 A HEADACHE DIARY THAT ENDS IN A REPORT YOUR DOCTOR CAN READ
+ A HEADACHE DIARY THAT ENDS IN A REPORT YOUR DOCTOR CAN READ
 
 Most migraine apps are a place to type. This one is a headache diary built the way a clinician asks for one, and it turns your entries into a free PDF report you can hand over at the appointment.
 
-⏱️ A FULL MIGRAINE ATTACK IN UNDER 20 SECONDS
-✅ One tap starts the attack and saves the time, even if you cannot think straight
-✅ Severity from 1 to 10, duration with quick chips, symptoms, medicines, triggers
-✅ Medicines include what you bought without a prescription, with dose and time
-✅ The menstrual link, because a headache diary has to record it
-✅ Everything is a chip you tap, not a form you fill
+⏱ A FULL MIGRAINE ATTACK IN UNDER 20 SECONDS
+ One tap starts the attack and saves the time, even if you cannot think straight
+ Severity from 1 to 10, duration with quick chips, symptoms, medicines, triggers
+ Medicines include what you bought without a prescription, with dose and time
+ The menstrual link, because a headache diary has to record it
+ Everything is a chip you tap, not a form you fill
 
-📅 THE EIGHT WEEKS MADE VISIBLE
-✅ A completion bar over the 56-day window
-✅ The days you have logged, and how many are left
-✅ A clear prompt when your record is ready to take to a doctor
-✅ A calendar with every entry marked, and the eight-week window shaded
+ THE EIGHT WEEKS MADE VISIBLE
+ A completion bar over the 56-day window
+ The days you have logged, and how many are left
+ A clear prompt when your record is ready to take to a doctor
+ A calendar with every entry marked, and the eight-week window shaded
 
-📄 A FREE DOCTOR-READY PDF
-✅ Frequency, duration and severity
-✅ Associated symptoms
-✅ Every medicine taken, prescribed or over the counter
-✅ Possible triggers, and the relation to your period
-✅ No subscription for the report, no export limit
-✅ CSV export as well, if you work with your own record
+ A FREE DOCTOR-READY PDF
+ Frequency, duration and severity
+ Associated symptoms
+ Every medicine taken, prescribed or over the counter
+ Possible triggers, and the relation to your period
+ No subscription for the report, no export limit
+ CSV export as well, if you work with your own record
 
-🔒 YOUR DATA STAYS ON YOUR PHONE
-✅ No account, no login, no cloud sync
-✅ No analytics and no tracking code
-✅ Your entries leave the phone only when you export them yourself
-✅ Works with no connection at all
+ YOUR DATA STAYS ON YOUR PHONE
+ No account, no login, no cloud sync
+ No analytics and no tracking code
+ Your entries leave the phone only when you export them yourself
+ Works with no connection at all
 
-🩺 WHEN A HEADACHE IS AN EMERGENCY
-✅ A red-flag screen that quotes NICE CG150 recommendation 1.1.1
-✅ It sends you for urgent assessment and never diagnoses anything
+ WHEN A HEADACHE IS AN EMERGENCY
+ A red-flag screen that quotes NICE CG150 recommendation 1.1.1
+ It sends you for urgent assessment and never diagnoses anything
 
-🌍 ARABIC FIRST
-✅ Full Arabic interface, right to left, with natural medical Arabic
-✅ Full English interface, one switch away
-✅ Latin digits in both
+ ARABIC FIRST
+ Full Arabic interface, right to left, with natural medical Arabic
+ Full English interface, one switch away
+ Latin digits in both
 
-📚 WHERE THE CONTENT COMES FROM
-✅ NICE CG150, Headaches in over 12s: diagnosis and management, recommendations 1.1.1 and 1.1.4, last updated 3 June 2025
-✅ ICHD-3, the International Classification of Headache Disorders, for the medicine-day counts behind the overuse warning
+ WHERE THE CONTENT COMES FROM
+ NICE CG150, Headaches in over 12s: diagnosis and management, recommendations 1.1.1 and 1.1.4, last updated 3 June 2025
+ ICHD-3, the International Classification of Headache Disorders, for the medicine-day counts behind the overuse warning
 
-❗ WHAT IT DOES NOT DO
+ WHAT IT DOES NOT DO
 It does not diagnose, treat, or recommend a medicine. It is a headache log and a migraine diary, and the report is your own record written down in the order a doctor reads it.
 
 This app is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a healthcare professional about your headaches.
 
 WHAT PRO UNLOCKS
-✅ The monthly pattern analysis
-✅ The MIDAS grade over months
-✅ Remove all ads
-✅ One payment only. No subscription, nothing renews
+ The monthly pattern analysis
+ The MIDAS grade over months
+ Remove all ads
+ One payment only. No subscription, nothing renews
 
 The diary, the attack entry, the calendar, the urgent-signs screen and the doctor PDF report stay open. A rewarded ad opens the analysis for 24 hours.
 
