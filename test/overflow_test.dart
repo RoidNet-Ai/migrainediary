@@ -78,7 +78,7 @@ void main() {
 
     testWidgets('entry fits at $w', (tester) async {
       await pumpAt(tester, size);
-      await tester.tap(find.text('بدء نوبة'));
+      await tapText(tester, 'بدء نوبة');
       await tester.pumpAndSettle();
       expect(find.text('شدة الألم'), findsOneWidget);
     });
