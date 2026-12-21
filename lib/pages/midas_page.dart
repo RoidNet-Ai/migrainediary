@@ -257,7 +257,7 @@ class _ResultCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Card(
-      color: scheme.primary,
+      color: heroCardColor(scheme),
       child: Padding(
         padding: const EdgeInsets.all(Gap.l),
         child: Row(
