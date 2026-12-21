@@ -48,6 +48,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsProvider);
+    final effectiveArabic = Localizations.localeOf(context).languageCode == 'ar';
     final async = ref.watch(diaryProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.reportTitle)),
@@ -72,7 +73,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             from: from,
             to: now.add(const Duration(days: 1)),
             days: days,
-            arabic: settings.arabic,
+            arabic: effectiveArabic,
             now: now,
           );
           final stats = bundle.stats;
@@ -157,7 +158,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                _OveruseCard(report: bundle.overuse, arabic: settings.arabic),
+                _OveruseCard(report: bundle.overuse, arabic: effectiveArabic),
                 const SizedBox(height: 12),
                 SectionCard(
                   title: l10n.perWeekShort,
@@ -173,7 +174,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   title: l10n.topSymptoms,
                   entries: bundle.symptoms
                       .map((e) => MapEntry(
-                          termById(kSymptoms, e.$1)?.label(settings.arabic) ??
+                          termById(kSymptoms, e.$1)?.label(effectiveArabic) ??
                               e.$1,
                           e.$2))
                       .toList(),
@@ -183,7 +184,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   title: l10n.topTriggers,
                   entries: bundle.triggers
                       .map((e) => MapEntry(
-                          termById(kTriggers, e.$1)?.label(settings.arabic) ??
+                          termById(kTriggers, e.$1)?.label(effectiveArabic) ??
                               e.$1,
                           e.$2))
                       .toList(),
