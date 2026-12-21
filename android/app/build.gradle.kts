@@ -35,7 +35,7 @@ if (admobAppId.isEmpty()) {
 
 android {
     namespace = "com.roidnet.migraine_diary"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
