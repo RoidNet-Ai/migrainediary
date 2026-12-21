@@ -17,7 +17,7 @@ on:
       version_code:
         description: 'Version code (e.g. 1)'
         required: true
-        default: '3'
+        default: '2'
       build_type:
         description: 'Target Build Format'
         required: true
@@ -149,14 +149,12 @@ jobs:
 
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
-        env:
         run: flutter build appbundle --release
 
 
       # --- Build APKs ---
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
-        env:
         run: flutter build apk --release --target-platform android-arm64
 
 
