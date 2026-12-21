@@ -17,6 +17,7 @@ import 'pages/red_flags_page.dart';
 import 'pages/report_page.dart';
 import 'pages/settings_page.dart';
 import 'pages/sources_page.dart';
+import 'monetization/ad_slots.dart';
 import 'reminders/reminders.dart';
 import 'ui/motion.dart';
 import 'ui/theme.dart';
@@ -64,6 +65,7 @@ GoRouter _buildRouter() => GoRouter(
     GoRoute(path: '/sources', pageBuilder: (context, state) => _page(const SourcesPage(), state)),
     GoRoute(path: '/settings', pageBuilder: (context, state) => _page(const SettingsPage(), state)),
     GoRoute(path: '/support', pageBuilder: (context, state) => _page(const PaywallPage(), state)),
+    GoRoute(path: '/support-discount', pageBuilder: (context, state) => _page(const PaywallPage(discount: true), state)),
     GoRoute(path: '/midas', pageBuilder: (context, state) => _page(const MidasPage(), state)),
     GoRoute(path: '/insights', pageBuilder: (context, state) => _page(const InsightsPage(), state)),
   ],
@@ -76,7 +78,21 @@ class MigraineApp extends ConsumerStatefulWidget {
   ConsumerState<MigraineApp> createState() => _MigraineAppState();
 }
 
-class _MigraineAppState extends ConsumerState<MigraineApp> {
+class _MigraineAppState extends ConsumerState<MigraineApp>
+    with WidgetsBindingObserver {
+  bool _wasBackgrounded = false;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _wasBackgrounded = true;
+    } else if (state == AppLifecycleState.resumed && _wasBackgrounded) {
+      _wasBackgrounded = false;
+      // App-open only on return from background, never on cold launch.
+      AppOpenAds.onResumed();
+    }
+  }
   // One router per app instance: a shared one would carry the last screen from
   // one run into the next, which is wrong in a test and wrong after a restart.
   late final GoRouter _router = _buildRouter();
@@ -84,10 +100,17 @@ class _MigraineAppState extends ConsumerState<MigraineApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // A reminder that was on stays on across a restart or an app update: the
     // schedule lives in the phone, and a reinstall clears it while the setting
     // in the diary survives a restore.
     WidgetsBinding.instance.addPostFrameCallback((_) => _resyncReminder());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   Future<void> _resyncReminder() async {

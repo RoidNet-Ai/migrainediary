@@ -371,7 +371,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sourcePlay =>
-      'سياسة Google Play لمحتوى الصحة وخدماتها: على تطبيقات الصحة بيان وظيفتها ونشر سياسة خصوصية.';
+      'تطبيقات الصحة تُعلن وظيفتها وتنشر سياسة خصوصية.';
 
   @override
   String get privacyTitle => 'بياناتك';
@@ -382,7 +382,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyPolicyPending =>
-      'رابط سياسة الخصوصية لصفحة المتجر لم يُوفَّر بعد.';
+      'سياسة الخصوصية منشورة على موقعنا.';
 
   @override
   String get notMedicalDevice =>
@@ -824,4 +824,48 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reminderPermissionOff =>
       'لم يُسمح بالإشعارات، فالتذكير لن يظهر. يمكنك السماح بها من إعدادات الهاتف ثم تشغيله هنا.';
+
+  @override
+  String get rewardedTitle => 'افتح التحليل لمدة 24 ساعة';
+
+  @override
+  String get rewardedBody => 'شاهد إعلانًا قصيرًا ويُفتح التحليل الشهري ليوم كامل. بلا دفع.';
+
+  @override
+  String get rewardedButton => 'شاهد إعلانًا وافتح 24 ساعة';
+
+  @override
+  String get rewardedFailed => 'الإعلان غير جاهز بعد. حاول بعد قليل.';
+
+  @override
+  String get rewardedThanks => 'تم. التحليل مفتوح لمدة 24 ساعة.';
+
+  @override
+  String get discountTitle => 'سعر أقل، مرة واحدة فقط';
+
+  @override
+  String get discountLead => 'نفس الفتح، بسعر الخصم. دفعة واحدة، بلا اشتراك.';
+
+  @override
+  String discountBuy(Object price) {
+    return 'افتح بمبلغ $price';
+  }
+
+  @override
+  String get contactTitle => 'تواصل معنا';
+
+  @override
+  String get contactEmail => 'الدعم بالبريد';
+
+  @override
+  String get contactWhatsapp => 'واتساب';
+
+  @override
+  String get rateApp => 'قيّم التطبيق';
+
+  @override
+  String get adLabel => 'إعلان';
+
+  @override
+  String get homeTab => 'الرئيسية';
 }

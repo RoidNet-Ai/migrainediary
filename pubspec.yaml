@@ -1,7 +1,7 @@
 name: migraine_diary
 description: "Migraine Diary, by RoidNet. A headache log with a doctor-ready report."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: '>=3.12.0 <4.0.0'
@@ -18,6 +18,7 @@ dependencies:
   pdf: ^3.11.3
   share_plus: ^12.0.0
   url_launcher: ^6.3.1
+  in_app_review: ^2.0.12
   google_mobile_ads: ^9.2.0
   purchases_flutter: ^12.0.0
   file_picker: ^11.0.3

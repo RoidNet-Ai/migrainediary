@@ -7,6 +7,7 @@ import '../data/midas.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
 import '../l10n/app_localizations.dart';
+import '../monetization/ad_slots.dart';
 import '../monetization/purchases.dart';
 import '../ui/clock.dart';
 import '../ui/fmt.dart';
@@ -24,10 +25,16 @@ class InsightsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: PurchasesService.supporter,
+      builder: (context, supporter, _) => _build(context, ref, supporter),
+    );
+  }
+
+  Widget _build(BuildContext context, WidgetRef ref, bool supporter) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final async = ref.watch(diaryProvider);
-    final supporter = PurchasesService.supporter.value;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.insightsTitle)),
@@ -43,6 +50,7 @@ class InsightsPage extends ConsumerWidget {
             children: [
               Text(l10n.insightsLead, style: theme.textTheme.bodyMedium),
               const SizedBox(height: Gap.l),
+              if (supporter) ...[
               SectionCard(
                 title: l10n.insightsPattern,
                 child: Column(
@@ -76,8 +84,8 @@ class InsightsPage extends ConsumerWidget {
                         ],
                       ),
               ),
+              ],
               if (!supporter) ...[
-                const SizedBox(height: Gap.l),
                 SectionCard(
                   title: l10n.insightsLockedTitle,
                   child: Column(
@@ -85,6 +93,25 @@ class InsightsPage extends ConsumerWidget {
                     children: [
                       Text(l10n.insightsLockedBody,
                           style: theme.textTheme.bodyMedium),
+                      const SizedBox(height: Gap.s),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FilledButton.icon(
+                          onPressed: () async {
+                            final ok = await RewardedAds.show();
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(ok
+                                    ? l10n.rewardedThanks
+                                    : l10n.rewardedFailed),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.play_circle_outline, size: 18),
+                          label: Text(l10n.rewardedButton),
+                        ),
+                      ),
                       const SizedBox(height: Gap.s),
                       Align(
                         alignment: AlignmentDirectional.centerStart,

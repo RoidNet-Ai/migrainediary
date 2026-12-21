@@ -377,7 +377,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcePlay =>
-      'Google Play Health Content and Services policy: health apps declare their function and publish a privacy policy.';
+      'Health apps declare their function and publish a privacy policy.';
 
   @override
   String get privacyTitle => 'Your data';
@@ -388,7 +388,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyPending =>
-      'A privacy policy link for the store listing is still to be provided.';
+      'Privacy policy: roidnet.com/links/app-privacy.html';
 
   @override
   String get notMedicalDevice =>
@@ -819,4 +819,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderPermissionOff =>
       'Notifications are not allowed, so the reminder will not appear. You can allow them in the phone\'s settings and turn it on here.';
+
+  @override
+  String get rewardedTitle => 'Open the analysis for 24 hours';
+
+  @override
+  String get rewardedBody => 'Watch a short ad and the monthly analysis opens for a full day. No payment.';
+
+  @override
+  String get rewardedButton => 'Watch an ad, open for 24 hours';
+
+  @override
+  String get rewardedFailed => 'The ad is not ready yet. Try again in a moment.';
+
+  @override
+  String get rewardedThanks => 'Done. The analysis is open for 24 hours.';
+
+  @override
+  String get discountTitle => 'A lower price, one time only';
+
+  @override
+  String get discountLead => 'The same unlock, at the discount price. One payment, no subscription.';
+
+  @override
+  String discountBuy(Object price) {
+    return 'Unlock for $price';
+  }
+
+  @override
+  String get contactTitle => 'Contact us';
+
+  @override
+  String get contactEmail => 'Email support';
+
+  @override
+  String get contactWhatsapp => 'WhatsApp';
+
+  @override
+  String get rateApp => 'Rate the app';
+
+  @override
+  String get adLabel => 'Ad';
+
+  @override
+  String get homeTab => 'Home';
 }

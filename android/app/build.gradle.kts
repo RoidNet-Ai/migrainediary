@@ -10,7 +10,7 @@ plugins {
 val admobAppId: String =
     System.getenv("ADMOB_APP_ID_ANDROID")
         ?.takeIf { it.startsWith("ca-app-pub-") }
-        ?: ""
+        ?: "ca-app-pub-1953373847953177~7416196139"
 
 if (admobAppId.isEmpty()) {
     val admobMessage = listOf(
@@ -61,11 +61,34 @@ android {
         manifestPlaceholders["admobAppId"] = admobAppId
     }
 
+    signingConfigs {
+        create("release") {
+            val keyPropsFile = rootProject.file("key.properties")
+            if (keyPropsFile.exists()) {
+                val props = java.util.Properties()
+                keyPropsFile.inputStream().use { props.load(it) }
+                storeFile = file(props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
+    }
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            // Real upload key when CI provides it; debug key only for a
+            // local sideload build with no keystore configured.
+            signingConfig = if (!rootProject.file("key.properties").exists()) {
+                signingConfigs.getByName("debug")
+            } else {
+                signingConfigs.getByName("release")
+            }
         }
     }
 }
