@@ -64,4 +64,4 @@ REGIONAL DIFFERENCES AND DISTINCTNESS
 The same content and features in every territory and both languages;
 only store prices vary. This app is distinct from our other apps: its
 own migraine-diary content, head-and-record icon, navy-and-coral
-identity and one-tap attack flow. Release is manual after approval.
+identity and one-tap attack flow. Release is automatic after approval.
