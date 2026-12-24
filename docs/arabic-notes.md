@@ -173,3 +173,38 @@ member in the same file before you close the app - the next reader will not
 re-open it, and a half-fixed class reads exactly like a finished one. In this
 fleet the count strings are the ones most often left half-fixed: check every
 string whose English contains a number.
+
+## Fourth look, 24 December 2026: the long bodies, the one gap this file named
+
+The three reads above left one thing open in their own words: the long body
+paragraphs were read by eye, and a well-formed sentence that says the opposite of
+the English in a subtle way could still be sitting in `privacyBody`,
+`redFlagsIntro` or `backupNewerBody`. This pass read that class properly - every
+ARB string longer than 200 characters, plus the fifteen longest overall, side by
+side with the English.
+
+Read and found faithful: `privacyBody`, `midasIntro`, `midasQ2`, `midasQ4`,
+`backupNewerBody`, `overuseNotDiagnosis`, `overuseExplain`, `redFlagsIntro`,
+`reportSub`, `insightsPatternNote`, `settingsMenstrualBody`, `backupExportNote`,
+`reminderPermissionOff`, `reminderNote`.
+
+Checked in those, one by one: the 3-month window and the "half or more" in both
+MIDAS questions and the question numbers they exclude; 15 days for simple
+analgesics against 10 for triptans, combination analgesics, ergotamine and
+opioids; 15 or more headache days a month for more than three months in the
+overuse note; 10 or more medicine days for the coral column; the six items
+`reportSub` promises in the order NICE CG150 asks for them; and that
+`backupNewerBody` still says do not log an attack now, because saving would
+write over the newer file.
+
+Defects: 0. Nothing changed.
+
+Also re-verified rather than assumed, because these were the last changes made to
+this app: `app_en.arb` and `app_ar.arb` both hold 249 keys with no key missing on
+either side, and the five fixes from the third read are still in the tree -
+إعاقة in grades II, III and IV, «لمسة واحدة تبدأ النوبة», إزالة for remove
+against حذف for delete, the urgent-signs name in `supportFreeBody` and `onb3Body`,
+and اثنين for Monday. No Arabic commit since the third read; the only commit
+after it is the art manifest.
+
+Still outside this file's scope, unchanged: store listing copy and screenshots.
