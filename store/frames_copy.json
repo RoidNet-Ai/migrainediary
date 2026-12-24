@@ -1,0 +1,128 @@
+{
+  "_comment": "The copy on each designed store frame, written on 24 December 2026 from what the screens themselves show. `capture` names the file under store/raw-captures/<date>/phone/<locale>/ that the phone in the frame shows. The shipped frames were bare screenshots; these are the same screens with the treatment every other app in the fleet gives them.",
+  "frame": {
+    "canvas": [
+      1080,
+      2160
+    ],
+    "card": {
+      "sides": "inset",
+      "bottom": "cut",
+      "corner": "rounded-top"
+    }
+  },
+  "en-US": [
+    {
+      "label": "MIGRAINE DIARY",
+      "headline": [
+        {
+          "text": "Log it in "
+        },
+        {
+          "text": "one tap",
+          "accent": true
+        }
+      ],
+      "sub": "Start it when it begins, add detail later",
+      "capture": "01-home"
+    },
+    {
+      "label": "SEVERITY, NOT A GUESS",
+      "headline": [
+        {
+          "text": "A dial with "
+        },
+        {
+          "text": "plain words",
+          "accent": true
+        }
+      ],
+      "sub": "1 is mild, 10 is the worst you have had",
+      "capture": "02-entry"
+    },
+    {
+      "label": "THE MONTH AT A GLANCE",
+      "headline": [
+        {
+          "text": "See the pattern, "
+        },
+        {
+          "text": "not the days",
+          "accent": true
+        }
+      ],
+      "sub": "Colour shows how severe each attack was",
+      "capture": "03-calendar"
+    },
+    {
+      "label": "FILL IN A DAY LATER",
+      "headline": [
+        {
+          "text": "Backfill a day in "
+        },
+        {
+          "text": "seconds",
+          "accent": true
+        }
+      ],
+      "sub": "Time, severity and duration in one sheet",
+      "capture": "04-day"
+    },
+    {
+      "label": "A REPORT FOR YOUR DOCTOR",
+      "headline": [
+        {
+          "text": "Eight weeks, "
+        },
+        {
+          "text": "ready to show",
+          "accent": true
+        }
+      ],
+      "sub": "Frequency, severity and MIDAS grade",
+      "capture": "05-report"
+    },
+    {
+      "label": "URGENT SIGNS",
+      "headline": [
+        {
+          "text": "Know when to "
+        },
+        {
+          "text": "seek help",
+          "accent": true
+        }
+      ],
+      "sub": "The NICE CG150 red flags, listed",
+      "capture": "06-urgent-signs"
+    },
+    {
+      "label": "MIDAS, SCORED",
+      "headline": [
+        {
+          "text": "Disability, "
+        },
+        {
+          "text": "measured",
+          "accent": true
+        }
+      ],
+      "sub": "The published questionnaire, totalled",
+      "capture": "08-midas"
+    },
+    {
+      "label": "YOUR DATA STAYS HERE",
+      "headline": [
+        {
+          "text": "No account, "
+        },
+        {
+          "text": "no cloud",
+          "accent": true
+        }
+      ],
+      "sub": "Everything you enter stays on this phone",
+      "capture": "10-privacy"
+    }
+  ]
+}
