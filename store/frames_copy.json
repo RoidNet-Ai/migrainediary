@@ -124,5 +124,122 @@
       "sub": "Everything you enter stays on this phone",
       "capture": "10-privacy"
     }
+  ],
+  "ar": [
+    {
+      "label": "مفكرة الصداع النصفي",
+      "headline": [
+        {
+          "text": "سجّل النوبة "
+        },
+        {
+          "text": "في لمحة",
+          "accent": true
+        }
+      ],
+      "sub": "ابدأ المؤقّت الآن وأضف التفاصيل لاحقًا",
+      "capture": "01-home"
+    },
+    {
+      "label": "شدة النوبة بلا تخمين",
+      "headline": [
+        {
+          "text": "قرص يشرح الحالة "
+        },
+        {
+          "text": "بكلمات",
+          "accent": true
+        }
+      ],
+      "sub": "1 خفيف، و10 أشدّ ما مررت به",
+      "capture": "02-entry"
+    },
+    {
+      "label": "شهرك في نظرة",
+      "headline": [
+        {
+          "text": "شاهد النمط "
+        },
+        {
+          "text": "لا الأيام",
+          "accent": true
+        }
+      ],
+      "sub": "اللون يبيّن شدة كل نوبة",
+      "capture": "03-calendar"
+    },
+    {
+      "label": "أضف يومًا سابقًا",
+      "headline": [
+        {
+          "text": "املأ يومًا "
+        },
+        {
+          "text": "في ثوانٍ",
+          "accent": true
+        }
+      ],
+      "sub": "الوقت والشدة والمدة في نافذة واحدة",
+      "capture": "04-day"
+    },
+    {
+      "label": "تقرير لطبيبك",
+      "headline": [
+        {
+          "text": "ثمانية أسابيع "
+        },
+        {
+          "text": "جاهزة للعرض",
+          "accent": true
+        }
+      ],
+      "sub": "التكرار والشدة ودرجة MIDAS",
+      "capture": "05-report"
+    },
+    {
+      "label": "علامات تستدعي الطبيب",
+      "headline": [
+        {
+          "text": "اعرف "
+        },
+        {
+          "text": "متى تطلب المساعدة",
+          "accent": true
+        }
+      ],
+      "sub": "علامات NICE CG150 الحمراء، مفصّلة",
+      "capture": "06-urgent-signs"
+    },
+    {
+      "label": "درجة MIDAS",
+      "headline": [
+        {
+          "text": "قياس "
+        },
+        {
+          "text": "دقيق",
+          "accent": true
+        },
+        {
+          "text": " للإعاقة"
+        }
+      ],
+      "sub": "الاستبيان المنشور محسوبًا",
+      "capture": "08-midas"
+    },
+    {
+      "label": "بياناتك تبقى هنا",
+      "headline": [
+        {
+          "text": "بلا حساب "
+        },
+        {
+          "text": "ولا سحابة",
+          "accent": true
+        }
+      ],
+      "sub": "كل ما تدخله يبقى على هذا الهاتف",
+      "capture": "10-privacy"
+    }
   ]
 }

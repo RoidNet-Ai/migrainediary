@@ -1,0 +1,8 @@
+{
+  "_comment": "Where the screens inside these frames came from, so nobody has to diff screens to find out how old the art is.",
+  "captures": "store/raw-captures/2026-12-21/phone/<locale>/",
+  "capture_run": "workflow capture_screens.yml, run 51550606692 on 24 December 2026",
+  "captures_reproduced": "byte-identical to the committed set: 10 of 10 in en, 10 of 10 in ar",
+  "app_unchanged_since": "2026-12-21",
+  "note": "The frames shipped before this date were made from a capture set older than the 21st - they show a Settings screen and a Sources screen that the current capture set does not contain."
+}

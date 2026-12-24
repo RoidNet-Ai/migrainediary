@@ -38,6 +38,11 @@ HEAD_TOP, HEAD_SIZE, HEAD_PITCH, HEAD_MAX_W = 232, 92, 116, 940
 SUB_TOP, SUB_SIZE = 452, 38
 SUB_GAP = 78
 
+# Arabic sets its own type metrics: Almarai's Arabic carries deeper descenders
+# and more height per line, so the numbers that fit two English lines push the
+# subtitle into the card. Measured by rendering both and reading the gap.
+RTL_HEAD_SIZE, RTL_HEAD_PITCH, RTL_SUB_GAP, RTL_CARD_TOP = 84, 104, 92, 596
+
 CARD_X0, CARD_X1 = 118, 962
 CARD_TOP = 556
 CARD_R = 40
@@ -47,6 +52,7 @@ SCREEN_R = 26
 FONT_BOLD = os.path.join(ROOT, "assets", "fonts", "Almarai-ExtraBold.ttf")
 FONT_REG = os.path.join(ROOT, "assets", "fonts", "Almarai-Regular.ttf")
 RTL = {"ar", "ur"}
+MARGIN = 96
 
 
 def background():
@@ -98,13 +104,16 @@ def draw_pill(d, label, locale):
 
 
 def draw_headline(d, parts, locale):
-    font = ImageFont.truetype(FONT_BOLD, HEAD_SIZE)
     rtl = locale in RTL
+    font = ImageFont.truetype(FONT_BOLD, RTL_HEAD_SIZE if rtl else HEAD_SIZE)
+    pitch = RTL_HEAD_PITCH if rtl else HEAD_PITCH
     y = HEAD_TOP
     for line in wrap(tokens(parts), font, HEAD_MAX_W):
         space = font.getlength(" ")
         width = sum(font.getlength(w) for w, _ in line) + space * (len(line) - 1)
-        x = (W - width) / 2.0
+        # Arabic is right-aligned rather than centred: the frame mirrors, it does
+        # not merely hold Arabic words in the same box.
+        x = (W - MARGIN - width) if rtl else (W - width) / 2.0
         boxes = [font.getbbox(w) for w, _ in line]
         top = min(b[1] for b in boxes)
         bottom = max(b[3] for b in boxes)
@@ -114,8 +123,8 @@ def draw_headline(d, parts, locale):
                    direction="rtl" if rtl else "ltr", language=locale.split("-")[0])
             x += font.getlength(word) + space
         last_ink_bottom = y - top + bottom
-        y += HEAD_PITCH
-    return last_ink_bottom + SUB_GAP
+        y += pitch
+    return last_ink_bottom + (RTL_SUB_GAP if rtl else SUB_GAP)
 
 
 def capture_path(locale, name):
@@ -128,20 +137,21 @@ def capture_path(locale, name):
 
 
 def draw_card(img, locale, capture):
+    top_card = RTL_CARD_TOP if locale in RTL else CARD_TOP
     d = ImageDraw.Draw(img)
     shadow = Image.new("L", (W, H), 0)
     ImageDraw.Draw(shadow).rounded_rectangle(
-        [CARD_X0, CARD_TOP + 18, CARD_X1, H], radius=CARD_R, fill=90)
+        [CARD_X0, top_card + 18, CARD_X1, H], radius=CARD_R, fill=90)
     shadow = shadow.filter(ImageFilter.GaussianBlur(28))
     img.paste(Image.new("RGB", (W, H), (198, 206, 220)), (0, 0), shadow)
-    d.rounded_rectangle([CARD_X0, CARD_TOP, CARD_X1, H + CARD_R],
+    d.rounded_rectangle([CARD_X0, top_card, CARD_X1, H + CARD_R],
                         radius=CARD_R, fill=(255, 255, 255))
     shot = Image.open(capture).convert("RGB")
     sx0 = CARD_X0 + SCREEN_INSET
     sx1 = CARD_X1 - SCREEN_INSET
     sw = sx1 - sx0
     shot = shot.resize((sw, int(shot.height * sw / float(shot.width))), Image.LANCZOS)
-    top = CARD_TOP + SCREEN_INSET
+    top = top_card + SCREEN_INSET
     shot = shot.crop((0, 0, sw, min(H - top, shot.height)))
     mask = Image.new("L", shot.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, shot.width - 1, shot.height + SCREEN_R * 2],
@@ -157,7 +167,8 @@ def render(locale, index, frame, out_dir):
     sub = ImageFont.truetype(FONT_REG, SUB_SIZE)
     rtl = locale in RTL
     top = sub.getbbox(frame["sub"])[1]
-    d.text((W / 2.0, sub_top - top), frame["sub"], font=sub, fill=SUB, anchor="ma",
+    d.text(((W - MARGIN) if rtl else W / 2.0, sub_top - top), frame["sub"], font=sub, fill=SUB,
+           anchor="ra" if rtl else "ma",
            direction="rtl" if rtl else "ltr", language=locale.split("-")[0])
     draw_card(img, locale, capture_path(locale, frame["capture"]))
     path = os.path.join(out_dir, "%02d.png" % index)
