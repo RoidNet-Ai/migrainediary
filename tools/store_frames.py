@@ -167,11 +167,24 @@ def render(locale, index, frame, out_dir):
     sub = ImageFont.truetype(FONT_REG, SUB_SIZE)
     rtl = locale in RTL
     top = sub.getbbox(frame["sub"])[1]
-    d.text(((W - MARGIN) if rtl else W / 2.0, sub_top - top), frame["sub"], font=sub, fill=SUB,
-           anchor="ra" if rtl else "ma",
-           direction="rtl" if rtl else "ltr", language=locale.split("-")[0])
+    # Drawn word by word, in the same order the headline uses. Raqm shapes the
+    # letters but does not reorder the words here, so a whole Arabic string comes
+    # out in Latin word order - which put the first word of this line at the left
+    # margin while every other subtitle in the set sat right. Reversing the words
+    # ourselves is the thing that actually produces an Arabic sentence.
+    words = frame["sub"].split(" ")
+    if rtl:
+        words = list(reversed(words))
+    space = sub.getlength(" ")
+    width = sum(sub.getlength(w) for w in words) + space * (len(words) - 1)
+    x = (W - MARGIN - width) if rtl else (W - width) / 2.0
+    for word in words:
+        d.text((x, sub_top - top), word, font=sub, fill=SUB,
+               direction="rtl" if rtl else "ltr", language=locale.split("-")[0])
+        x += sub.getlength(word) + space
     draw_card(img, locale, capture_path(locale, frame["capture"]))
-    path = os.path.join(out_dir, "%02d.png" % index)
+    slug = frame["capture"].split("-", 1)[1].replace("-", "_")
+    path = os.path.join(out_dir, "%d_%s.png" % (index, slug))
     img.save(path)
     return path
 
