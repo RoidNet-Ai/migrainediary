@@ -4,5 +4,6 @@
   "capture_run": "workflow capture_screens.yml, run 51550606692 on 24 December 2026",
   "captures_reproduced": "byte-identical to the committed set: 10 of 10 in en, 10 of 10 in ar",
   "app_unchanged_since": "2026-12-21",
-  "note": "The frames shipped before this date were made from a capture set older than the 21st - they show a Settings screen and a Sources screen that the current capture set does not contain."
+  "note": "The frames shipped before this date were made from a capture set older than the 21st - they show a Settings screen and a Sources screen that the current capture set does not contain.",
+  "rebuild": "python3 tools/store_frames.py, no arguments, reproduces all 16 committed frames byte for byte from this capture set: checked 2026-12-24 from a clean worktree at origin/main, 16 of 16 sha256 identical to the committed PNGs. A rebuild is not a re-shoot - a changed headline is a copy edit in store/frames_copy.json, a changed app is a re-capture first, and the new dated folder goes here with it."
 }

@@ -6,6 +6,13 @@ Output: fastlane/metadata/android/<locale>/images/phoneScreenshots/<n>.png
 
 Run: python3 tools/store_frames.py [--locale en-US] [--frame 1] [--out DIR]
 
+Rebuild is not re-shoot. This script draws from the captures committed under
+store/raw-captures/ and never runs the app, so: a changed headline is an edit to
+store/frames_copy.json and a re-run; a changed app is a re-capture first, because
+regenerating from stale captures ages the art just as silently as not running it.
+A re-capture writes a new dated folder under store/raw-captures/, and that date
+belongs in store/frames_source.json with the frames it produced.
+
 The app is light and blue, so the frames are light and blue: the palette below is
 sampled from the captures themselves rather than chosen, and the accent is the
 coral the severity dial uses. Until 24 December this app shipped the bare
