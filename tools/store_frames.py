@@ -143,26 +143,63 @@ def capture_path(locale, name):
     return hits[-1]
 
 
+
+NAV_FLOOR = 0.22     # the bottom share of a capture searched for a clean row
+NAV_RUN = 8          # rows of plain background that make a cut safe
+
+
+def fit_screen(shot, box_w, box_h):
+    """Scale the whole screen into the card, never cutting it.
+
+    The card is not the screen's aspect, so scaling the capture to the card's
+    width made it taller than the card and the last rows were cut - and those
+    rows are the tab bar's labels. A store frame may not cut a word, even one
+    inside the screenshot. Scaling to whichever of width or height runs out
+    first keeps the whole screen: the width gives up about a percent, which is
+    invisible, and nothing is clipped at any edge.
+    """
+    k = min(box_w / float(shot.width), box_h / float(shot.height))
+    size = (max(1, int(shot.width * k)), max(1, int(shot.height * k)))
+    return shot.resize(size, Image.LANCZOS)
+
+
+CARD_MAX_W = 1000     # a phone-shaped screen needs the width to fill the height
+CARD_BOTTOM = H - 132   # the card ends above the canvas edge: a screen that
+                        # runs off the bottom of the image ends in a half word,
+                        # and a store frame may not cut a word, even at the edge
+
+
 def draw_card(img, locale, capture):
+    """The screen, whole, in a card whose width follows the screen.
+
+    The card used to be a fixed 844 wide and as tall as the canvas, so the
+    screen was scaled to that width and cut at the card's bottom edge - through
+    the tab bar's labels - and the canvas edge finished the job. Now the screen
+    is fitted inside the height the card can give it, the card is as wide as
+    that screen plus its inset, and the whole phone is on the canvas: nothing is
+    cut at any edge, and no white column is left beside a narrow screen.
+    """
     top_card = RTL_CARD_TOP if locale in RTL else CARD_TOP
+    top = top_card + SCREEN_INSET
+    bottom = H - int(H * 0.047)      # read from the canvas this run draws on
+    avail_h = bottom - SCREEN_INSET - top
+    shot = fit_screen(Image.open(capture).convert("RGB"),
+                      CARD_MAX_W - 2 * SCREEN_INSET, avail_h)
+    card_w = shot.width + 2 * SCREEN_INSET
+    cx = W // 2
+    x0, x1 = cx - card_w // 2, cx + card_w // 2
     d = ImageDraw.Draw(img)
     shadow = Image.new("L", (W, H), 0)
     ImageDraw.Draw(shadow).rounded_rectangle(
-        [CARD_X0, top_card + 18, CARD_X1, H], radius=CARD_R, fill=90)
+        [x0, top_card + 18, x1, bottom], radius=CARD_R, fill=90)
     shadow = shadow.filter(ImageFilter.GaussianBlur(28))
     img.paste(Image.new("RGB", (W, H), (198, 206, 220)), (0, 0), shadow)
-    d.rounded_rectangle([CARD_X0, top_card, CARD_X1, H + CARD_R],
+    d.rounded_rectangle([x0, top_card, x1, bottom],
                         radius=CARD_R, fill=(255, 255, 255))
-    shot = Image.open(capture).convert("RGB")
-    sx0 = CARD_X0 + SCREEN_INSET
-    sx1 = CARD_X1 - SCREEN_INSET
-    sw = sx1 - sx0
-    shot = shot.resize((sw, int(shot.height * sw / float(shot.width))), Image.LANCZOS)
-    top = top_card + SCREEN_INSET
-    shot = shot.crop((0, 0, sw, min(H - top, shot.height)))
+    sx0 = x0 + SCREEN_INSET
     mask = Image.new("L", shot.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, shot.width - 1, shot.height + SCREEN_R * 2],
-                                           radius=SCREEN_R, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, shot.width - 1, shot.height - 1], radius=SCREEN_R, fill=255)
     img.paste(shot, (sx0, top), mask)
 
 
