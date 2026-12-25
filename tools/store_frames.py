@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw this app's designed store frames from the repo's own captures and copy.
 
-Input: store/frames_copy.json and store/raw-captures/<date>/phone/<locale>/<capture>.png
+Input: store/sheet_config.py (CONFIG["frames"]) and store/raw-captures/<date>/phone/<locale>/<capture>.png
 Output: fastlane/metadata/android/<locale>/images/phoneScreenshots/<n>.png
 
 Run: python3 tools/store_frames.py [--locale en-US] [--frame 1] [--out DIR]
@@ -21,13 +21,14 @@ complained about on 14 December.
 """
 import argparse
 import glob
+import importlib.util
 import json
 import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COPY = os.path.join(ROOT, "store", "frames_copy.json")
+CONFIG = os.path.join(ROOT, "store", "sheet_config.py")
 CAPTURES = os.path.join(ROOT, "store", "raw-captures")
 OUT = os.path.join(ROOT, "fastlane", "metadata", "android")
 
@@ -155,6 +156,28 @@ def draw_headline(d, parts, locale):
     return last_ink_bottom + (RTL_SUB_GAP if rtl else SUB_GAP)
 
 
+def trim_capture(im, rows):
+    """Cut the capture at a card boundary and fill the rows below with the page's own colour.
+
+    The app draws the next card under the last one, so a frame that ends inside it
+    carries an orphan heading or a sliced card. Cutting at the gap above that card
+    ends the page where a page can end; the rows below are filled with the colour
+    sampled from the gap itself, so the device keeps its size and nothing is invented
+    beyond the background the page already shows.
+    """
+    if not rows:
+        return im
+    w, h = im.size
+    if rows >= h:
+        raise SystemExit("trim %d is not inside a %dx%d capture" % (rows, w, h))
+    fill = im.crop((int(w * 0.05), max(0, rows - 20), int(w * 0.15), max(1, rows - 6)))
+    px = list(fill.getdata())
+    colour = tuple(int(sum(c[i] for c in px) / len(px)) for i in range(3))
+    out = Image.new("RGB", (w, h), colour)
+    out.paste(im.crop((0, 0, w, rows)), (0, 0))
+    return out
+
+
 def capture_path(locale, name):
     hits = sorted(glob.glob(os.path.join(CAPTURES, "*", "phone", locale, name + ".png")))
     if not hits:
@@ -190,7 +213,7 @@ CARD_BOTTOM = H - 132   # the card ends above the canvas edge: a screen that
                         # and a store frame may not cut a word, even at the edge
 
 
-def draw_card(img, locale, capture):
+def draw_card(img, locale, capture, trim=0):
     """The screen, whole, in a card whose width follows the screen.
 
     The card used to be a fixed 844 wide and as tall as the canvas, so the
@@ -204,7 +227,7 @@ def draw_card(img, locale, capture):
     top = top_card + SCREEN_INSET
     bottom = H - int(H * 0.047)      # read from the canvas this run draws on
     avail_h = bottom - SCREEN_INSET - top
-    shot = fit_screen(Image.open(capture).convert("RGB"),
+    shot = fit_screen(trim_capture(Image.open(capture).convert("RGB"), trim),
                       CARD_MAX_W - 2 * SCREEN_INSET, avail_h)
     card_w = shot.width + 2 * SCREEN_INSET
     cx = W // 2
@@ -247,11 +270,38 @@ def render(locale, index, frame, out_dir):
         d.text((x, sub_top - top), word, font=sub, fill=SUB,
                direction="rtl" if rtl else "ltr", language=locale.split("-")[0])
         x += sub.getlength(word) + space
-    draw_card(img, locale, capture_path(locale, frame["capture"]))
+    draw_card(img, locale, capture_path(locale, frame["capture"]), frame.get("trim", 0))
     slug = frame["capture"].split("-", 1)[1].replace("-", "_")
     path = os.path.join(out_dir, "%d_%s.png" % (index, slug))
     img.save(path)
     return path
+
+
+def load_config():
+    """CONFIG from store/sheet_config.py, loaded by path so no package is needed."""
+    spec = importlib.util.spec_from_file_location("sheet_config", CONFIG)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.CONFIG
+
+
+def as_render_frame(frame):
+    """A config frame in the shape render() draws.
+
+    The config keeps one line of headline parts; render() walks parts, so a frame
+    with more than one line would need this to flatten them. Every frame in this
+    app is one line, and the assertion keeps that true rather than assumed.
+    """
+    lines = frame["lines"]
+    assert len(lines) == 1, "render() draws a single headline line; %r has %d" % (
+        frame["capture"], len(lines))
+    return {
+        "label": frame["pill"],
+        "headline": [{"text": text, "accent": accent} for text, accent in lines[0]],
+        "sub": frame["sub"],
+        "capture": frame["capture"],
+        "trim": frame.get("trim", 0),
+    }
 
 
 def main():
@@ -260,12 +310,11 @@ def main():
     ap.add_argument("--frame", type=int)
     ap.add_argument("--out")
     args = ap.parse_args()
-    with open(COPY, encoding="utf-8") as fh:
-        copy = json.load(fh)
-    locales = [args.locale] if args.locale else [k for k in copy if isinstance(copy[k], list)]
+    copy = load_config()["frames"]
+    locales = [args.locale] if args.locale else list(copy)
     made = []
     for locale in locales:
-        frames = copy[locale]
+        frames = [as_render_frame(f) for f in copy[locale]]
         if args.frame:
             frames = [frames[args.frame - 1]]
         out_dir = args.out or os.path.join(OUT, locale, "images", "phoneScreenshots")

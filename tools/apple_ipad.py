@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import store_frames as F  # noqa: E402
 from apple_frames import FRAMES, fit  # noqa: E402
+from store_frames import trim_capture  # noqa: E402
 
 ROOT = F.ROOT
 W, H = 2048, 2732
@@ -116,6 +117,12 @@ def tablet(screen, outer_h):
     return frame
 
 
+# Captures whose page runs into the next card at the frame edge. The rows
+# are where the gap above that card sits, checked per language: Arabic wraps
+# differently, so the same screen needs a different row.
+TRIMS = {('en-US', '05-report'): 2495, ('ar', '05-report'): 2495}
+
+
 def capture_path(locale, name):
     # the capture folders are named by UI language (en, ar), the frames by
     # store locale (en-US, ar); the same mapping the phone path uses
@@ -136,7 +143,9 @@ def render(locale, index, entry, out_dir):
     draw_headline(d, headline, locale, size)
     draw_sub(d, sub, locale)
     device_h = 1960
-    tab = tablet(Image.open(capture_path(locale, capture)), device_h)
+    shot = trim_capture(Image.open(capture_path(locale, capture)),
+                        TRIMS.get((locale, capture), 0))
+    tab = tablet(shot, device_h)
     x = (W - tab.width) // 2
     shadow = Image.new('L', (W, H), 0)
     ImageDraw.Draw(shadow).rounded_rectangle(
