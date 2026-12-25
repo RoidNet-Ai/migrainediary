@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
 
+import '../core/format.dart';
 import '../l10n/app_localizations.dart';
 
 /// The fleet rule: every number in the Arabic UI is a Latin digit. `intl`'s
@@ -21,22 +21,22 @@ String num_(num value) {
   if (value is int || value == value.roundToDouble()) {
     return latinDigits(value.round().toString());
   }
-  return latinDigits(NumberFormat('#0.0', 'en').format(value));
+  return formatNumber(value, 'en', pattern: '#0.0');
 }
 
 String dayMonth(BuildContext context, DateTime d) {
   final locale = Localizations.localeOf(context).languageCode;
-  return latinDigits(DateFormat('d MMMM', locale).format(d));
+  return formatDate(d, locale, pattern: 'd MMMM');
 }
 
 String fullDate(BuildContext context, DateTime d) {
   final locale = Localizations.localeOf(context).languageCode;
-  return latinDigits(DateFormat('d MMMM y', locale).format(d));
+  return formatDate(d, locale, pattern: 'd MMMM y');
 }
 
 String weekdayShort(BuildContext context, DateTime d) {
   final locale = Localizations.localeOf(context).languageCode;
-  return latinDigits(DateFormat('EEE', locale).format(d));
+  return formatDate(d, locale, pattern: 'EEE');
 }
 
 /// 24-hour clock with Latin digits, the same in both languages.

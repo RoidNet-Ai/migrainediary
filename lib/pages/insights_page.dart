@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/midas.dart';
@@ -14,6 +13,7 @@ import '../ui/fmt.dart';
 import '../ui/motion.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import '../core/format.dart';
 
 /// The analysis a supporter pays for: the MIDAS grade over months, and the
 /// month-by-month pattern with the medicine count that matters.
@@ -291,7 +291,7 @@ List<MonthSummary> _months(
       if (a.medicines.isNotEmpty) medicineDays.add(dayKey(a.start));
     }
     out.add(MonthSummary(
-      label: latinDigits(DateFormat('MMM', locale.toString()).format(start)),
+      label: formatDate(start, locale.toString(), pattern: 'MMM'),
       headacheDays: days.length,
       medicineDays: medicineDays.length,
       overuseLine: medicineDays.length >= 10,

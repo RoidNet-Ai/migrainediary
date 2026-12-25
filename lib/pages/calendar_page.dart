@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,6 +7,7 @@ import '../data/repository.dart';
 import '../data/stats.dart';
 import '../l10n/app_localizations.dart';
 import '../monetization/ad_slots.dart';
+import '../core/format.dart';
 import '../ui/clock.dart';
 import '../ui/motion.dart';
 import '../ui/fmt.dart';
@@ -16,7 +16,7 @@ import '../ui/widgets.dart';
 
 String _monthLabel(BuildContext context, DateTime month) {
   final locale = Localizations.localeOf(context).languageCode;
-  return latinDigits(DateFormat('MMMM y', locale).format(month));
+  return formatDate(month, locale, pattern: 'MMMM y');
 }
 
 class CalendarPage extends ConsumerStatefulWidget {
