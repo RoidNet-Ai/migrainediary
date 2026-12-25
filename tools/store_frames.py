@@ -110,12 +110,33 @@ def draw_pill(d, label, locale):
            language=locale.split("-")[0])
 
 
+def head_font(parts, locale):
+    """The largest headline size at which no line is left holding one word.
+
+    The order's titles are longer than the wording this set used to carry, and
+    at the base size one of them breaks with its last word alone on the second
+    line - "one tap" in English, and the same in Arabic. Tightening that frame's
+    headline is the fix, not shrinking the whole set: every other frame keeps
+    the size the fleet uses.
+    """
+    rtl = locale in RTL
+    base = RTL_HEAD_SIZE if rtl else HEAD_SIZE
+    size = base
+    font = ImageFont.truetype(FONT_BOLD, size)
+    lines = wrap(tokens(parts), font, HEAD_MAX_W)
+    while size > int(base * 0.66) and len(lines) > 1:
+        size -= 2
+        font = ImageFont.truetype(FONT_BOLD, size)
+        lines = wrap(tokens(parts), font, HEAD_MAX_W)
+    return font, lines
+
+
 def draw_headline(d, parts, locale):
     rtl = locale in RTL
-    font = ImageFont.truetype(FONT_BOLD, RTL_HEAD_SIZE if rtl else HEAD_SIZE)
-    pitch = RTL_HEAD_PITCH if rtl else HEAD_PITCH
+    font, lines = head_font(parts, locale)
+    pitch = int(round(font.size * 1.26))
     y = HEAD_TOP
-    for line in wrap(tokens(parts), font, HEAD_MAX_W):
+    for line in lines:
         space = font.getlength(" ")
         width = sum(font.getlength(w) for w, _ in line) + space * (len(line) - 1)
         # Arabic is right-aligned rather than centred: the frame mirrors, it does
