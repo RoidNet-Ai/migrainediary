@@ -35,6 +35,14 @@ F.W, F.H = W, H
 # The crop rows live in store/sheet_config.py, one source for the copy and the
 # crops: a frame drawn from the same capture as a Play frame must end where that
 # frame ends, or the two sets disagree about the same screen.
+# fit() sets the shared F attributes for the frame it is sizing and leaves them
+# there, so a frame rendered in a set inherited the sizes of the frames before it
+# and the same frame rendered alone came out different. Snapshot the values and
+# restore them per frame: one frame, one render, whatever ran before it.
+BASE_ATTRS = {n: getattr(F, n) for n in ('HEAD_SIZE', 'HEAD_PITCH', 'SUB_TOP',
+                                         'RTL_HEAD_SIZE', 'RTL_HEAD_PITCH',
+                                         'RTL_SUB_GAP') if hasattr(F, n)}
+
 TRIMS = {(loc, f['capture']): f.get('trim', 0)
          for loc, fs in F.load_config()['frames'].items() for f in fs}
 
@@ -121,6 +129,8 @@ def main():
             ROOT, 'fastlane', 'screenshots', locale, 'apple-iphone')
         os.makedirs(out_dir, exist_ok=True)
         for i, entry in enumerate(entries, start=args.frame or 1):
+            for _n, _v in BASE_ATTRS.items():
+                setattr(F, _n, _v)
             fr = frame(locale, entry)
             fr['trim'] = TRIMS.get((locale, fr['capture']), 0)
             attr, size = fit(locale, fr)
