@@ -6,7 +6,7 @@ APK="$1"; OUT="${2:-proof-output}"; PKG="com.roidnet.migrainediary"
 mkdir -p "$OUT"
 SUMMARY="$OUT/summary.txt"; : > "$SUMMARY"
 note(){ echo "$1" | tee -a "$SUMMARY"; }
-shot(){ adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
+shot() { local f="$OUT/$1.png"; for i in 1 2; do adb exec-out screencap -p > "$f" 2>/dev/null; [ -s "$f" ] && break; sleep 2; done; [ -s "$f" ] || { echo "::error::screencap wrote nothing for $1 after two attempts; this lane's evidence would be missing that frame"; exit 1; }; echo "captured $1"; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > "$OUT/$1.xml" 2>/dev/null || true; }
 tap_text(){
   dump tapdump
